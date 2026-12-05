@@ -141,3 +141,72 @@
   .expandable .scroll-card { flex-basis: 82%; }
   .expandable .detail-panel { padding: 1.3rem 1.2rem; }
 }
+
+/* =========================================================
+   "One of our T.O.O.L.S." accordion inside detail panels
+   Paste at the end of expandable.css
+   ========================================================= */
+.tool-also {
+  margin: 1.4rem 0 .4rem;
+  background: var(--section-light);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+ 
+.tool-also summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem 1.1rem;
+  cursor: pointer;
+  list-style: none;                 /* hides the default triangle */
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.tool-also summary::-webkit-details-marker { display: none; }
+ 
+/* the little + that turns into a − when open */
+.tool-also summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.tool-also[open] summary::after { content: "−"; }
+ 
+.tool-also summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius);
+}
+ 
+.tool-also-body {
+  padding: 0 1.1rem 1.1rem;
+}
+.tool-also-body p + p { margin-top: .7rem; }
+.tool-also-body .cta-row { margin-top: 1rem; }
+ /* ===== Cards that lead to another page ===== */
+.expandable .scroll-card--away {
+  position: relative;
+  border-top-style: dotted;
+}
+.away-chip {
+  display: inline-block;
+  margin-top: .9rem;
+  padding: .25rem .8rem;
+  border-radius: 999px;
+  background: var(--section-light);
+  color: var(--action-alt);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.away-chip .away-arrow {
+  display: inline-block;
+  transition: transform .2s ease;
+}
+.expandable .scroll-card--away:hover .away-arrow,
+.expandable .scroll-card--away:focus-visible .away-arrow {
+  transform: translateX(4px);
+}

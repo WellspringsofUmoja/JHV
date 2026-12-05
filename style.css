@@ -11,6 +11,7 @@ body {
     linear-gradient(rgba(233, 223, 210, .72), rgba(233, 223, 210, .72)),
     url('images/Lev&Boys.jpeg');
   background-size: cover;
+    background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--text);
   line-height: 1.7;
@@ -129,7 +130,7 @@ h1, h2, h3 {
 }
 .btn-secondary:hover { background: var(--action-hover); color: var(--text-inverse); }
 
-.btn-ghost {
+.btn-third {
   background: var(--section-strong);
   color: var(--text-inverse);
   padding: .85rem 1.8rem;
@@ -138,7 +139,23 @@ h1, h2, h3 {
   font-weight: 600;
   transition: filter .2s;
 }
-.btn-ghost:hover { background: var(--action-hover); color: var(--text-inverse); }
+.btn-third:hover { background: var(--action-hover); color: var(--text-inverse); }
+
+.btn-ghost {
+  display: inline-block;               /* lets padding work fully on a link */
+  background: transparent;
+  color: var(--text-inverse);
+  border: 2px solid var(--section-strong);   /* width, style, color */
+  padding: .85rem 1.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color .2s ease, color .2s ease;
+}
+.btn-ghost:hover {
+  background: var(--action-hover);
+  color: var(--text-inverse);
+}
 
 /* Button row — works anywhere, not just inside .hero */
 .cta-row {
@@ -191,6 +208,7 @@ section { padding: 1.5rem 1.5rem; }
   padding: 2.5rem 1.5rem;
 }
 
+.section { background-color: var(--section); }
 .sectionlight      { background-color: var(--section-light); }
 .sectionlighttrans { background-color: color-mix(in srgb, var(--section) 75%, transparent); }
 .sectionwarmtrans  { background-color: color-mix(in srgb, var(--section-warm) 75%, transparent); }
@@ -361,6 +379,13 @@ a.card {
 
 .reveal { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
 .reveal.visible { opacity: 1; transform: none; }
+/* Text color when hovering a revealed card */
+.reveal:hover h3 {
+  color: var(--action-strong);      /* the title */
+}
+.reveal:hover p {
+  color: var(--text);     /* the paragraph */
+}
 
 /* ===== WISDOM band ===== */
 .wisdom {
@@ -393,7 +418,7 @@ a.card {
 }
 
 /* ===== Subscribe — Brevo-ready ===== */
-.subscribe { background: var(--background); text-align: center; }
+.subscribe { background: var(--section); text-align: center; }
 
 .brevo-container {
   max-width: 520px;
@@ -736,7 +761,7 @@ footer a { color: var(--text-inverse); }
   text-align: center;
   padding: 4rem 10rem;
   background-image: linear-gradient(rgba(233, 223, 210, .72), rgba(186, 117, 26, 0.72)),
-  url('images/BeRainbow.jpeg');
+  url('images/BeRainbow.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -754,7 +779,7 @@ footer a { color: var(--text-inverse); }
   text-align: center;
   padding: 4rem 10rem;
   background-image: linear-gradient(rgba(233, 223, 210, .72), rgba(186, 117, 26, 0.72)),
-  url('images/MoveRainbow.jpeg');
+  url('images/MoveRainbow.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -845,11 +870,11 @@ a:hover {
   .BE-lead, .MOVE-lead, .GATHER-lead {
     padding: 3rem 1.5rem;
     min-height: 60vh;
-    background-attachment: fixed;
+    background-attachment: scroll;
   }
 
   body {
-    background-attachment: fixed; 
+    background-attachment: scroll; 
   }
 
   .page {
@@ -885,6 +910,18 @@ a:hover {
     padding: 2rem 1rem;
   }
   /* Touch screens: no hover effects (they "stick" after a tap) */
+  .topbar {
+    padding-block: 2.4rem;
+  }
+  .rr .rr-ways {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}  /* ← end of the Phones block */
+
+
+/* Touch screens: no hover effects (they "stick" after a tap) */
 @media (hover: none) {
   a:hover {
     color: var(--text-strong);
@@ -898,14 +935,13 @@ a:hover {
   }
   .btn-primary:hover    { background: var(--action); }
   .btn-secondary:hover  { background: var(--action-alt); }
+  .btn-third:hover  { background: var(--action-alt); }
   .btn-ghost:hover      { background: var(--section-strong); }
 }
-.topbar {
-  padding-block: 2.4rem;
+a.linkinverse {
+  color: var(--text-inverse);
+  text-decoration: underline;
 }
-.rr .rr-ways {  
-display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
+a.linkinverse:hover {
+  color: var(--text-warm)
 }

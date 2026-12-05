@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BE Foundations – Journey Home Vitals</title>
+
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="BE-Foundations.css">
+  <link rel="stylesheet" href="tool.css"><!-- for the email gate's styles -->
+  <!-- Email gate: unlock right away for visitors who already signed up -->
+  <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
+  <link rel="preload" as="image" href="images/BeRainbow.jpeg">
+</head>
+
+<body class="no-photo-bg">
+  <div id="header-mount"></div>
+
+  <main class="site">
+
+    <!-- ===== HERO ===== -->
+    <section class="BE-lead">
+      <h1 class="page-title">BE Foundations</h1>
+      <h2 class="offerings-title">Locate the wellspring of wellness that is always present within you, and anchor into it.</h2>
+    </section>
+
+    <!-- ===== EMAIL GATE (same one as the T.O.O.L.S. pages) ===== -->
+    <section class="tool-gate-section" id="unlock">
+      <div class="section-inner">
+        <div class="tool-gate">
+          <p class="tool-badge">Free · self-directed</p>
+          <h2>Step inside</h2>
+          <p>Share your email to open the Foundations Portal. One email opens the portal and all of our T.O.O.L.S., and we'll let you know as they grow. No password, no account.</p>
+
+          <form name="tools-access" method="POST" action="/BE-Foundations.html?unlocked=1"
+                data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="tools-access">
+            <input type="hidden" name="tool" value="BE Foundations Portal">
+            <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+
+            <label class="tool-gate-label" for="gateName">Your name <span class="tool-gate-optional">(optional)</span></label>
+            <input type="text" id="gateName" name="name" autocomplete="name">
+
+            <label class="tool-gate-label" for="gateEmail">Your email</label>
+            <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="you@example.com">
+
+            <label class="tool-gate-consent">
+              <input type="checkbox" name="consent" value="yes" required>
+              <span>Yes, Journey Home Vitals may email me now and then. I can unsubscribe anytime.</span>
+            </label>
+
+            <button type="submit" class="btn-primary">Enter the portal</button>
+            <p class="tool-gate-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== THE GUIDED JOURNEY ===== -->
+    <section class="fd-section" id="journey" data-gated>
+      <div class="section-inner">
+
+        <!-- Progress dots (filled in by BE-Foundations.js) -->
+        <ol class="fd-progress" aria-label="Your progress"></ol>
+
+        <div class="fd-frame">
+
+          <!-- ================= STEP 1: WELCOME + VIDEO ================= -->
+          <div class="fd-step" data-step="welcome">
+            <p class="fd-kicker">Welcome</p>
+            <h2>You are already home.</h2>
+            <p>What you are about to step into is not a program designed to fix you, improve you, or turn you into a new version of yourself. It is an invitation to remember something that has been true of you since the moment you were formed: wellness is not somewhere you are trying to get to. It is the ground beneath your feet.</p>
+            <p>We begin with the breath. Watch the short video below and breathe along with me.</p>
+
+            <div class="fd-video">
+              <!-- Replace the src with your video file (or see the note in BE-Foundations.js for YouTube) -->
+              <video id="fdVideo" controls playsinline preload="metadata" poster="images/WellBreathPoster.jpg">
+                <source src="video/Well-Breath.mp4" type="video/mp4">
+                Your browser can't play this video.
+              </video>
+            </div>
+
+            <div class="fd-after-video" hidden>
+              <p class="fd-soft">Take one more Well Breath before you continue.</p>
+              <button type="button" class="btn-primary fd-next" data-go="define">I'm ready to continue</button>
+            </div>
+            <button type="button" class="fd-skip" data-go="define">I've already done the breath, continue →</button>
+          </div>
+
+          <!-- ================= STEP 2: DEFINE WELLNESS ================= -->
+          <div class="fd-step" data-step="define" hidden>
+            <p class="fd-kicker">Step 1 · Your words</p>
+            <h2>Now, tell me how you define wellness.</h2>
+            <p>Before we go further, let's talk about words. The way we word our world shapes whether we can access the wellness that is always present. There is a difference between the felt reality and the word we use to point at it: the map is not the territory. And every person's felt sense of a word like <em>wellness</em> is their own.</p>
+            <p>So write your honest definition. Not the "right" answer. Not the polished version. Whatever comes first.</p>
+            <label for="fdDefinition" class="fd-label">What does <em>wellness</em> mean to you, right now?</label>
+            <textarea id="fdDefinition" data-save="definition" rows="4" placeholder="Write your definition here…"></textarea>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="breath" data-requires="fdDefinition">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= STEP 3: RETURN TO THE BREATH ================= -->
+          <div class="fd-step" data-step="breath" hidden>
+            <p class="fd-kicker">Step 2 · Your breath</p>
+            <h2>Your words. Your map.</h2>
+            <blockquote class="fd-echo" data-show="definition"></blockquote>
+            <p>Now let's bring your words back to the breath. Listen to this short invitation, and let your attention rest on what you feel, not on what you think.</p>
+
+            <div class="fd-audio">
+              <p class="fd-audio-label">The Wellspring Invitation · bringing out the texture of your wellspring</p>
+              <!-- Put the mp3 in your audio/ folder with this exact name.
+                   (Until then you could point src at the old copy on
+                   wellspringsofumoja.site, but keeping it here is more sovereign.) -->
+              <audio controls preload="none" src="audio/Wellspring-Texture-Invitation.mp3"></audio>
+            </div>
+
+            <p>When it ends, take one slow Well Breath of your own, the way we did together in the video.</p>
+            <label for="fdWhere" class="fd-label">Where in your body did you feel the breath?</label>
+            <textarea id="fdWhere" data-save="where" rows="2" placeholder="My chest, my belly, behind my eyes…"></textarea>
+            <label for="fdTexture" class="fd-label">If that feeling had a texture, a color, a temperature, or a word, what would it be?</label>
+            <textarea id="fdTexture" data-save="texture" rows="2" placeholder="Warm, golden, spacious, soft…"></textarea>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="compare" data-requires="fdTexture">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= STEP 4: COMPARE ================= -->
+          <div class="fd-step" data-step="compare" hidden>
+            <p class="fd-kicker">Step 3 · Bringing them together</p>
+            <h2>Does your definition lead you home?</h2>
+            <p>Hold your definition of wellness in one hand, and the felt sense of your breath in the other.</p>
+            <div class="fd-pair">
+              <div>
+                <span class="fd-pair-label">Your definition</span>
+                <p data-show="definition"></p>
+              </div>
+              <div>
+                <span class="fd-pair-label">Your felt sense</span>
+                <p><span data-show="texture"></span><span class="fd-where" data-show-prefix=" · felt in " data-show="where"></span></p>
+              </div>
+            </div>
+            <p>When you read your words, do they draw you toward that felt sense of the breath, or away from it?</p>
+            <div class="fd-choices">
+              <button type="button" class="fd-choice" data-go="anchored">Yes, my words lead me there</button>
+              <button type="button" class="fd-choice" data-go="rewrite">Not quite</button>
+            </div>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+            </div>
+          </div>
+
+          <!-- ================= STEP 4b: REWRITE ================= -->
+          <div class="fd-step" data-step="rewrite" hidden>
+            <p class="fd-kicker">Step 3 · Reclaiming your words</p>
+            <h2>That's not a failure. That's information.</h2>
+            <p>The definition you've been carrying may have been handed to you by a culture, a family, or an industry that was never designed with your wellspring in mind. You are allowed to rewrite it. Not to find the "correct" definition, but to find the one that brings you closest to what you just felt.</p>
+            <p>Take another Well Breath. Then let your definition begin from there.</p>
+            <label for="fdRewrite" class="fd-label">Wellness, for me, feels like…</label>
+            <textarea id="fdRewrite" data-save="rewrite" rows="4" placeholder="Let it begin from the breath…"></textarea>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="anchored" data-requires="fdRewrite">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= STEP 5: ANCHORED + CHOOSE ================= -->
+          <div class="fd-step" data-step="anchored" hidden>
+            <p class="fd-kicker">Your anchor</p>
+            <h2>You are anchored.</h2>
+            <p>You have located it. Even once. Even faintly. That is everything. You now know where home is: in your body, in your breath, and in your own words.</p>
+
+            <div class="fd-anchor-card">
+              <span class="fd-pair-label">My wellness</span>
+              <p class="fd-anchor-def" data-show="anchor"></p>
+              <p class="fd-anchor-felt"><span data-show="texture"></span><span data-show-prefix=" · felt in " data-show="where"></span></p>
+            </div>
+            <p class="fd-soft">Write this somewhere you'll see it. It is a lantern.</p>
+
+            <h3 class="fd-choose-title">Now, how would you like to deepen your anchor?</h3>
+            <div class="fd-paths">
+              <button type="button" class="fd-path" data-go="contemplation">
+                <span class="fd-path-icon" aria-hidden="true">🍯</span>
+                <span class="fd-path-name">Contemplation</span>
+                <span class="fd-path-text">Rooting fulfillment, purpose, and resilience in your wellspring.</span>
+              </button>
+              <button type="button" class="fd-path" data-go="visualization">
+                <span class="fd-path-icon" aria-hidden="true">🌊</span>
+                <span class="fd-path-name">Visualization</span>
+                <span class="fd-path-text">The WombVerse Meditation: a journey through color, written and recorded.</span>
+              </button>
+              <button type="button" class="fd-path" data-go="meditation">
+                <span class="fd-path-icon" aria-hidden="true">🌙</span>
+                <span class="fd-path-name">Meditation</span>
+                <span class="fd-path-text">A simple technique for resting in the anchor, with a song to practice with.</span>
+              </button>
+            </div>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+            </div>
+          </div>
+
+          <!-- ================= PATH A: CONTEMPLATION ================= -->
+          <!-- Summarized from the original Foundations course (fulfillment, purpose, resilience) -->
+          <div class="fd-step" data-step="contemplation" hidden>
+            <p class="fd-kicker">Contemplation</p>
+            <h2>Rooted in the Wellspring</h2>
+            <p>Yumming is the practice of pleasurably directing your awareness toward the felt sense of wellness that is already present. Not summoning it. Simply turning toward what is already there. Now let's bring three words home to that ground: fulfillment, purpose, and resilience.</p>
+
+            <div class="fd-contemplations">
+              <div class="fd-contemplation">
+                <h3>Fulfillment</h3>
+                <p>Most of us inherited our definition of fulfillment from culture, from family, from the belief that if we just achieved the right things, we'd finally feel it. Rooted in the wellspring, fulfillment is not a destination. It is a way of orienting.</p>
+                <p class="fd-affirm">"My fulfillment is not somewhere I'm trying to get to. It lives in me. I feel it now."</p>
+                <p class="fd-ask">Can you feel, even slightly, what fulfillment might mean if it were rooted in the ground you just located?</p>
+              </div>
+              <div class="fd-contemplation">
+                <h3>Purpose</h3>
+                <p>Trace any purpose all the way down and you'll find: if those things happen, I will feel well. That's the root. When you nourish your wellness, you naturally call in more of what amplifies it, and you open to possibilities you couldn't have planned for. Purpose rooted in the wellspring feels like rest, not work, the way a tree doesn't strain toward fruit.</p>
+                <p class="fd-affirm">"My purpose flows from my wellness. The more I nourish my wellspring, the more I become what the world needs from me."</p>
+                <p class="fd-ask">What would your purpose feel like if it required nothing of you except to nourish your wellness, and to offer from that nourishing?</p>
+              </div>
+              <div class="fd-contemplation">
+                <h3>Resilience</h3>
+                <p>Resilience, rooted in the wellspring, is not endurance. It is not bounce-back. It is the capacity to orient home, no matter how far you've drifted, because you know where home is.</p>
+                <p class="fd-affirm">"Returning to my wellspring is my resilience. I don't have to endure. I get to come home."</p>
+                <p class="fd-ask">Does your definition of resilience draw you toward that ground, or ask you to push through without it?</p>
+              </div>
+            </div>
+
+            <p>Take a Well Breath, and sit with whichever one calls to you. Let the answer arrive as a feeling before it arrives as words.</p>
+            <label for="fdContemplate" class="fd-label">What arose for you?</label>
+            <textarea id="fdContemplate" data-save="contemplation" rows="4" placeholder="A sensation, an image, a word…"></textarea>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-go="anchored">← Choose another way to anchor</button>
+              <button type="button" class="btn-primary fd-next" data-go="culturing">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= PATH B: VISUALIZATION ================= -->
+          <div class="fd-step" data-step="visualization" hidden>
+            <p class="fd-kicker">Visualization</p>
+            <h2>The WombVerse Meditation</h2>
+            <p>A journey through color, from the darkness of the womb where you were first nourished, to your own unmistakable bloom. Listen to the recording, read it slowly, or both. Find a comfortable seat, take a Well Breath, and linger wherever it feels good.</p>
+
+            <div class="fd-audio">
+              <p class="fd-audio-label">The WombVerse Meditation · guided</p>
+              <!-- Put the mp3 in your audio/ folder with this exact name -->
+              <audio controls preload="none" src="audio/WombVerse-Meditation.mp3"></audio>
+            </div>
+
+            <ol class="fd-visual-steps fd-bloom">
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#4a0080"></span><strong>Black.</strong> Close your eyes. See the first color you saw as you were being nourished within the greater wholeness of the womb. This is where you began. Not in struggle, in pure unconditional nourishment. You were held in wholeness here. Loved here, before you had done a single thing to earn it. Let the black hold you the way it held you then.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#b71c1c"></span><strong>Red.</strong> The blood that poured with you out of your mother's womb as you were born. The blood that is contained inside your body right now, moving through you in this very moment. Feel it in the seat of your being – your root chakra – the very foundation of your presence here. The blood that reminds you that you are always connected to that great common Source, the sea that underlies all living things. This is the liquid of life. The liquid spark of life that has been with us since primordial times. Our inner ocean always moving, always staying, always ours. This is the blood that connects you through your lineage into all lineages, because we all come from the same great mother. This is the blood that connects you to every sister and every brother, every sea-star and every sea-bling, you share throughout all of hue'm'nity and all of life. You did not arrive alone. You arrived carrying all of them with you. Feel the belonging in that. You are not separate. You never were.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#e65100"></span><strong>Orange.</strong> Feel the red begin to slightly harden and shift into something malleable. Something you can begin to form with your creativity. Feel it in your lower belly – your sacral chakra – the seat of your capacity to create, to mold, to form the world around you with your hands. Feel the joy in that. You have planted a seed within your fertile clay. This is a blessing of your life.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#f57f17"></span><strong>Yellow.</strong> And now the sun. Golden rays pouring down through you, warming everything that has formed. Feel it in your upper belly – your hara chakra – the center of your will, your confidence, your fire. This is the love that believes in you, that says you have what you need, that you are enough. Feel your confidence here not as something you manufactured, but as something the love of Source is offering you. You are warmed. You are ready. Your seed is nourished.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#2e7d32"></span><strong>Green.</strong> That seed grows. A small, tender plant pushing up toward the light. Feel it open in your heart – your heart chakra – the center of all love and connection. This green is love in its most relational form. Love for yourself. Love for all of your relations. Love for the web of living things you are inseparably woven into. Let yourself feel how that love moves, not just inward, but outward, in every direction. You are loved. You are loving. The centering is complete.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#0277bd"></span><strong>Light blue.</strong> As that plant grows taller, it begins to feel the air moving around it. Light blue air, the breath of life. Feel it in your throat – your throat chakra – the center of your voice, your expression, your capacity to cocreate with your words. And here we begin to speak. But first – notice your breath. Because we cocreate not only with our words but with every breath we take. We can choose shallow, tight breaths that close us in. Or we can choose to breathe as if we are breathing in something we love the smell of – deep, delicious, full breaths that open us wide. Take one of those breaths now. Breathe in as if something you love is right in front of you. Let it fill you completely. Now, as you breathe, speak this truth either aloud or within yourself: This practice is in service of my wellness. My deepest yes. My most nourishing yum. Let the light blue carry those words. Let them be real. Let them be yours.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#1565c0"></span><strong>Indigo.</strong> Now breathe wider. Breathe in the whole sky. Let the deep indigo blue of space fill you, expansive, boundless, full of possibility. Feel it between your eyebrows – your third eye chakra – the seat of your inner sight, your intuition, your capacity to see beyond what is visible. And here we see. Not just with your eyes, but with your thoughts. With the full capacity of your mind turned toward what is possible for you. See yourself well. See your energy field flowing freely. Let your thoughts open you all the way to the great mystery – orienting by your wellspring.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#7b1fa2"></span><strong>Purple.</strong> With your eyes wide open, witness the red of your origin rising up to meet the indigo of your expansive sight and becoming purple. Feel it on the top of your head – your crown chakra – the portal through which you connect to Source, to all that is above and beyond and within. The color of remembrance. The affirmation that you came from Source, that you are held by Source, that you have never for a single moment been separate from Source. And now we call in. Offer your prayer now in whatever form is true for you. Ask Source to support this process. Take as long as you need.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#fffde0"></span><strong>White.</strong> Celestial white light. And here is the thing I want you to feel most deeply – this light is not coming from outside of you. It is glowing from inside you. You are the star. Source is responding to your call. And understand this: this light shines ever more brightly being held in the deep, dark blackness of the WombVerse we are all contained within. You are not generating this. You are glowing by it. Let the light draw up anything not serving you – gently, returning it to the earth as compost, as nourishment for what is next.</li>
+              <li><span class="fd-swatch" aria-hidden="true" style="background:#f48fb1"></span><strong>Bloom.</strong> Your bloom. This is the moment of the fullest arrival – the place where everything you have moved through becomes something living and flowering and unmistakably yours. See your beautiful blooming unfold. Hear the soft sounds of its petals opening. Smell its fragrance – your particular, unreplicable fragrance. Taste its sweetness. Feel the softness of each petal. This bloom rises through you, wrapping around you, becoming a luminous cocoon. Source has answered. You are held.</li>
+            </ol>
+            <p class="fd-soft">You are centered. You are held. You are ready. Open your eyes when you feel complete.</p>
+
+            <label for="fdVisualize" class="fd-label">What did you see or feel?</label>
+            <textarea id="fdVisualize" data-save="visualization" rows="4" placeholder="Colors, sounds, sensations…"></textarea>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-go="anchored">← Choose another way to anchor</button>
+              <button type="button" class="btn-primary fd-next" data-go="culturing">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= PATH C: MEDITATION ================= -->
+          <div class="fd-step" data-step="meditation" hidden>
+            <p class="fd-kicker">Meditation</p>
+            <h2>Resting in the Wellspring</h2>
+            <p>This isn't a guided meditation. It's a technique you can carry anywhere, in three parts.</p>
+
+            <ol class="fd-visual-steps">
+              <li><strong>Sense for the mantra.</strong> Rather than repeating a sound, we listen inward for it, sensing for the mantra that is already moving within you.</li>
+              <li><strong>Let it be an ever-transforming wave.</strong> The mantra isn't fixed. It's a wave sound that keeps changing as you rest with it: <em>OmMwa, WaOm, YumMwa</em>, and on. Let it shift however it wants to.</li>
+              <li><strong>Return with thanks.</strong> When you notice yourself thinking, give thanks, or simply say <em>yum</em>, and return to feeding the eye of sense. Your thoughts aren't the enemy: we feed the eye of the mind and the eye of the body in other ways. Here, we feed the eye of sense.</li>
+            </ol>
+
+            <h3>A song to practice with: W-OM-B</h3>
+            <p>A song I created to support you as you strengthen this practice.</p>
+            <!-- Bandcamp player. The link inside shows if the player can't load. -->
+            <iframe class="fd-bandcamp" title="W-OM-B by ShepsuMa'at" loading="lazy"
+                    src="https://bandcamp.com/EmbeddedPlayer/track=1879473865/size=large/bgcol=ffffff/linkcol=059288/tracklist=false/artwork=small/transparent=true/"
+                    seamless><a href="https://shepsumaat.bandcamp.com/track/w-om-b">W-OM-B by ShepsuMa'at</a></iframe>
+            <p><a href="https://shepsumaat.bandcamp.com/track/w-om-b" target="_blank" rel="noopener">Listen on Bandcamp</a></p>
+
+            <h3>Before you begin</h3>
+            <ul class="fd-prompts">
+              <li>Find a position you can stay in comfortably: seated, or lying down.</li>
+              <li>Read your anchor once more, slowly.</li>
+              <li>Take three Well Breaths, then begin sensing.</li>
+            </ul>
+            <label for="fdMeditate" class="fd-label">Afterward: what is present now?</label>
+            <textarea id="fdMeditate" data-save="meditation" rows="4" placeholder="However faint…"></textarea>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-go="anchored">← Choose another way to anchor</button>
+              <button type="button" class="btn-primary fd-next" data-go="culturing">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= CLOSING 1: CULTURING ================= -->
+          <div class="fd-step" data-step="culturing" hidden>
+            <p class="fd-kicker">Closing · Culturing</p>
+            <h2>Culturing Yourself</h2>
+            <p class="fd-soft">Your environment is already culturing you.</p>
+
+            <p>Now that you are here, inside of this anchor of wellness, yumming it up and referencing it as your foundation. Now that you're here, with me, with us, I'd like to share a little of my own story of holding this for quite a while now. To give something of a bird's eye view of what your journey could look like, in some ways.</p>
+            <p>I first began to come into the value of this anchor when I was 20, about 18 years ago. Slightly different language, slightly different processes, but the same thread of thinking. And when it happened, I did what I always do: I began to talk about it. To everyone I knew. I wanted to see if anyone else was thinking like I was thinking. If anyone could give me insight. If anyone could help me grow into it more.</p>
+            <p>And what I found was that people liked the ideas I was sharing. Or at least they thought they did, and they would say they did. But when it came to actually shifting, transforming, and working with the ideas in a focused way, most of the people I knew weren't willing to do that work. Instead, they would try to pull me away from the focus.</p>
+            <p>They'd draw my attention toward something in society that seemed more interesting than the self-work I was trying to engage. Or even within self-work communities, they'd say: release your mind, ignore your body and pleasure, have no feelings, never mind your sensations, just be empty of everything.</p>
+            <p>And if they weren't trying to distract me, they were trying to define for me. <em>Well, yeah, I like these ideas of wellness, but wellness means doing this, and this, and this.</em> And I'll be honest: until I read a few key books on this journey, <em>The Tyranny of Words</em> and a general semantics book called <em>Science and Sanity</em>, I was just as likely to hand someone a definition of wellness as anyone else.</p>
+            <p>But as I began to really integrate that there's a difference between physical reality and the abstractions we use to point at it, and that while wellness does reference physical reality, it's still an abstraction, still ours, unique to each individual, I stopped trying to define for others too. Over time, I got better and better at not doing it. But the people around me didn't. They kept telling me: this is how you define this. If you're not defining it this way, you're wrong. The dictionary says this, as if the dictionary wasn't written by a person. Or this is just the truth, defined by the person giving it, that we should all simply know and agree to.</p>
+            <p>And if they weren't defining, they were demonizing. <em>Yes, you can feel well, but not in that context. Yes, you can feel well, but those people shouldn't. Those people are the bad ones.</em> And it never worked for me. Because I knew that to truly nourish my wellness, I couldn't be concerned with judging who deserves to nourish theirs. I knew that if I really wanted to inspire a solution to the very things we tend to judge as bad, the path was to nurture my own wellness and inspire as many other people as possible to nurture theirs as well. Because if we're all well, we'll all feel more at home on this earth. We'll have a lot less to demonize, if anything at all.</p>
+            <p>So as I began to notice these patterns, I stopped trying to get other people to be the culture I needed to affirm this intention. Instead, I began to see culture not as something outside of myself, but as a culturing. A verb. Something I get to do, proactively. I began to riddle my walls with words and pictures that I drew and wrote myself, to remind me exactly what I wanted to culture, in myself and in the world.</p>
+            <p>And that is what I would invite you to do. Continue to culture yourself. Commit to it.</p>
+            <p>And also, be watchful. Some people will seem, on the surface, to agree with everything you're saying. But as you notice the patterns in their language, you may see that they haven't fully integrated the shift. They may hold wellness and also hold all the abstractions, the distractions, the demonizations, the authoritatively enforced definitions, all at once, without realizing it. Until they anchor everything else into their own felt sense of wellness, it's going to be hard for them to truly reflect your journey.</p>
+            <p>And that's why we're here. That's what we want to offer: a culturing. To culture with you. A community of people who value anchoring in our visceral sense of wellness, who recognize the ways our wellness touches everything around us and is touched by everything around us: our interconnection. And who want the tools we use, internal and external, to be as adaptable as possible, so we can experience more and more wellness wherever we are on this planet: our sovereignty.</p>
+            <p>This commitment to wellness, interconnection, and sovereignty, this w.i.s.e commitment, is the culture we are building. And we would love for you to be in it.</p>
+
+            <hr class="fd-rule">
+
+            <h3>Your commitment</h3>
+            <p>One wall. One rhythm. One relationship. Where will you proactively culture the yumming of your wellspring?</p>
+            <label for="fdCulture" class="fd-label">Name one specific place in your life where you will culture your anchor:</label>
+            <textarea id="fdCulture" data-save="culture" rows="3" placeholder="One wall, one rhythm, one relationship…"></textarea>
+
+            <p class="fd-label">Can you commit to proactively culturing your wellspring in your being, your relations, and your environment?</p>
+            <div class="fd-choices">
+              <button type="button" class="fd-choice" data-reveal="cy-yes" data-group="cy">Yes, I commit</button>
+              <button type="button" class="fd-choice" data-reveal="cy-no" data-group="cy">I'm not sure yet</button>
+            </div>
+            <div class="fd-reveal" id="cy-yes" data-group="cy" hidden>
+              <p>That commitment is not a promise to be perfect. It is a declaration of sovereignty: a choice to participate consciously in what cultures you, rather than letting culture happen to you by default. Hold it. Return to it. Let it be a living commitment.</p>
+            </div>
+            <div class="fd-reveal" id="cy-no" data-group="cy" hidden>
+              <p>Not being sure is honest, and honesty is where real commitment grows. Here is something worth sitting with: not culturing is also a choice. Your environment will culture you regardless. The only question is whether you are the author of that culturing. Take the time you need. The wellspring will be here.</p>
+            </div>
+
+            <hr class="fd-rule">
+
+            <h3>The Invitation</h3>
+            <p>I believe this, at the root of my being: where you are now is the evolution, our next step as a species, as we step out of judgment. Out of orienting our lives by old boxes: inherited concepts, connotations, and stories. And into orienting by the visceral sense of wellness: yumming it, being guided by it, amplifying it. A wellness that honors how we're connected to everything, how every person is free to nurture their own, and how, ultimately, all of it is whole and wonderful.</p>
+            <p>You are stepping into something so, so powerful. A hue'm'nity-saving grace. And so I celebrate you. I give so much thanks for you moving through this journey with me. And I pray with everything I have that you commit to culturing it, maintaining it, amplifying it, and joyously yumming it, for the rest of your existence.</p>
+            <p class="fd-signoff">Peace, by the wellspring. 🌊✨❤️</p>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <div class="fd-actions-right">
+                <button type="button" class="fd-skip fd-inline" data-go="continue">Skip to next steps</button>
+                <button type="button" class="btn-primary fd-next" data-go="huestory">Read the Huestory</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= CLOSING 2: HUESTORY ================= -->
+          <div class="fd-step" data-step="huestory" hidden>
+            <p class="fd-kicker">Closing · Bonus</p>
+            <h2>Huestory</h2>
+            <p class="fd-soft">The first box, the second box, and the synthesis.</p>
+            <p>This is the deeper context: the huestory of why anchoring into your wellspring is not just a personal act, but an evolutionary one. Read in order, or jump to any section.</p>
+
+            <nav class="fd-toc" aria-label="Huestory sections">
+              <span class="fd-pair-label">Jump to</span>
+              <a href="#h-box1">I. The First Box</a>
+              <a href="#h-box2">II. The Second Box</a>
+              <a href="#h-synthesis">III. The Synthesis</a>
+            </nav>
+
+            <div id="h-box1" class="fd-hsection">
+              <h3>I. The First Box</h3>
+              <p class="fd-soft">Where hue'm'nity began</p>
+              <p>Judy Grahn's metaformic theory offers this: the first pattern our species consciously tracked was the menstrual cycle syncing with the moon. <a href="https://amzn.to/4eBK7wJ" target="_blank" rel="noopener"><em>Blood, Bread, and Roses</em></a> traces how women's menstrual seclusion rites, the first rites, gave hue'm'nity the abstraction of time. Blood, darkness, Earth, and woman as the original sacred pattern.</p>
+              <p>In this first orientation, the womb was Source. Not metaphorically: literally. The chalice. The vessel. The inexhaustible provider of nourishment. Societies built around this orientation were egalitarian, organized around the logic of the commons, the cycle, the return. <a href="https://amzn.to/4ffCwUH" target="_blank" rel="noopener"><em>The Chalice and the Blade</em></a> documents this orientation across cultures and millennia.</p>
+              <p>Researchers have found evidence of <a href="https://amzn.to/42tnYtm" target="_blank" rel="noopener">20,000-year-old waistbands</a>, suggesting that even in the deepest antiquity, hue'm'ns were tracking cycles, adorning bodies in relationship to the sacred pattern of blood and return.</p>
+              <p>The first abstraction hue'm'nity developed was time. And it was born from the body of a woman, in rhythm with the moon. This is where we came from. Hold it.</p>
+            </div>
+
+            <hr class="fd-rule">
+
+            <div id="h-box2" class="fd-hsection">
+              <h3>II. The Second Box</h3>
+              <p class="fd-soft">What happened when scarcity became the teacher</p>
+              <p>In the Caucasus Mountains, during a period of ice-age scarcity, domination became a survival tool. Tribes that could take from other tribes survived. Tribes that couldn't, didn't. Scarcity, not evil, not malice, but pure survival, gave birth to a new logic: take, defend, control.</p>
+              <p>This logic spread. Through migration, conquest, and colonization, it moved across the world, inverting everything the first box had held sacred. Earth as provider became sky deity as ruler. The womb as Source became the sword as power. Darkness as sacred became darkness as evil. The first abstraction of time became a second abstraction of space, and with it came a new belief: salvation is somewhere else. Not here. Not in the body. Not in the cycle. Definitely not in the dark.</p>
+              <p>Judgment was born as a survival tool of the scarce. The good box and the bad box. Us and them. Never the truth of reality, always a lens, adopted in desperation, that hardened over millennia into assumed fact.</p>
+              <p>This is not a story about villains. It is a story about what scarcity does to living beings, and how the tools of survival can calcify into the architecture of a civilization, long after the scarcity has passed.</p>
+            </div>
+
+            <hr class="fd-rule">
+
+            <div id="h-synthesis" class="fd-hsection">
+              <h3>III. The Synthesis</h3>
+              <p class="fd-soft">Forward integration, not return</p>
+              <p>We are all post-colonized. Every living hue'm'n on this planet has been shaped by both boxes: by the first logic of cycle, nourishment, and return, and by the second logic of scarcity, domination, and elsewhere. These are not external forces. They are internal architectures.</p>
+              <p>The second box was not only destruction. It gave hue'm'nity something genuinely valuable: the abstraction of space, the capacity to act upon reality rather than only respond to it. To imagine what does not yet exist. To build toward it.</p>
+              <p>The first box gave us time. The second box gave us space. The synthesis, the evolutionary move available right now, is to use the capacity of space (abstraction, intentional creation, the power to act upon reality) in service of first-box values: nourishment, interconnection, sovereignty, return.</p>
+              <p>W.i.s.dom is not a return to the first box. It is forward integration: using the tools of the second box in service of the values of the first. Anchoring into the wellspring, and then creating from that ground.</p>
+              <p>When you anchor into your wellspring, you are not doing personal development. You are participating in the actual evolutionary turn of the species.</p>
+            </div>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="continue">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= CLOSING 3: NEXT STEPS ================= -->
+          <div class="fd-step" data-step="continue" hidden>
+            <p class="fd-kicker">Continue</p>
+            <h2>Keep coming home.</h2>
+            <p>You finished. Not everyone does.</p>
+            <p>You arrived here seeking wellness. You leave knowing where it lives: in your body, in your breath, in your own words. That is not a small thing. That is the thing everything else rests on.</p>
+
+            <div class="fd-anchor-card">
+              <span class="fd-pair-label">My wellness</span>
+              <p class="fd-anchor-def" data-show="anchor"></p>
+            </div>
+
+            <h3>Amplifying &amp; Adapting</h3>
+            <p>Culturing is easier together. In Amplifying &amp; Adapting sessions, we help the culturing process along: deepening your anchor, and amplifying it into your relationships, your spaces, and your days. Choose the way that pulls at you.</p>
+
+            <div class="fd-next-cards">
+              <a class="card fd-next-card" href="BE.html#amplifying-adapting">
+                <span class="placeholder-chip">Together</span>
+                <h4>Group Sessions</h4>
+                <p>Culture your anchor alongside others doing the same work, reflecting and amplifying each other's wellness.</p>
+                <span class="fd-card-link">Explore group sessions →</span>
+              </a>
+              <a class="card fd-next-card" href="BE.html#amplifying-adapting">
+                <span class="placeholder-chip">One on one</span>
+                <h4>Individual Sessions</h4>
+                <p>Focused support for bringing your anchor into every area of your life, at your own pace.</p>
+                <span class="fd-card-link">Explore individual sessions →</span>
+              </a>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="btn-secondary" data-go="anchored">Return to a practice</button>
+              <a class="btn-primary" href="index.html#connect">Talk with us first</a>
+            </div>
+            <button type="button" class="fd-skip fd-restart" data-restart>Start the journey over</button>
+          </div>
+
+          <!-- ================= PRACTICE BAR =================
+               Shows at the bottom of every step after "You are anchored",
+               so the three practices are always one tap away. -->
+          <nav class="fd-practice-bar" aria-label="Your anchoring practices" hidden>
+            <p class="fd-practice-title">Return to a practice</p>
+            <div class="fd-practice-row">
+              <button type="button" class="fd-mini" data-go="contemplation">
+                <span class="fd-mini-icon" aria-hidden="true">🍯</span>
+                <span class="fd-mini-name">Contemplation</span>
+              </button>
+              <button type="button" class="fd-mini" data-go="visualization">
+                <span class="fd-mini-icon" aria-hidden="true">🌊</span>
+                <span class="fd-mini-name">Visualization</span>
+              </button>
+              <button type="button" class="fd-mini" data-go="meditation">
+                <span class="fd-mini-icon" aria-hidden="true">🌙</span>
+                <span class="fd-mini-name">Meditation</span>
+              </button>
+            </div>
+          </nav>
+
+        </div><!-- /.fd-frame -->
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="main.js"></script>
+  <script src="gate.js"></script>
+  <script src="BE-Foundations.js"></script>
+</body>
+</html>

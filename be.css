@@ -1,0 +1,277 @@
+/* =========================================================
+   be.css – extra pieces for the BE W.i.s.e page
+   Journey Home Vitals
+   Load after style.css and expandable.css.
+   Everything uses your site's colour variables.
+   ========================================================= */
+
+/* ---------- The accordion that holds each section's details ---------- */
+.be-more {
+  margin-top: 1.6rem;
+  border-radius: var(--radius);
+  background: var(--section-light);
+  color: var(--text);                /* dark text, whatever colour the section is */
+  box-shadow: var(--shadow);
+}
+.be-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  color: var(--text-strong);
+  border-radius: var(--radius);
+  transition: background-color .2s ease;
+}
+.be-more > summary::-webkit-details-marker { display: none; }
+.be-more > summary::after {
+  content: "+";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--action);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.be-more[open] > summary::after { content: "−"; background: var(--action-alt); color: var(--text-inverse); }
+.be-more > summary:hover { background: color-mix(in srgb, var(--action) 15%, transparent); }
+.be-more > summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+.be-more-body {
+  padding: 2rem 1.6rem 1.8rem;
+  border-top: 1px solid var(--border);
+}
+.be-more-body > .be-sub:first-child { margin-top: 1.2rem; }
+.be-more-body h2,
+.be-more-body h3,
+.be-more-body h4 { color: var(--text-strong); }
+.be-more-body a:not([class]) { color: var(--action-alt); }
+
+/* The card rails inside an accordion */
+.be-more-body .scroll-card { color: var(--text); }
+
+/* ---------- Narrow reading column for long text ---------- */
+.be-read {
+  max-width: 760px;
+}
+
+/* ---------- Section headings inside a section ---------- */
+.be-sub {
+  margin-top: 2.6rem;
+  margin-bottom: .8rem;
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  color: var(--text-strong);
+}
+
+/* ---------- "It's for you if…" and "What you'll walk away with…" ---------- */
+.be-list {
+  list-style: none;
+  display: grid;
+  gap: .7rem;
+  margin: .4rem 0 0;
+}
+.be-list li {
+  position: relative;
+  color: var(--text);
+  padding: .8rem 1rem .8rem 2.6rem;
+  background: var(--section-light);
+  border-radius: var(--radius);
+  line-height: 1.55;
+}
+.be-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 1rem;
+  top: .8rem;
+  color: var(--action);
+}
+.be-list--check li::before { content: "✓"; color: var(--action-alt); font-weight: 700; }
+
+/* ---------- Tiles in a row (three dimensions, three differences, values) ---------- */
+.be-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+.be-tile {
+  color: var(--text);
+  padding: 1.3rem 1.4rem;
+  background: var(--background);
+  border-top: 4px solid var(--action);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.be-tile h4 {
+  margin: 0 0 .2rem;
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--text-strong);
+}
+.be-tile .be-tag {
+  display: block;
+  margin-bottom: .5rem;
+  font-size: .85rem;
+  font-style: italic;
+  color: var(--text-soft);
+}
+.be-tile p { margin: 0; font-size: .98rem; }
+.be-tile p + p { margin-top: .6rem; }
+
+/* ---------- Testimonials: a row that scrolls once it overflows ---------- */
+.be-quotes {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  padding: .4rem .2rem 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.be-quote {
+  flex: 0 0 min(420px, 85%);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.4rem 1.5rem;
+  background: var(--text-inverse);
+  color: var(--text);
+  border-left: 5px solid var(--action);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+/* Long testimonials are cut short after a few lines */
+.be-quote-text {
+  max-height: 9.5em;               /* about 5–6 lines */
+  overflow: hidden;
+  position: relative;
+}
+.be-quote-text.is-clamped::after { /* soft fade at the cut */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3em;
+  background: linear-gradient(transparent, var(--text-inverse));
+}
+.be-quote.is-expanded .be-quote-text { max-height: none; }
+.be-quote.is-expanded .be-quote-text::after { display: none; }
+.be-quote-text p { font-size: 1rem; line-height: 1.6; }
+.be-quote-text p + p { margin-top: .7rem; }
+.be-readmore {
+  align-self: flex-start;
+  margin-top: .5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action-alt);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.be-readmore:hover { text-decoration: underline; }
+.be-quote figcaption {
+  margin-top: auto;
+  padding-top: .9rem;
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.be-quotes-hint {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Little pills (forms of exchange) ---------- */
+.be-pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .4rem 0 0;
+}
+.be-pills li {
+  padding: .3rem .9rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: .92rem;
+  background: var(--section-light);
+}
+
+.be-note {
+  font-size: .9rem;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+/* ---------- Image or video spot beside text ---------- */
+.be-media {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--text-soft);
+}
+.be-media img,
+.be-media video,
+.be-media iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+/* ---------- Values / prices ---------- */
+.be-tile .be-value {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  color: var(--text-strong);
+  line-height: 1.1;
+}
+
+/* Small label above headings on light sections: easier to read */
+.sectionlight .eyebrow-inverse { color: var(--action-alt); }
+
+/* ---------- Inside a detail panel ---------- */
+.detail-panel h4 {
+  margin: 1.4rem 0 .5rem;
+  font-family: var(--font-head);
+  color: var(--text-strong);
+}
+.detail-panel ul {
+  margin: .4rem 0 0 1.2rem;
+}
+.detail-panel li + li { margin-top: .35rem; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .be-quote { padding: 1.2rem 1.2rem; }
+  .be-more-body { padding: .3rem 1.1rem 1.4rem; }
+  .be-more > summary { padding: .9rem 1.1rem; }
+}
+
+/* List items stand out a little inside the light accordion */
+.be-more-body .be-list li { background: var(--background); }
+
+/* BE page only: its own background image */
+body.be-page {
+  background-image:
+    linear-gradient(rgba(233, 223, 210, .72), rgba(233, 223, 210, .72)),
+    url('images/IfeMed.jpg');
+}
+/* BE page: the hero starts at the very top, so the menu floats over it */
+.BE-lead.page {
+  margin-top: 0;
+}

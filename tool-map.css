@@ -1,0 +1,248 @@
+/* =========================================================
+   tool-map.css – the pinch-and-zoom map for T.O.O.L.S. pages
+   Journey Home Vitals
+   ---------------------------------------------------------
+   Works with tool-map.js. Any tool page can use it:
+   add <link rel="stylesheet" href="tool-map.css"> after tool.css.
+
+   COLOURS: each colour family is a class that sets --c.
+   Put the class on a map region, map item, or a .tool-group
+   in the directory, and they all match. Change a colour here
+   and it changes everywhere on the page.
+   ========================================================= */
+
+.tmap-c-open   { --c: #6b3a2a; }   /* deep brown: autonomy / read first */
+.tmap-c-found  { --c: #b0603a; }   /* terracotta: the foundations */
+.tmap-c-before { --c: #a87822; }   /* ochre: before */
+.tmap-c-during { --c: #2c7772; }   /* teal: during */
+.tmap-c-after  { --c: #7a4766; }   /* plum: after */
+
+
+/* ---------- The map frame ---------- */
+.tmap {
+  position: relative;
+  margin: 1rem 0 0;
+}
+
+.tmap-viewport {
+  position: relative;
+  height: clamp(420px, 68vh, 720px);
+  overflow: hidden;
+  border: 0px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--section-light) 85%, white);
+  box-shadow: var(--shadow);
+  touch-action: none;          /* the map handles its own pinch and drag */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.tmap-viewport.is-dragging { cursor: grabbing; }
+
+.tmap-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  --tmap-zoom: 1;
+}
+.tmap-canvas.is-animating { transition: transform .4s ease; }
+
+/* ---------- Controls (+, −, whole map), just above the map ---------- */
+.tmap-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: .4rem;
+  margin-bottom: .5rem;
+}
+.tmap-controls button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--text-inverse);
+  color: var(--text-strong);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.tmap-controls button:hover { background: var(--section-light); }
+.tmap-controls button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.tmap-hint {
+  margin-top: .5rem;
+  font-size: .9rem;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+/* ---------- Things on the map ---------- */
+.tmap-canvas a,
+.tmap-canvas a:hover { text-decoration: none; }
+.tmap-canvas a::after { display: none; }
+.tmap-canvas a { -webkit-user-drag: none; }
+
+/* Big coloured areas (Before, During, After) */
+.tmap-region {
+  position: absolute;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--c) 13%, white);
+  border: 3px solid color-mix(in srgb, var(--c) 45%, white);
+  cursor: zoom-in;
+}
+.tmap-region-title {
+  position: absolute;
+  top: 22px;
+  left: 30px;
+  right: 30px;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 46px;
+  line-height: 1.1;
+  color: var(--c);
+  pointer-events: none;
+}
+
+/* Banner across the top (read this first) */
+.tmap-banner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 40px;
+  border-radius: 22px;
+  background: var(--c);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 40px;
+  line-height: 1.15;
+}
+.tmap-banner small {
+  font-family: var(--font-body);
+  font-size: 22px;
+  opacity: .9;
+  margin-top: 6px;
+}
+
+/* Row of little buttons (same colour family) */
+.tmap-pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+/* Individual items: the "conglomeration" inside each region */
+.tmap-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid color-mix(in srgb, var(--c) 35%, white);
+  border-left: 8px solid var(--c);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  box-shadow: 0 4px 14px rgba(0,0,0,.07);
+}
+
+/* Little numbered steps (a ladder) */
+.tmap-step {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid color-mix(in srgb, var(--c) 35%, white);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.1;
+}
+.tmap-step b {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: 14px;
+}
+.tmap-label {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 24px;
+  color: var(--c);
+  pointer-events: none;
+}
+
+/* Extra words that fade in as you zoom closer */
+.tmap-detail {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text);
+  opacity: clamp(0, calc((var(--tmap-zoom) - 1.5) * 2.5), 1);
+  pointer-events: none;
+}
+
+.tmap-arrow {
+  position: absolute;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.tmap-pill:hover, .tmap-banner:hover { filter: brightness(1.08); }
+.tmap-item:hover, .tmap-step:hover { border-color: var(--c); }
+.tmap-canvas a:focus-visible {
+  outline: 4px solid var(--c);
+  outline-offset: 4px;
+}
+
+
+/* ---------- The directory, colour-matched to the map ---------- */
+.tool-group[class*="tmap-c-"] .tool-group-title {
+  color: var(--c);
+  border-bottom-color: var(--c);
+}
+.tool-group[class*="tmap-c-"] .tool-entry {
+  border-left: 5px solid var(--c);
+}
+.tmap-back {
+  display: inline-block;
+  margin: .2rem 0 1.4rem;
+  font-size: .95rem;
+}
+
+.tool-updated {
+  font-size: .95rem;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmap-canvas.is-animating { transition: none; }
+}

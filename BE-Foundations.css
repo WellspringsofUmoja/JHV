@@ -1,0 +1,575 @@
+/* =========================================================
+   BE-Foundations.css — BE Foundations, step by step
+   Load after style.css. Uses the site's own color variables.
+   ========================================================= */
+
+/* Pages with their own hero photo: skip the body photo download */
+.no-photo-bg { background-image: none; }
+
+/* ===== The journey area ===== */
+.fd-section .section-inner {
+  max-width: 760px;
+}
+
+/* ===== Progress dots ===== */
+/* African print behind the whole journey area */
+.fd-section {
+  background-color: var(--section-light);
+  background-image: url('images/AfricanPrintBG.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.fd-progress {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+  margin: 0 auto 1.6rem;
+  padding: .8rem 1rem .6rem;
+  counter-reset: none;
+  /* a soft light strip so the dots read clearly over the print */
+  background: color-mix(in srgb, var(--section-light) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+}
+.fd-progress li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  position: relative;
+}
+/* the line between dots */
+.fd-progress li:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.fd-progress li.is-done::before,
+.fd-progress li.is-current::before { background: var(--action); }
+.fd-dot {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--section-light);
+  border: 2px solid var(--border-strong);
+}
+.fd-progress li.is-done .fd-dot { background: var(--action); border-color: var(--action); }
+.fd-progress li.is-current .fd-dot {
+  background: var(--section-strong);
+  border-color: var(--section-strong);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--action) 30%, transparent);
+}
+.fd-dot-label {
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.fd-progress li.is-current .fd-dot-label { color: var(--text-strong); font-weight: 700; }
+
+/* ===== The frame that holds each step ===== */
+.fd-frame {
+  /* light and see-through, with the print softly blurred behind it */
+  background: color-mix(in srgb, var(--section-light) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--action);
+  padding: 2.2rem 2.4rem;
+  color: var(--text);
+}
+
+.fd-step { animation: fdIn .4s ease; }
+@keyframes fdIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fd-step { animation: none; } }
+
+.fd-step h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 1rem;
+}
+.fd-step h2:focus { outline: none; }
+.fd-step h3 {
+  font-family: var(--font-head);
+  color: var(--text-strong);
+  font-size: 1.2rem;
+  margin: 1.8rem 0 .6rem;
+}
+.fd-step p + p { margin-top: .9rem; }
+
+.fd-kicker {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--action-alt);
+  margin-bottom: .5rem;
+}
+.fd-soft {
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+/* ===== Video & audio ===== */
+.fd-video {
+  margin: 1.4rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--section-deep, #3B2A1E);
+  box-shadow: var(--shadow);
+  aspect-ratio: 16 / 9;
+}
+.fd-video video,
+.fd-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.fd-after-video { margin-top: .4rem; }
+.fd-after-video .fd-next { margin-top: .8rem; }
+
+.fd-audio {
+  margin: 1.2rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--section-strong);
+}
+.fd-audio-label {
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-inverse);
+  opacity: .85;
+  margin-bottom: .6rem;
+}
+.fd-audio audio { width: 100%; display: block; }
+
+/* ===== Writing boxes ===== */
+.fd-label {
+  display: block;
+  margin: 1.4rem 0 .4rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.fd-step textarea {
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--section-light);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+.fd-step textarea:focus {
+  outline: none;
+  border-color: var(--action-alt);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--action-alt) 25%, transparent);
+}
+
+/* ===== Buttons ===== */
+.fd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem 1rem;
+  margin-top: 1.8rem;
+}
+.fd-step button { font-family: inherit; cursor: pointer; }
+.fd-next { border: none; font-size: 1rem; }
+.fd-next:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.fd-back,
+.fd-skip {
+  background: none;
+  border: none;
+  padding: .3rem 0;
+  color: var(--text-strong);
+  font-size: .92rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fd-skip { display: block; margin-top: 1rem; color: var(--text-soft); }
+.fd-restart { margin: 1.6rem auto 0; }
+
+/* Yes / not quite */
+.fd-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 1rem;
+}
+.fd-choice {
+  flex: 1 1 200px;
+  padding: .9rem 1.2rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--section-light);
+  color: var(--text-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background .2s, border-color .2s;
+}
+.fd-choice:hover { border-color: var(--action); background: color-mix(in srgb, var(--action) 12%, var(--section-light)); }
+
+/* ===== Showing their words back ===== */
+.fd-echo {
+  margin: 1rem 0 1.2rem;
+}
+.fd-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.fd-pair > div,
+.fd-anchor-card {
+  padding: 1rem 1.2rem;
+  background: var(--section-light);
+  border-left: 4px solid var(--action-alt);
+  border-radius: 0 12px 12px 0;
+}
+.fd-pair p { font-style: italic; margin-top: .3rem; }
+.fd-pair-label {
+  display: block;
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--action-alt);
+}
+.fd-anchor-card { margin: 1.4rem 0 .8rem; border-left-color: var(--action); }
+.fd-anchor-def {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  color: var(--text-strong);
+  margin-top: .4rem;
+  line-height: 1.45;
+}
+.fd-anchor-felt { color: var(--text-soft); margin-top: .4rem; font-size: .95rem; }
+.fd-anchor-felt:empty { display: none; }
+
+/* ===== Choosing a path ===== */
+.fd-choose-title { text-align: center; }
+.fd-paths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.fd-path {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  padding: 1.4rem 1rem;
+  text-align: center;
+  background: var(--section-light);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--action-alt);
+  border-radius: var(--radius);
+  color: var(--text);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.fd-path:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.fd-path-icon { font-size: 1.8rem; }
+.fd-path-name {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  color: var(--text-strong);
+}
+.fd-path-text { font-size: .9rem; line-height: 1.5; }
+
+/* ===== Prompts & visualization steps ===== */
+.fd-prompts,
+.fd-visual-steps {
+  margin: .6rem 0 0 1.3rem;
+}
+.fd-prompts li,
+.fd-visual-steps li {
+  margin-bottom: .55rem;
+  padding-left: .3rem;
+}
+.fd-visual-steps li::marker { color: var(--action); font-weight: 700; }
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  .fd-frame { padding: 1.4rem 1.1rem; }
+  .fd-pair,
+  .fd-paths { grid-template-columns: 1fr; }
+  .fd-dot-label { display: none; }
+  .fd-actions { flex-direction: column-reverse; align-items: stretch; }
+  .fd-actions .btn-primary { text-align: center; }
+  .fd-back { align-self: center; }
+}
+
+/* Touch screens: no lift on tap */
+@media (hover: none) {
+  .fd-path:hover { transform: none; box-shadow: none; }
+}
+
+/* =========================================================
+   CLOSINGS: Culturing, Huestory, Next steps
+   ========================================================= */
+.fd-rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+.fd-signoff {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--text-strong);
+}
+.fd-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem 1.2rem;
+}
+.fd-skip.fd-inline { display: inline; margin: 0; }
+
+/* Yes / not sure, answered in place */
+.fd-choice.is-picked {
+  background: var(--section-strong);
+  border-color: var(--section-strong);
+  color: var(--text-inverse);
+}
+.fd-reveal {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--section-light);
+  border-left: 4px solid var(--action);
+  border-radius: 0 12px 12px 0;
+  animation: fdIn .3s ease;
+}
+
+/* Huestory jump links */
+.fd-toc {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin: 1.4rem 0 2rem;
+  padding: 1rem 1.2rem;
+  background: var(--section-light);
+  border-radius: 12px;
+}
+.fd-toc a {
+  padding: .55rem 1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.fd-toc a:hover { background: color-mix(in srgb, var(--action) 12%, var(--section-light)); }
+.fd-toc a::after { display: none; }
+.fd-hsection { scroll-margin-top: 100px; }
+.fd-hsection h3 { margin-top: 0; }
+.fd-hsection .fd-soft { margin-bottom: 1rem; }
+.fd-step a:not(.btn-primary):not(.btn-secondary):not(.card) {
+  color: var(--action-alt);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fd-step a:not(.btn-primary):not(.btn-secondary)::after { display: none; }
+
+/* Next-step cards */
+.fd-next-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0 .4rem;
+}
+.fd-next-card {
+  background: var(--section-light);
+  border-top-color: var(--action-alt);
+  text-align: left;
+}
+.fd-next-card h4 {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  color: var(--text-strong);
+  margin-bottom: .4rem;
+}
+.fd-card-link {
+  display: inline-block;
+  margin-top: .8rem;
+  font-weight: 700;
+  color: var(--action-alt);
+}
+
+@media (max-width: 600px) {
+  .fd-next-cards { grid-template-columns: 1fr; }
+  .fd-actions-right { flex-direction: column-reverse; align-items: stretch; }
+  .fd-actions-right .btn-primary { text-align: center; }
+  .fd-skip.fd-inline { text-align: center; }
+}
+
+/* Readable tags on the light next-step cards */
+.fd-next-card .placeholder-chip {
+  color: var(--section-strong);
+  background: var(--section);
+}
+/* Keep card text its normal color on hover (site links turn warm) */
+.fd-next-card:hover,
+.fd-next-card:hover p { color: var(--text); }
+
+/* Buttons that are <button>s match the link-buttons */
+.fd-step .btn-primary,
+.fd-step .btn-secondary {
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Phones: fixed backgrounds misbehave, so let the print scroll */
+@media (max-width: 760px) {
+  .fd-section { background-attachment: scroll; }
+  .fd-progress { border-radius: 16px; }
+}
+
+/* =========================================================
+   PRACTICE BAR — the three practices at the bottom of every
+   step after "You are anchored"
+   ========================================================= */
+.fd-practice-bar {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.fd-practice-title {
+  text-align: center;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-bottom: .8rem;
+}
+.fd-practice-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .7rem;
+}
+.fd-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem .6rem;
+  background: var(--section-light);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-strong);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.fd-mini:hover { border-color: var(--action-alt); }
+.fd-mini.is-here {
+  background: var(--action-alt);
+  border-color: var(--action-alt);
+  color: var(--text-inverse);
+}
+.fd-mini-icon { font-size: 1.15rem; }
+
+@media (max-width: 600px) {
+  .fd-practice-row { gap: .4rem; }
+  .fd-mini { flex-direction: column; gap: .15rem; padding: .6rem .3rem; border-radius: 14px; font-size: .8rem; }
+}
+
+/* =========================================================
+   CONTEMPLATION: fulfillment, purpose, resilience cards
+   ========================================================= */
+.fd-contemplations {
+  display: grid;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+.fd-contemplation {
+  padding: 1.2rem 1.4rem;
+  background: var(--section-light);
+  color: var(--text);
+  border-left: 4px solid var(--action);
+  border-radius: var(--radius);
+}
+.fd-contemplation h3 { margin-bottom: .5rem; }
+.fd-contemplation p + p { margin-top: .7rem; }
+.fd-affirm {
+  font-family: var(--font-head);
+  font-style: italic;
+  color: var(--text-strong);
+}
+.fd-ask {
+  font-weight: 600;
+}
+
+/* =========================================================
+   VISUALIZATION: a small colour dot beside each step
+   ========================================================= */
+.fd-swatch {
+  display: inline-block;
+  width: .9rem;
+  height: .9rem;
+  margin-right: .45rem;
+  border-radius: 50%;
+  vertical-align: -.05rem;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .12);
+}
+.fd-bloom li + li { margin-top: .9rem; }
+.fd-bloom { padding-left: 2.1rem; }   /* room for the "10." */
+
+/* Bandcamp song player (Meditation step) */
+.fd-bandcamp {
+  display: block;
+  width: 100%;
+  height: 120px;
+  border: 0;
+  border-radius: var(--radius);
+  margin: .6rem 0 .4rem;
+}
+
+/* =========================================================
+   PROGRESS DOTS AS BUTTONS: tap any stage you've reached
+   ========================================================= */
+.fd-dot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.fd-dot-btn:disabled { cursor: default; opacity: .6; }
+.fd-dot-btn:not(:disabled):hover .fd-dot { transform: scale(1.25); }
+.fd-dot-btn:not(:disabled):hover .fd-dot-label { color: var(--text-strong); text-decoration: underline; }
+.fd-dot-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 8px; }
+.fd-dot { transition: transform .15s ease; }
