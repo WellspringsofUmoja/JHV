@@ -460,3 +460,23 @@ footer .dropdown-inverse {
 footer .has-dropdown:hover .dropdown-inverse,
 footer .has-dropdown:focus-within .dropdown-inverse,
 footer .has-dropdown.is-open .dropdown-inverse { display: block; }
+
+/* Footer Social dropdown: opens upward, icons in a row */
+.footer-social .dropdown {
+  top: auto;
+  bottom: 100%;
+  border-radius: 10px 10px 0 0;
+  min-width: auto;
+}
+.footer-social .icon-row {
+  border-top: none;
+  margin-top: 0;
+  padding: .5rem .6rem;
+}
+.footer-social .caret {
+  display: inline-block;
+  transition: transform .2s ease;
+}
+.footer-social.is-open .caret {
+  transform: rotate(180deg);   /* the ▾ flips to ▴ when open */
+}

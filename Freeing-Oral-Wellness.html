@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Freeing Oral Wellness – Journey Home Vitals</title>
-
+ 
   <link rel="stylesheet" href="nav.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tool.css">
   <!-- Email gate: unlock right away for visitors who already signed up -->
   <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
-
+  <script src="value.js"></script>
   <!-- Small extras just for this tool (tables), so tool.css stays the same -->
   <style>
     .fow-table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
@@ -22,19 +22,15 @@
     .fow-new { display: inline-block; font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--action-alt); color: var(--text-inverse); vertical-align: middle; margin-left: .3rem; }
   </style>
 </head>
-
-<body class="no-photo-bg">
+ 
+<body class="no-photo-bg freeing-oral-wellness">
   <div id="header-mount"></div>
-
+ 
   <main class="site">
-
+ 
     <!-- ===== HERO ===== -->
-    <!-- No photo yet, so the hero is one column (the inline style below).
-         To add a photo: delete the style="..." on tool-hero-inner and put
-         <img class="tool-hero-img" src="images/your-photo.jpg" alt="...">
-         right after the closing </div> of tool-hero-text. -->
     <section class="tool-hero">
-      <div class="section-inner tool-hero-inner" style="grid-template-columns:1fr;max-width:820px">
+      <div class="section-inner tool-hero-inner">
         <div class="tool-hero-text">
           <p class="tool-badge">One of our T.O.O.L.S.</p>
           <h1>Freeing Oral Wellness</h1>
@@ -45,10 +41,11 @@
             <a class="btn-secondary" href="#go-deeper">Go deeper together</a>
           </div>
         </div>
+        <img class="tool-hero-img" src="images/FreeingOralWellness.jpg" alt="Freeing Oral Wellness">
       </div>
     </section>
-
-
+ 
+ 
     <!-- ===== EMAIL GATE ===== -->
     <section class="tool-gate-section" id="unlock">
       <div class="section-inner">
@@ -56,36 +53,36 @@
           <p class="tool-badge">Open this tool</p>
           <h2>Step inside</h2>
           <p>Share your email to open Freeing Oral Wellness. One email opens all of our T.O.O.L.S., and we'll let you know as they grow. No password, no account.</p>
-
+ 
           <form name="tools-access" method="POST" action="/Freeing-Oral-Wellness.html?unlocked=1"
                 data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="tools-access">
             <input type="hidden" name="tool" value="Freeing Oral Wellness">
             <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
-
+ 
             <label class="tool-gate-label" for="gateName">Your name <span class="tool-gate-optional">(optional)</span></label>
             <input type="text" id="gateName" name="name" autocomplete="name">
-
+ 
             <label class="tool-gate-label" for="gateEmail">Your email</label>
             <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="you@example.com">
-
+ 
             <label class="tool-gate-consent">
               <input type="checkbox" name="consent" value="yes" required>
               <span>Yes, Journey Home Vitals may email me now and then. I can unsubscribe anytime.</span>
             </label>
-
+ 
             <button type="submit" class="btn-primary">Open the tool</button>
             <p class="tool-gate-status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
-
-
+ 
+ 
     <!-- ===== DIRECTORY ===== -->
     <section class="tool-body" id="directory" data-gated>
       <div class="section-inner">
-
+ 
         <div class="tool-search">
           <label for="toolSearch" class="tool-search-label">Search this tool</label>
           <div class="tool-search-box">
@@ -94,15 +91,15 @@
           </div>
           <p class="tool-search-status" aria-live="polite"></p>
         </div>
-
+ 
         <!-- No tabs: everything sits in one always-visible section, in groups. -->
         <div class="tool-section" data-section="oral-wellness" data-always>
-
-
+ 
+ 
           <!-- ================= OUR STORY ================= -->
           <div class="tool-group" id="our-story">
             <h2 class="tool-group-title">Why I wrote this</h2>
-
+ 
             <details class="tool-entry" id="the-back-story" data-keywords="story childhood fluoride fluorosis mercury fillings root canal braces holistic">
               <summary>The back story</summary>
               <div class="tool-entry-body">
@@ -110,7 +107,7 @@
                 <p>By adulthood, I had mercury fillings in every tooth possible, a root canal, and various misalignments stemming from misinformation that never addressed the underlying causes. So when it became my responsibility to safeguard my own health, and eventually my children's, I chose a different, more holistic approach. I removed all of the mercury, extracted the root canal, and began to explore what oral wellness was before this modern, scarcity-based society, and what it could be in the post-colonized, intentionally co-creative, symbiotically abundant one I believe we're stepping into as a species.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="pregnancy-turning-point" data-keywords="pregnancy pele antibiotic nursing decay dried fruit white flour raw milk bone broth lugol's iodine">
               <summary>A pregnancy turning point</summary>
               <div class="tool-entry-body">
@@ -121,7 +118,7 @@
                 <p>But as he continued to mature, his dental issues returned and worsened. And when my second son, Aiyé, started showing decay too (more mildly, and despite never being exposed to antibiotics), I finally accepted that a comprehensive dietary and oral wellness overhaul was necessary.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="family-pattern" data-keywords="family history grandmother dentures pattern generations extraction">
               <summary>Family history reveals a pattern</summary>
               <div class="tool-entry-body">
@@ -130,7 +127,7 @@
                 <p>That revelation helped me integrate that generations before me (my father, my grandmother, and now my sons) had struggled with relentless decay despite following conventional dental advice. Merely obeying the dentist's recommendations wasn't enough. I needed a fundamentally different strategy, rooted in traditional nutrition and holistic oral care.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="traditional-solutions" data-keywords="weston price foundation hydroxyapatite bone powder egg shells pearls calcium raw milk sugary drinks mirror">
               <summary>Discovering traditional solutions</summary>
               <div class="tool-entry-body">
@@ -139,7 +136,7 @@
                 <p>When I finally brought bone powder into our diet, preparing it in a palatable form and applying it topically to their teeth, the trajectory began to shift.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="why-this-tool" data-keywords="why this tool covers fluoride remineralize hydroxyapatite decay extractions prevention">
               <summary>What this tool covers</summary>
               <div class="tool-entry-body">
@@ -154,12 +151,12 @@
               </div>
             </details>
           </div>
-
-
+ 
+ 
           <!-- ================= ANCESTRAL NUTRITION ================= -->
           <div class="tool-group" id="nutrition">
             <h2 class="tool-group-title">The foundation: ancestral nutrition</h2>
-
+ 
             <details class="tool-entry" id="indigenous-diets" data-keywords="indigenous diets weston price 1920s traditional cavities displacing foods white flour sugar seed oils">
               <summary>Why Indigenous diets matter</summary>
               <div class="tool-entry-body">
@@ -174,7 +171,7 @@
                 <p>Freeing oral wellness means reclaiming that ancestral w.i.s.dom. The diet alone isn't a silver bullet, but it's a solid foundation. For deeper study, explore the <a href="https://www.westonaprice.org/" target="_blank" rel="noopener">Weston A. Price Foundation</a>, and our own <a href="GATHER.html#ancestral-nutrition-101">Ancestral Nutrition 101</a>.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="vitamins-adk" data-keywords="vitamin a retinol vitamin d d3 vitamin k2 mk-4 fat soluble activators liver cod liver oil butter egg yolks organ meats roe">
               <summary>Vitamins A, D, and K2: the synergistic trio</summary>
               <div class="tool-entry-body">
@@ -191,7 +188,7 @@
                 <p class="fow-callout"><strong>How they work together:</strong> vitamin A activates mineral and protein use, vitamin D manages calcium and phosphate, and vitamin K2 makes sure calcium is deposited in bones and teeth. Traditional diets rich in animal fats, organs, and seafood supplied this trio in balance, which is exactly what modern industrial diets often lack.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="nutrition-protocols" data-keywords="protocols animal fats seed oils butter ghee tallow lard mineral rich freshly milled grains honey maple dried fruit sugary drinks night spring water how we eat fats first">
               <summary>How we eat: simple ancestral principles</summary>
               <div class="tool-entry-body">
@@ -219,12 +216,12 @@
               </div>
             </details>
           </div>
-
-
+ 
+ 
           <!-- ================= CALCIUM & TOOTH FOOD ================= -->
           <div class="tool-group" id="tooth-food-group">
             <h2 class="tool-group-title">Calcium, hydroxyapatite, and tooth food</h2>
-
+ 
             <details class="tool-entry" id="diet-not-enough" data-keywords="diet not enough calcium gum infections extraction lineage bones raw milk">
               <summary>Why diet alone wasn't enough</summary>
               <div class="tool-entry-body">
@@ -232,7 +229,7 @@
                 <p><strong>The root cause:</strong> our lineage (and likely many others) lacks sufficient calcium, because we don't traditionally eat bones or drink raw milk. Drinking raw milk daily raised our calcium modestly, but not to the level apparently needed to stop decay.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="restoring-calcium" data-keywords="bones chicken feet hydroxyapatite nano micro bliss energetics safety">
               <summary>Restoring calcium: from bones to hydroxyapatite</summary>
               <div class="tool-entry-body">
@@ -247,7 +244,7 @@
                 </ul>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="diy-hydroxyapatite" data-keywords="diy recipe micro hydroxyapatite bone powder broth simmer pressure cooker blend dry oven dehydrator sift">
               <summary>DIY micro-hydroxyapatite (bone powder)</summary>
               <div class="tool-entry-body">
@@ -277,7 +274,7 @@
                 <p class="fow-callout">You now have a calcium-rich micro-hydroxyapatite powder you can add to soups, smoothies, and sauces, use in tooth food, and store airtight for several months.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="tooth-food" data-keywords="tooth food recipe royal blend fermented cod liver oil butter oil hydroxyapatite paste nighttime application remineralize pain">
               <summary>Tooth food: the recipe and how to use it</summary>
               <div class="tool-entry-body">
@@ -290,7 +287,7 @@
                 <p>Feel free to adapt it to your family, but keep the core: micro-hydroxyapatite plus a vitamin-rich fat base (tallow, lard, and emu oil are other great options), applied overnight.</p>
               </div>
             </details>
-
+ 
             <!-- NEW. Ife: add your amount of gelatin where marked. -->
             <details class="tool-entry" id="tooth-food-gelatin" data-keywords="gelatin collagen protein scaffold texture enamel regenerate keratin research orawellness new">
               <summary>Adding gelatin to tooth food <span class="fow-new">New</span></summary>
@@ -301,7 +298,7 @@
                 <p>Gelatin is a protein, made from collagen. So my sense is that it may offer a similar kind of scaffold, alongside the minerals and fat-soluble vitamins already in our tooth food. The research is still young, but the texture alone has made it worth it for us.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="primal-puddy" data-keywords="primal puddy bliss energetics alternative discount code commercial">
               <summary>An alternative: Primal Puddy</summary>
               <div class="tool-entry-body">
@@ -309,7 +306,7 @@
                 <p>Use the code <strong>IFESHEPSUMA'AT</strong> for 10% off at checkout.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="tooth-food-children" data-keywords="children kids night sleeping taste aversion chocolate nut butter flavor">
               <summary>Tooth food for children</summary>
               <div class="tool-entry-body">
@@ -320,12 +317,12 @@
               </div>
             </details>
           </div>
-
-
+ 
+ 
           <!-- ================= REMINERALIZATION ================= -->
           <div class="tool-group" id="remineralization">
             <h2 class="tool-group-title">Remineralizing, and caring for cavities</h2>
-
+ 
             <details class="tool-entry" id="which-cavities" data-keywords="cavities remineralize brown spots soft flat concave black advanced decay dentin">
               <summary>Which cavities can remineralize?</summary>
               <div class="tool-entry-body">
@@ -336,7 +333,7 @@
                 </ul>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="advanced-cavities" data-keywords="advanced cavity filling composite mercury amalgam packing beeswax tallow emu oil monitor mirror">
               <summary>Options for advanced cavities</summary>
               <div class="tool-entry-body">
@@ -348,7 +345,7 @@
                 <p class="fow-callout">Prevention through a traditional, nutrient-rich diet is ideal. For existing decay, catch it early, while it's soft and flat and brown, for the best chance at natural repair.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="action-plan" data-keywords="action plan new decay early lesion lugol's iodine ozone plaque nightly">
               <summary>An action plan for new decay</summary>
               <div class="tool-entry-body">
@@ -368,12 +365,12 @@
               </div>
             </details>
           </div>
-
-
+ 
+ 
           <!-- ================= DAILY PRACTICES ================= -->
           <div class="tool-group" id="daily-practices">
             <h2 class="tool-group-title">Daily practices</h2>
-
+ 
             <details class="tool-entry" id="brushing" data-keywords="brushing tooth powder bentonite clay baking soda wintergreen fennel essential oil natural bristle boar horse toothbrush">
               <summary>Brushing, and our tooth powder</summary>
               <div class="tool-entry-body">
@@ -386,7 +383,7 @@
                 <p><strong>A store-bought option we've tried:</strong> <a href="https://amzn.to/49uWCI0" target="_blank" rel="noopener sponsored">Earth Paste</a> is ready to use, with a decent ingredient list, but it contains colloidal silver, and daily use of that feels risky to us.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="oral-routine" data-keywords="floss silk water pick flossing gaps gum stimulation dental tools mirror mineral cell salts wiping cloth babies">
               <summary>Flossing, water-picking, and our full routine</summary>
               <div class="tool-entry-body">
@@ -401,7 +398,7 @@
                 </ol>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="oil-pulling" data-keywords="oil pulling coconut swish gums toxins clove peppermint">
               <summary>Supporting the gums: oil pulling</summary>
               <div class="tool-entry-body">
@@ -409,12 +406,12 @@
               </div>
             </details>
           </div>
-
-
+ 
+ 
           <!-- ================= EXTRACTIONS ================= -->
           <div class="tool-group" id="extractions">
             <h2 class="tool-group-title">If extraction is unavoidable</h2>
-
+ 
             <details class="tool-entry" id="extraction-care" data-keywords="extraction pull tooth before after healing vitamin a cod liver oil arnica dmso white willow bark clove oil ice cream comfort">
               <summary>Caring for yourself before and after</summary>
               <div class="tool-entry-body">
@@ -430,12 +427,12 @@
               </div>
             </details>
           </div>
-
-
+ 
+ 
           <!-- ================= WHERE WE ARE NOW ================= -->
           <div class="tool-group" id="where-we-are">
             <h2 class="tool-group-title">Where we are now</h2>
-
+ 
             <details class="tool-entry" id="our-sons-now" data-keywords="sons pele aiye current situation scars remineralized monitoring">
               <summary>What I hope for you, and where our sons are now</summary>
               <div class="tool-entry-body">
@@ -452,7 +449,7 @@
                 <p>For children's teeth that are stable but cosmetically imperfect, we simply monitor. If bullying or self-esteem ever became a concern, we'd consider aesthetic covers, but in our safe home, our children are comfortable with how they look.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="why-this-story-matters" data-keywords="thank you vulnerability perception testimony closing weston price teach">
               <summary>Why this story matters</summary>
               <div class="tool-entry-body">
@@ -466,7 +463,7 @@
                 <p class="fow-callout">Weston A. Price's famous last words were, "You teach, you teach, you teach!" In that spirit, we offer this as a teaching tool. May you receive it with a sense of overflowing wellness and peace.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="resources" data-keywords="resources links books nutrition and physical degeneration podcast dominik nischwitz">
               <summary>More resources</summary>
               <div class="tool-entry-body">
@@ -480,16 +477,16 @@
               </div>
             </details>
           </div>
-
+ 
         </div>
-
+ 
         <p class="tool-no-results" hidden>Nothing matches that search yet. Try a simpler word, or <a href="index.html#connect">ask us directly</a>.</p>
-
+ 
         <p class="tool-closing-note">Nothing here is medical or dental advice. It's our family's experience, offered for your own sovereign exploration.</p>
         <p class="tool-disclosure">Some links on this page are affiliate links. They don't change your price.</p>
       </div>
     </section>
-
+ 
     <!-- ===== GO DEEPER TOGETHER ===== -->
     <section class="sectionstrong tool-deeper" id="go-deeper">
       <div class="section-inner">
@@ -515,13 +512,14 @@
         </div>
       </div>
     </section>
-
+ 
   </main>
-
+ 
   <div id="footer-mount"></div>
-
+ 
   <script src="main.js"></script>
   <script src="gate.js"></script>
   <script src="tool.js"></script>
 </body>
 </html>
+ 

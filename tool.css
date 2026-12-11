@@ -529,3 +529,8 @@ html.tools-unlocked .tool-gate-section { display: none; }
     linear-gradient(rgba(233, 223, 210, .55), rgba(233, 223, 210, .55)),
     url('images/twists/Title-Page.jpg') center / cover;
 }
+.freeing-oral-wellness .tool-hero {
+  background:
+    linear-gradient(rgba(233, 223, 210, .55), rgba(233, 223, 210, .55)),
+    url('images/FreeingOralWellnessnotext.jpg') center / cover;
+}

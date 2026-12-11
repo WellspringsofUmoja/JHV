@@ -130,7 +130,7 @@
         <button type="button" class="rcp-invite-close" aria-label="Close">×</button>
         <p class="rcp-invite-eyebrow">A gentle invitation</p>
         <h2 id="rcpInviteTitle">Has this been of value to you?</h2>
-        <p>You've returned a few times now, and that warms our hearts. Everything here is offered freely, never stuck behind a paywall.</p>
+        <p>You've returned a few times now, and that nourishes us deeply. Everything here is offered freely, never stuck behind a paywall.</p>
         <p>If you've found value here, you're welcome to share how you value it, in whatever form and amount feels right.</p>
         <div class="rcp-invite-actions">
           <a class="btn-primary rcp-invite-yes" href="${PAGE_LINK}">Share your value</a>

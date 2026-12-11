@@ -1002,3 +1002,8 @@ h3.invert {
   line-height: 1.55;
 }
 .key-takeaways li:last-child { margin-bottom: 0; }
+
+.topbar a:hover {
+  color: var(--text-inverse);
+}
+

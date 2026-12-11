@@ -4,19 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Energetic Tending</title>
-
+ 
   <link rel="stylesheet" href="nav.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tool.css">
   <!-- Email gate: unlock right away for visitors who already signed up -->
   <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
+   <script src="value.js"></script>
 </head>
-
+ 
 <body class="no-photo-bg">
   <div id="header-mount"></div>
-
+ 
   <main class="site">
-
+ 
     <!-- ===== HERO ===== -->
     <!-- No photo yet, so the hero is one column (the inline style below).
          To add a photo: delete the style="..." on tool-hero-inner and put
@@ -37,7 +38,7 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- ===== EMAIL GATE ===== -->
     <section class="tool-gate-section" id="unlock">
       <div class="section-inner">
@@ -45,35 +46,35 @@
           <p class="tool-badge">Open this tool</p>
           <h2>Step inside</h2>
           <p>Share your email to open Energetic Tending. One email opens all of our T.O.O.L.S., and we'll let you know when new ones arrive. No password, no account.</p>
-
+ 
           <form name="tools-access" method="POST" action="/Energetic-Tending.html?unlocked=1"
                 data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="tools-access">
             <input type="hidden" name="tool" value="Energetic Tending">
             <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
-
+ 
             <label class="tool-gate-label" for="gateName">Your name <span class="tool-gate-optional">(optional)</span></label>
             <input type="text" id="gateName" name="name" autocomplete="name">
-
+ 
             <label class="tool-gate-label" for="gateEmail">Your email</label>
             <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="you@example.com">
-
+ 
             <label class="tool-gate-consent">
               <input type="checkbox" name="consent" value="yes" required>
               <span>Yes, Journey Home Vitals may email me now and then. I can unsubscribe anytime.</span>
             </label>
-
+ 
             <button type="submit" class="btn-primary">Open the tool</button>
             <p class="tool-gate-status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
-
+ 
     <!-- ===== DIRECTORY ===== -->
     <section class="tool-body" id="directory" data-gated>
       <div class="section-inner">
-
+ 
         <!-- Search -->
         <div class="tool-search">
           <label for="toolSearch" class="tool-search-label">Search this tool</label>
@@ -83,8 +84,8 @@
           </div>
           <p class="tool-search-status" aria-live="polite"></p>
         </div>
-
-
+ 
+ 
         <!-- ================================================================
              This tool has no tabs: everything sits in one always-visible
              section, in the order you'd move through it.
@@ -92,7 +93,7 @@
              Its id becomes its link, e.g. Energetic-Tending.html#releasing
              ================================================================ -->
         <div class="tool-section" data-section="tending" data-always>
-
+ 
           <nav class="tool-jump" aria-label="Energetic Tending contents">
             <a href="#start-here">Start here</a>
             <a href="#et-process">The deductive process</a>
@@ -100,42 +101,42 @@
             <a href="#et-deepening">Going deeper</a>
             <a href="#et-quick">Quick reference</a>
           </nav>
-
+ 
           <!-- ===== START HERE ===== -->
           <div class="tool-group" id="start-here">
             <h2 class="tool-group-title">Start here</h2>
-
+ 
             <details class="tool-entry" id="flowing-water" data-keywords="framework river flow energy field obstruction release calling in exhale inhale">
               <summary>The framework: your energy field as flowing water</summary>
               <div class="tool-entry-body">
-                <p>You have learned to ask your body what is true. You have learned to establish a baseline, to follow a yes, to honor a no. You have built a relationship with the intelligence that moves through you. Now we go deeper.</p>
-                <p>This bonus course is about tending the energetic field itself – not just reading it, but actively working with it. Clearing what has become stuck. Calling in more of what nourishes you.</p>
+                <p>If you have already moved through our <a href="Muscle-Testing.html">Muscle Testing tool</a>, you have learned to ask your body what is true. You have learned to establish a baseline, to follow a yes, to honor a no. You have built a relationship with the intelligence that moves through you. Now we go deeper. (If you're new to muscle testing, <a href="Muscle-Testing.html">begin with that tool</a>.)</p>
+                <p>This tool is about tending the energetic field itself – not just reading it, but actively working with it. Clearing what has become stuck. Calling in more of what nourishes you.</p>
                 <p>Imagine a river. When the water is moving freely – when nothing is obstructing its path – it flows. It finds its way around rocks, it nourishes everything it touches. There is a quality of aliveness to it. Now imagine something gets lodged in that river. Nothing catastrophic – just something that interrupts the flow. The water backs up behind it. The current slows. Over time, if nothing tends to the obstruction, the effects spread.</p>
                 <p>This is what happens in the energy field. Your field is a flowing current – alive, intelligent, always moving toward your most integral wellness when unobstructed. But life accumulates things. Emotions that did not complete their passage. Inherited patterns carried in the cellular memory. Experiences that left a residue. These are simply obstructions in the current – things that got lodged and have not yet been tended.</p>
                 <p>And here is what we find most beautiful about this framework: the moment an obstruction is cleared, the water flows again. Immediately. The field does not need to be rebuilt or repaired. It just needs to be tended. The flow is always already there, waiting.</p>
                 <p><strong>Release</strong> is the clearing of what has become stuck. When something is released, it returns to the field as raw energy – like water returning to the larger body it came from – available to become something new. <strong>Calling in</strong> is the active opening of the channel to more of what nourishes you. It is not manufacturing something absent. It is opening the channel more fully to what Source already has available for you.</p>
-                <p>Together, release and calling in are the two gestures of tending. The exhale and the inhale of the practice. Everything you learned in the core course has been preparing you for this. You already have everything you need. This bonus is simply showing you a new room in a house you have already been living in.</p>
+                <p>Together, release and calling in are the two gestures of tending. The exhale and the inhale of the practice. Everything you learned in the Muscle Testing tool has been preparing you for this. You already have everything you need. This is simply showing you a new room in a house you have already been living in.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="signal-as-guide" data-keywords="muscle testing baseline centering wombverse deductive confirm prerequisite">
               <summary>Building on muscle testing: your signal as guide</summary>
               <div class="tool-entry-body">
                 <p class="tool-note">This tool builds on <a href="Muscle-Testing.html">Muscle Testing</a>. If you're new, begin there: <a href="Muscle-Testing.html#baseline">establish your baseline</a> and learn the <a href="Muscle-Testing.html#permission-centering">centering process</a> and the <a href="Muscle-Testing.html#wombverse">WombVerse Meditation</a> first.</p>
-                <p>The practice of energetic tending and the practice of muscle testing are not two separate things. They are the same intelligence, the same signal, the same body wisdom – applied to a deeper layer of the field.</p>
-                <p>Everything you have built in the core course is the instrument you will use here. Your baseline – that clear, reliable yes and no you have been developing – is how you navigate every step of the tending process. You will use it to ask whether something needs to be engaged. To discover what it needs. To confirm that the tending was successful. At every step, the body's signal is your guide.</p>
-                <p>The centering process – and the WombVerse Meditation for those who want to go all the way in – is even more important in energetic tending than in general muscle testing. When you are working directly with the field, the quality of the container you arrive in matters deeply. The more fully you are centered – in love, in gratitude, in genuine openness to whatever Source makes available – the more clearly the field will speak.</p>
-                <p>The deductive questioning you practiced in the applications section is the same process you will use here, extended into the energetic field more broadly. Rather than narrowing toward a specific trapped emotion, you will be asking a wider range of questions about what the field is holding and what it needs. But the structure is the same: broad question first, then narrow, then narrower still, following the yes until you arrive at what is ready.</p>
+                <p>The practice of energetic tending and the practice of muscle testing are not two separate things. They are the same intelligence, the same signal, the same body w.i.s.dom – applied to a deeper layer of the field.</p>
+                <p>Everything you have built in the Muscle Testing tool is the instrument you will use here. Your baseline – that clear, reliable yes and no you have been developing – is how you navigate every step of the tending process. You will use it to ask whether something needs to be engaged. To discover what it needs. To confirm that the tending was successful. At every step, the body's signal is your guide.</p>
+                <p>The centering process – and the WombVerse Meditation for those who want to go all the way in – is even more important in energetic tending than in general muscle testing. When you are working directly with the field, the quality of the container you arrive in matters deeply. The more fully you are centered – in love, in prayer, in gratitude, in genuine openness to whatever Source makes available – the more clearly the field will speak.</p>
+                <p>The heart of energetic tending is deductive questioning: using your yes and no to narrow toward what is ready, instead of guessing. Each answer opens the next question. You will ask what the field is holding, what it needs, and whether anything more needs to be known before tending it. The structure is always the same: broad question first, then narrow, then narrower still, following the yes until you arrive at what is ready. You will find the full process in <a href="#et-process">The deductive process</a>.</p>
                 <p>And the confirmation step – always asking after any release or calling in whether it was successful – keeps you honest. It keeps the work from becoming rote or performative. It keeps you in genuine conversation with the field.</p>
                 <p>Think of it this way: muscle testing gave you the language. Energetic tending is one of the most powerful things you say with it.</p>
               </div>
             </details>
           </div>
-
+ 
           <!-- ===== THE DEDUCTIVE PROCESS ===== -->
           <div class="tool-group" id="et-process">
             <h2 class="tool-group-title">The deductive process</h2>
-
+ 
             <details class="tool-entry" id="what-needs-engaging" data-keywords="threshold question engaged release call in made conscious getting clear witnessing">
               <summary>What needs to be engaged?</summary>
               <div class="tool-entry-body">
@@ -145,17 +146,17 @@
                 <p>If yes, the next question opens the path.</p>
                 <p>Ask: Does what needs to be engaged need to be released? If no, called in? If no, simply made conscious?</p>
                 <p>These three possibilities cover the full range of what tending can address. Release is for what has become stuck – what is no longer serving the flow of your most integral wellness and is ready to be cleared. Calling in is for what is absent or diminished – a quality, a resource, a capacity you are ready to embody more fully. Simply getting clear is for what is present and needs witnessing – sometimes naming a pattern or acknowledging what has been carried is itself the tending. The clarity of the seeing completes something.</p>
-                <p>Follow whichever answer the body gives. If release or calling in – move to the next lesson to discover whether more needs to be known before you proceed to the technique. If simply getting clear – stay with the awareness, give it space, and let the witnessing be the work.</p>
+                <p>Follow whichever answer the body gives. If release or calling in – move to the next entry, <a href="#know-more">Do I need to know more before tending?</a>, to discover whether more needs to be known before you proceed to the technique. If simply getting clear – stay with the awareness, give it space, and let the witnessing be the work.</p>
                 <p>If at any point during the deductive process the signal becomes muddy, return to your baseline. Re-establish yes and no. Then continue. Do not push through confusion. The clarity is always available if you are willing to slow down and find it.</p>
                 <p>The deductive process is not a script to follow. It is a conversation to enter. Let the questions arise naturally from what the field presents. Let the body's signal lead you where the field needs to go.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="know-more" data-keywords="when who what where how timing age lifespan prenatal family inherited lineage ancestor mystery">
               <summary>Do I need to know more before tending?</summary>
               <div class="tool-entry-body">
                 <p>Before moving to the release or calling in technique, there is one more essential question: Do I need to know more about this before it is ready to be tended?</p>
-                <p>Sometimes the field is ready to release or call in immediately – the answer is no, and you move directly to the technique. But sometimes the body's deeper intelligence needs something to be seen or acknowledged before it will allow the tending to complete. When that is the case, the answer will be yes. And you follow the thread.</p>
+                <p>Sometimes the field is ready to release or call in immediately – the answer is no, and you move directly to the technique. But sometimes the body's deeper intelligence needs something to be witnessed before it will allow the tending to complete. When that is the case, the answer will be yes. And you follow the thread.</p>
                 <p>There are several things that can be discovered. <strong>When</strong> did this arise? You can deduce timing by cutting your lifespan in half – working toward a specific year or event. The timing may be off by a year or two because it will relate more to an event than a precise date. It can be prenatal or even preconceptual.</p>
                 <p><strong>Who</strong> was involved? Was it a family member, a friend, a teacher? Was the family member male or female? Was it your mother, your father, a sibling? Work deductively, narrowing from broad to specific.</p>
                 <p><strong>What</strong> was it about? A situation, another person, something directed at self? Was it about finances, relationships, a particular place?</p>
@@ -163,15 +164,15 @@
                 <p><strong>How</strong> is it affecting both the physical body and the mind?</p>
                 <p>Not all of these need to be discovered for the tending to be complete. Between each discovery, ask again: is there anything more that needs to be known before releasing or calling in? When the answer is finally no, you are ready to move to the technique.</p>
                 <p>If more detail cannot be discovered through deductive questioning, it is fine to leave it as a mystery and tend to it anyway. The field often releases without requiring complete understanding. Trust the process.</p>
-                <p>If the pattern is inherited, trace it through the lineage – mother or father, then their parents, further back – until you find the ancestor in whom this pattern first became lodged. Once you have the origin, you are ready to release. And when you do, the release moves in both directions through the lineage, completing something for everyone who has ever carried it.</p>
+                <p>If the pattern is inherited, trace it through the lineage – mother or father, then their parents, further back – until you find the ancestor in whom this pattern first became lodged. Once you have the origin, you are ready to release. If you do not know the name of the ancestor, you can simply say does it relate to my great, by great-great, by great x3, etc. When you find the source, the release moves in both directions through the lineage, completing something for everyone who has ever carried it. Hold deep gratitude for this.</p>
               </div>
             </details>
           </div>
-
+ 
           <!-- ===== RELEASE & CALLING IN ===== -->
           <div class="tool-group" id="et-techniques">
             <h2 class="tool-group-title">Release &amp; calling in</h2>
-
+ 
             <details class="tool-entry" id="governing-meridian" data-keywords="governing meridian magnet spine neck third eye video tool direction backward forward">
               <summary>The Governing Meridian and the magnet</summary>
               <div class="tool-entry-body">
@@ -183,31 +184,31 @@
                 </div>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="releasing" data-keywords="release clear clearing backward three times ten inherited lineage partner confirm">
               <summary>Releasing</summary>
               <div class="tool-entry-body">
-                <p><strong>Releasing</strong>: Hold the intention to release the trapped emotion or energetic blockage that needs to be cleared. If it is an inherited pattern, hold the intention to release it from every soul in the lineage who has ever carried it. Place the magnet or your hand on or just above your third eye. Roll or stroke <strong>backward</strong> – from the third eye, over the forehead, over the scalp, and down the back of the neck as far as you can comfortably reach. You can also run it along any part of the Governing Meridian, such as the lower back, if reaching up is difficult. Three times total. Ten times for an inherited pattern.</p>
+                <p><strong>Releasing</strong>: Hold the intention to release the trapped emotion or energetic blockage that needs to be cleared. If it is an inherited pattern, hold the intention to release it from every soul in the lineage who has ever carried it or ever will. Place the magnet or your hand on or just above your third eye. Roll or stroke <strong>backward</strong> – from the third eye, over the forehead, over the scalp, and down the back of the neck as far as you can comfortably reach. You can also run it along any part of the Governing Meridian, such as the lower back, if reaching up is difficult. Three times total. Ten times for an inherited pattern.</p>
                 <p>When working with another person: roll the magnet or your hand from the base of the neck to the lower back, moving downward along the spine. Three times, ten for inherited.</p>
-                <p>After the release, immediately confirm with muscle testing: was I able to release that? If yes, the tending is complete for this particular blockage. If no – return to love. Return to gratitude. Nurture more faith that Source supports this work. Then try again.</p>
+                <p>After the release, immediately confirm with muscle testing: was I able to release that? If yes, the tending is complete for this particular blockage. If no – return to love. Return to praryer. Return to gratitude that Source supports this work. Then try again.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="calling-in" data-keywords="call in calling forward three times receive quality capacity partner confirm">
               <summary>Calling in</summary>
               <div class="tool-entry-body">
-                <p><strong>Calling in</strong>: Hold clearly in your awareness what you are calling in – a quality, a capacity, more flow, more of something your body is ready to receive. You are not manufacturing something absent. You are opening the channel more fully to what Source already has available for you.</p>
-                <p>Stroke <strong>forward</strong> along the Governing Meridian – from the back of the neck upward along the spine, over the crown, and down to the third eye. Or from the third eye, over the forehead and scalp, and down the back of the neck. Three times with that intention held steady.</p>
+                <p><strong>Calling in</strong>: Hold clearly in your awareness what you are calling in – a quality, a capacity, more flow, more of something your body is ready to receive. You are not manufacturing something absent. Remember you are opening the channel more fully to what Source already has available for you.</p>
+                <p>Stroke <strong>forward</strong> along the Governing Meridian – from the back of the neck upward along the spine, over the crown, and down to the third eye. Three times with that intention held steady.</p>
                 <p>When working with another person: roll the magnet or your hand from the lower back upward along the spine to the base of the neck. Three times.</p>
-                <p>After the calling in, confirm with muscle testing: was I able to successfully call that in? If yes, complete. If no – return to the centering process, return to love and openness, and try again.</p>
+                <p>After the calling in, confirm with muscle testing: was I able to successfully call that in? If yes, complete. If no – return to the centering process, and try again.</p>
               </div>
             </details>
           </div>
-
+ 
           <!-- ===== GOING DEEPER ===== -->
           <div class="tool-group" id="et-deepening">
             <h2 class="tool-group-title">Going deeper</h2>
-
+ 
             <details class="tool-entry" id="subtle-techniques" data-keywords="subtle contingency intuitive breath hands no magnet advanced fluid">
               <summary>Subtle and contingency-based techniques</summary>
               <div class="tool-entry-body">
@@ -219,7 +220,7 @@
                 <p>These are not advanced techniques in the sense of being more powerful than the foundation. They are simply what the foundation grows into. Let your practice show you where it wants to deepen. Trust the pace of that unfolding.</p>
               </div>
             </details>
-
+ 
             <details class="tool-entry" id="practice-session" data-keywords="practice session video follow along real time">
               <summary>Practice session: tending in real time</summary>
               <div class="tool-entry-body">
@@ -232,20 +233,20 @@
                 <p>You do not need to do anything except arrive. Center yourself using whatever practice calls to you – the simple three-part centering or the full WombVerse Meditation. Get quiet. Get present. Let your body be receptive.</p>
                 <p>You may feel something as you follow along. A shift in your breath. A sense of something moving or settling. A warmth, a release, a quiet opening. You may not feel anything obvious at all, and that is equally fine. The work happens whether or not it announces itself.</p>
                 <p>If you want to engage more actively, you can use your own muscle testing signal to ask whether the releases and callings in happening in the session are relevant for you – and to confirm when they have completed for your field as well. This is simply one way to practice. Follow whatever feels natural.</p>
-                <p>The Energetic Tending course is complete. You now carry a full, self-sufficient practice for tending your own field – one you can use daily, in moments of need, or as a deeper exploration whenever you are ready to go there. The flow is always already there, waiting. You are simply learning to tend it.</p>
+                <p>You have completed the Energetic Tending tool. You now carry a full, self-sufficient practice for tending your own field – one you can use daily, in moments of need, or as a deeper exploration whenever you are ready to go there. The flow is always already there, waiting. You are simply learning to tend it.</p>
               </div>
             </details>
           </div>
-
+ 
           <!-- ===== QUICK REFERENCE ===== -->
           <div class="tool-group" id="et-quick">
             <h2 class="tool-group-title">Quick reference</h2>
-
+ 
             <details class="tool-entry" id="session-flow" data-keywords="checklist steps summary order session flow cheat sheet">
               <summary>A tending session, step by step</summary>
               <div class="tool-entry-body">
                 <ul class="tool-checklist">
-                  <li><strong>Center</strong> in love, gratitude, and prayer, or with the <a href="Muscle-Testing.html#wombverse">WombVerse Meditation</a>.</li>
+                  <li><strong>Center</strong> in love, prayer, and gratitude, or with the <a href="Muscle-Testing.html#wombverse">WombVerse Meditation</a>.</li>
                   <li><strong>Establish your baseline.</strong> A clear, reliable yes and no.</li>
                   <li><strong>Ask:</strong> Do I have something that gets to be engaged to support my wellness in this moment?</li>
                   <li><strong>Ask:</strong> Does what needs to be engaged need to be released? If no, called in? If no, simply made conscious?</li>
@@ -257,23 +258,23 @@
             </details>
           </div>
         </div>
-
+ 
         <p class="tool-no-results" hidden>Nothing matches that search yet. Try a simpler word, or <a href="index.html#connect">ask us directly</a>.</p>
-
+ 
         <p class="tool-closing-note">The flow is always already there, waiting. You are simply learning to tend it.</p>
       </div>
     </section>
-
+ 
     <!-- ===== GO DEEPER TOGETHER ===== -->
     <section class="sectionstrong tool-deeper" id="go-deeper">
       <div class="section-inner">
         <p class="eyebrow">Go deeper together</p>
         <h2>Want support tending your field?</h2>
-        <p class="lead-inverse">You carry a full, self-sufficient practice now. And sometimes it helps to have hands and hearts alongside you. We'd love to support you in whatever way serves you best:</p>
+        <p class="lead-inverse">You carry a full, self-sufficient practice now. And, still sometimes it helps to have hands and hearts alongside you. We'd love to support you in whatever way serves you best:</p>
         <div class="tool-deeper-ways">
           <div class="tool-deeper-way">
             <h3>A personal tending session</h3>
-            <p>Usually around 10 minutes. We hold the clearing and calling in from our end while you build your own capacity to tend your field.</p>
+            <p>Usually around 15 minutes. We hold the clearing and calling in from our end while you build your own capacity to tend your field.</p>
           </div>
           <div class="tool-deeper-way">
             <h3>Learn alongside us</h3>
@@ -290,14 +291,15 @@
         </div>
       </div>
     </section>
-
+ 
   </main>
-
+ 
   <div id="footer-mount"></div>
-
+ 
   <script src="main.js"></script>
   <script src="gate.js"></script>
   <script src="tool.js"></script>
   <script src="value.js"></script>
 </body>
 </html>
+ 
