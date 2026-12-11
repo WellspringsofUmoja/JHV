@@ -520,8 +520,7 @@
 .fd-contemplation h3 { margin-bottom: .5rem; }
 .fd-contemplation p + p { margin-top: .7rem; }
 .fd-affirm {
-  font-family: var(--font-head);
-  font-style: italic;
+  font-family: var(--font-head-script);
   color: var(--text-strong);
 }
 .fd-ask {
@@ -573,3 +572,40 @@
 .fd-dot-btn:not(:disabled):hover .fd-dot-label { color: var(--text-strong); text-decoration: underline; }
 .fd-dot-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 8px; }
 .fd-dot { transition: transform .15s ease; }
+
+/* =========================================================
+   BONUS (the Huestory): its own dot, and a card on the closing
+   ========================================================= */
+/* dashed line leading to the Bonus dot, and a star-like dot */
+.fd-progress li.is-bonus::before {
+  background: none !important;
+  border-top: 2px dashed var(--border-strong);
+  height: 0;
+}
+.fd-progress li.is-bonus .fd-dot {
+  border-style: dashed;
+  border-color: var(--action-alt);
+}
+.fd-progress li.is-bonus.is-reached .fd-dot { background: color-mix(in srgb, var(--action-alt) 25%, var(--section-light)); }
+.fd-progress li.is-bonus.is-current .fd-dot { background: var(--action-alt); border-style: solid; }
+.fd-progress li.is-bonus .fd-dot-label { color: var(--action-alt); font-weight: 700; white-space: nowrap; }
+.fd-progress li.is-bonus .fd-dot-label::before { content: "✦ "; }
+/* On phones the labels hide, so keep the Bonus label visible */
+@media (max-width: 600px) {
+  .fd-progress li.is-bonus .fd-dot-label { display: block; font-size: .6rem; }
+}
+
+.fd-bonus-card {
+  margin: 1.4rem 0;
+  padding: 1.2rem 1.4rem;
+  background: var(--section-light);
+  border: 1.5px dashed var(--action-alt);
+  border-radius: var(--radius);
+}
+.fd-bonus-card h4 {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  color: var(--text-strong);
+  margin: .3rem 0 .4rem;
+}
+.fd-bonus-card .btn-secondary { margin-top: .8rem; }

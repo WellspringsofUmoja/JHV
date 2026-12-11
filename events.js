@@ -16,9 +16,9 @@ window.JHV_EVENTS = [
     date: '2026-12-29',                       //
     // endDate: '2027-02-17',                 // optional, for multi-day events
     location: 'Gainesville, Florida',
-    description: "We'll be offering our Sustainable Access through Dynamic Reciprocity as a short presentation: A story from the Mijikenda people of Kenya opens a conversation about how communities can pool what they have, and what they promise, so everyone can access what they need.",
+    description: "We'll be offering our From Giving to Weaving as a short presentation: A story from the Mijikenda people of Kenya opens a conversation about how communities have and can pool what they have, and what they promise, so everyone can access what they need.",
     link: '#',                                // 
-    offeringLink: '#dynamic-reciprocity',     // optional: opens a panel on this page
+    offeringLink: '#From-Giving',     // optional: opens a panel on this page
     offeringLabel: 'About the presentation',
     time:    '6pm – 9pm',
     address: 'African Cultural Center, Inc. Cotton Club Museum, & Cultural Center, 837 SE 7th Ave, Gainesville, FL',
@@ -45,6 +45,17 @@ window.JHV_EVENTS = [
     bring:  'Journal, Yoga Mat',
     contact: 'JourneyHomeVitals@gmail.com',
     offeringLabel: 'About the presentation'
+  },
+   {
+    id: 'FE-2027',      // lowercase-with-dashes, unique
+    title: 'Florida Earthskills - 2027',
+    date: '2027-02-09',                       // YYYY-MM-DD  (confirm the date!)
+    endDate: '2027-02-14',                 // optional, for multi-day events
+    location: 'OBrien, Florida',
+    description: "We'll be offering Earth Based Communication, Capoiera Angola, and Capoeira Instruments, come play!",
+    link: 'https://floridaearthskills.org/',                                // replace with the event's page
+    linkLabel: 'Event details',
+
   }
 ];
 

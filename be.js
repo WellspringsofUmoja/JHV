@@ -49,6 +49,7 @@
   function openAround(id) {
     const el = id && document.getElementById(id);
     if (!el) return;
+    if (el.tagName === 'DETAILS') el.open = true;   // a link straight to an accordion opens it
     let d = el.parentElement && el.parentElement.closest('details');
     while (d) {
       d.open = true;

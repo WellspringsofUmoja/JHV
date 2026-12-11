@@ -1,0 +1,200 @@
+/* =========================================================
+   MOVE-Foundations.css
+   Only what the MOVE portal adds on top of BE-Foundations.css:
+   the wellness cuisine checklist, the menu grid, and the meridian chart.
+   Uses the colors from nav.css.
+   ========================================================= */
+
+/* Lists of points (welcome, closing) */
+.mf-points,
+.mf-path { margin: .9rem 0 1rem 1.3rem; }
+.mf-points li,
+.mf-path li { margin-bottom: .45rem; line-height: 1.6; }
+.mf-path li::marker { color: var(--action-alt); font-weight: 700; }
+
+/* "I don't know yet" box */
+.mf-unsure {
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem;
+  background: color-mix(in srgb, var(--action-alt) 10%, var(--section-light));
+  border-left: 4px solid var(--action-alt);
+  border-radius: var(--radius, 12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+}
+.mf-unsure p { margin: 0; }
+
+/* ---------- The cuisine checklist ---------- */
+.mf-cuisine {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  margin: 1.2rem 0;
+}
+.mf-col-title {
+  font-size: 1.05rem;
+  color: var(--text-strong);
+  margin: 0 0 .6rem;
+}
+.mf-cat {
+  border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
+  border-radius: var(--radius, 12px);
+  padding: .8rem 1rem 1rem;
+  margin: 0 0 1rem;
+  background: var(--section-light);
+  color: var(--text);
+}
+.mf-cat legend {
+  font-weight: 700;
+  padding: 0 .4rem;
+  color: var(--text);
+}
+.mf-code {
+  display: inline-block;
+  min-width: 2.1em;
+  padding: .05rem .4rem;
+  margin-right: .25rem;
+  border-radius: 6px;
+  background: var(--action-alt);
+  color: var(--text-inverse);
+  font-size: .8rem;
+  text-align: center;
+}
+.mf-options { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+
+/* Each choice is a soft pill; checked ones fill with teal */
+.mf-check {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: 999px;
+  font-size: .9rem;
+  cursor: pointer;
+  background: var(--section-light);
+  color: var(--text);
+  transition: background .15s ease, border-color .15s ease;
+}
+.mf-check:hover { border-color: var(--action-alt); }
+.mf-check input { accent-color: var(--action-alt); margin: 0; }
+.mf-check:has(input:checked) {
+  background: color-mix(in srgb, var(--action-alt) 18%, var(--section-light));
+  border-color: var(--action-alt);
+}
+.mf-own-label { display: block; font-size: .8rem; color: var(--text-soft); margin: .7rem 0 .2rem; }
+.mf-own {
+  width: 100%;
+  padding: .45rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: 8px;
+  font: inherit;
+  font-size: .9rem;
+  background: #fff;
+  color: var(--text);
+}
+.mf-own:focus { outline: none; border-color: var(--action-alt); }
+
+/* Explore: bigger, friendlier pills */
+.mf-explore { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.6rem; }
+.mf-check--big { font-size: 1rem; padding: .45rem .9rem; }
+.mf-add-row { text-align: center; margin-top: 1.2rem; }
+
+/* ---------- The menu grid: 2 columns × 6 rows ---------- */
+.mf-grid {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1fr;
+  gap: .5rem;
+  margin: 1.4rem 0;
+}
+.mf-grid-head {
+  text-align: center;
+  padding: .4rem;
+  color: var(--text-strong);
+}
+.mf-grid-head strong { display: block; font-size: 1.05rem; }
+.mf-grid-head span { font-size: .85rem; color: var(--text-soft); }
+.mf-row-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--action-alt);
+  font-size: 1.2rem;
+}
+.mf-cell {
+  background: var(--section-light);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--action-alt) 35%, transparent);
+  border-radius: 10px;
+  padding: .6rem .8rem;
+}
+.mf-cell.is-empty { opacity: .55; border-style: dashed; }
+.mf-cell-head { font-weight: 700; font-size: .9rem; margin: 0 0 .3rem; }
+.mf-cell-list { margin: 0 0 0 1.1rem; font-size: .92rem; line-height: 1.5; }
+.mf-cell-none { font-size: .85rem; font-style: italic; color: var(--text-soft); margin: 0; }
+
+.mf-inquiry {
+  margin: 1.6rem 0;
+  padding: 1.1rem 1.3rem;
+  background: color-mix(in srgb, var(--action) 10%, var(--section-light));
+  border-radius: var(--radius, 12px);
+  color: var(--text);
+}
+.mf-inquiry h3 { margin-top: 0; }
+.mf-menu-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 1rem 0; }
+
+/* ---------- The meridian chart ---------- */
+.mf-table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+.mf-meridians {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: .9rem;
+  background: var(--section-light);
+  color: var(--text);
+}
+.mf-meridians caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-strong);
+  padding-bottom: .5rem;
+}
+.mf-meridians th,
+.mf-meridians td {
+  padding: .5rem .6rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
+.mf-meridians thead th {
+  background: var(--action-alt);
+  color: var(--text-inverse);
+  font-size: .85rem;
+}
+.mf-meridians tbody th { color: var(--text-strong); white-space: nowrap; }
+.mf-meridians tbody tr:nth-child(even) { background: color-mix(in srgb, var(--action-alt) 6%, var(--section-light)); }
+
+.mf-credit { color: var(--text-soft); }
+.mf-disclaimer { text-align: center; margin-top: 1.4rem; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  .mf-cuisine { grid-template-columns: 1fr; }
+  .mf-grid { grid-template-columns: 1.4rem 1fr 1fr; gap: .35rem; }
+  .mf-cell { padding: .45rem .5rem; }
+  .mf-cell-head { font-size: .8rem; }
+  .mf-cell-list { font-size: .82rem; margin-left: .9rem; }
+}
+
+/* ---------- Printing the menu ---------- */
+@media print {
+  #header-mount, #footer-mount, .MOVE-lead, .tool-gate-section, .fd-progress,
+  .fd-actions, .mf-menu-actions, .mf-disclaimer { display: none !important; }
+  .fd-frame { box-shadow: none !important; border: none !important; }
+  .mf-cell { break-inside: avoid; }
+}

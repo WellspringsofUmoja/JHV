@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOVE Foundations – Journey Home Vitals</title>
+
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="BE-Foundations.css"><!-- the shared portal look: steps, dots, buttons -->
+  <link rel="stylesheet" href="MOVE-Foundations.css"><!-- the cuisine, the menu, and the meridian chart -->
+  <link rel="stylesheet" href="tool.css"><!-- for the email gate's styles -->
+
+  <!-- Email gate: unlock right away for visitors who already signed up -->
+  <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
+</head>
+
+<body class="no-photo-bg">
+  <div id="header-mount"></div>
+
+  <main class="site">
+
+    <!-- ===== HERO ===== -->
+    <section class="MOVE-lead">
+      <h1 class="page-title">MOVE Foundations</h1>
+      <h2 class="offerings-title">Anchor within, ask your body, and build a wellness cuisine that's yours to guide.</h2>
+    </section>
+
+    <!-- ===== EMAIL GATE (same one as the T.O.O.L.S. pages) ===== -->
+    <section class="tool-gate-section" id="unlock">
+      <div class="section-inner">
+        <div class="tool-gate">
+          <p class="tool-badge">Free · self-directed</p>
+          <h2>Step inside</h2>
+          <p>Share your email to open the MOVE Foundations Portal. One email opens the portals and all of our T.O.O.L.S., and we'll let you know as they grow. No password, no account.</p>
+
+          <form name="tools-access" method="POST" action="/MOVE-Foundations.html?unlocked=1"
+                data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="tools-access">
+            <input type="hidden" name="tool" value="MOVE Foundations Portal">
+            <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+
+            <label class="tool-gate-label" for="gateName">Your name <span class="tool-gate-optional">(optional)</span></label>
+            <input type="text" id="gateName" name="name" autocomplete="name">
+
+            <label class="tool-gate-label" for="gateEmail">Your email</label>
+            <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="you@example.com">
+
+            <label class="tool-gate-consent">
+              <input type="checkbox" name="consent" value="yes" required>
+              <span>Yes, Journey Home Vitals may email me now and then. I can unsubscribe anytime.</span>
+            </label>
+
+            <button type="submit" class="btn-primary">Enter the portal</button>
+            <p class="tool-gate-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== THE GUIDED JOURNEY ===== -->
+    <section class="fd-section" id="journey" data-gated>
+      <div class="section-inner">
+
+        <!-- Progress dots (filled in by MOVE-Foundations.js) -->
+        <ol class="fd-progress" aria-label="Your progress"></ol>
+
+        <div class="fd-frame">
+
+          <!-- CLAUDE'S DRAFT from Lev's dictated outline, in Lev's voice, for review. Make every word your own. -->
+
+          <!-- ================= WELCOME: WHY ================= -->
+          <div class="fd-step" data-step="welcome">
+            <p class="fd-kicker">Welcome</p>
+            <h2>Why I'm building this practice</h2>
+            <p>Welcome. I'm Lev, and this is the foundation of Move W.i.s.e.</p>
+            <p>There are healers, doctors, and practitioners out there doing good work, and they can truly support people. I honor them. And still, there are real limits to placing your healing in someone else's hands:</p>
+            <ul class="mf-points">
+              <li><strong>It costs.</strong> Every session, every visit, every protocol asks for money, and often for time and travel too.</li>
+              <li><strong>It's filtered.</strong> Anyone else can only read your body and your being through their own information and their own frameworks. However skilled they are, they're looking through their lens, not living in your body.</li>
+              <li><strong>It can teach you to look outside yourself</strong> for answers your body is already holding.</li>
+            </ul>
+            <p>But when you have tools to tune into your own body, you can be self-guided and self-directed. You can tap into the innate divine within each of us: the guidance that's always been there, shaping the life we're co-creating for ourselves.</p>
+            <p>That's what I created this portal for. Here's the path I'll walk you through:</p>
+            <ol class="mf-path">
+              <li><strong>Womb:</strong> the WombVerse Meditation, to find a felt sense of wellness.</li>
+              <li><strong>Anchor:</strong> holding that felt sense, so you can return to it.</li>
+              <li><strong>Ask:</strong> muscle testing, the foundation for hearing your body's yes and no.</li>
+              <li><strong>Cuisine:</strong> mapping all the practices you already have, or want to explore.</li>
+              <li><strong>Menu:</strong> your practices, organized so you can ask your body what it needs.</li>
+              <li><strong>Foundations:</strong> three simple tools to begin with: primal posture, resistance, and integral movement.</li>
+            </ol>
+            <p class="fd-soft">Your answers stay in this browser only. Nothing you write here is sent to me.</p>
+            <div class="fd-actions fd-actions-right">
+              <button type="button" class="btn-primary fd-next" data-go="womb">Begin</button>
+            </div>
+          </div>
+
+          <!-- ================= WOMB: THE WOMBVERSE MEDITATION ================= -->
+          <div class="fd-step" data-step="womb" hidden>
+            <p class="fd-kicker">Step 1 · Womb</p>
+            <h2>Return to the womb state</h2>
+            <p>Before we ask anything of the body, I invite you to return to where every one of us began: held, nourished, and growing in the womb. Find a comfortable place to rest, and let the WombVerse Meditation carry you there.</p>
+            <div class="fd-audio">
+              <p class="fd-audio-label">The WombVerse Meditation · guided</p>
+              <!-- The same mp3 the BE Foundations portal uses, in your audio/ folder -->
+              <audio controls preload="none" src="audio/WombVerse-Meditation.mp3"></audio>
+            </div>
+            <p>You don't need to hold on to every image or color. What matters is the <strong>felt sense</strong> it leaves you with: how wellness feels in your body when you're there.</p>
+            <label for="mfFelt" class="fd-label">How does that felt sense of wellness feel, and where do you feel it?</label>
+            <textarea id="mfFelt" data-save="felt" rows="3" placeholder="Warm and spacious in my belly, soft behind my eyes…"></textarea>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="anchor" data-requires="mfFelt">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= ANCHOR ================= -->
+          <div class="fd-step" data-step="anchor" hidden>
+            <p class="fd-kicker">Step 2 · Anchor</p>
+            <h2>Anchor your felt sense</h2>
+            <p>This isn't about remembering the meditation. It's about holding on to the feeling, so you can come back to it anywhere: on a walk, in a hard conversation, in the middle of a stretch.</p>
+            <p>While the feeling is still with you, give it an anchor. It can be a gesture (a hand on your belly or heart), a breath, a word, or all three. Every time you use it, the anchor grows stronger.</p>
+            <label for="mfCue" class="fd-label">What's your anchor?</label>
+            <textarea id="mfCue" data-save="cue" rows="2" placeholder="My hands on my womb, one deep breath, and the word 'home'…"></textarea>
+
+            <div class="fd-anchor-card">
+              <span class="fd-pair-label">My felt sense of wellness</span>
+              <p class="fd-anchor-def" data-show="felt"></p>
+              <p class="fd-anchor-felt" data-show="cue" data-show-prefix="Anchor: "></p>
+            </div>
+            <p class="fd-soft">If the feeling ever fades, the WombVerse Meditation is always here to reawaken it. Then use your anchor again.</p>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="muscle" data-requires="mfCue">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= ASK: MUSCLE TESTING ================= -->
+          <div class="fd-step" data-step="muscle" hidden>
+            <p class="fd-kicker">Step 3 · Ask</p>
+            <h2>Muscle testing: the foundation</h2>
+            <p>From your anchor, we can begin the conversation with your body. Muscle testing is the foundation of everything that follows. It recognizes that your body has an innate way of telling you yes or no, through the way your muscles engage with strength or soften.</p>
+            <p>One simple way to begin:</p>
+            <ol class="fd-visual-steps">
+              <li>Use your anchor, and settle into your felt sense of wellness.</li>
+              <li>Make a ring with the thumb and index finger of one hand.</li>
+              <li>Hook the index finger of your other hand inside the ring, and gently try to pull through.</li>
+              <li>Say something true, like "My name is…" with your own name. Notice how the ring holds strong.</li>
+              <li>Say something untrue, with a different name. Notice how the ring softens and opens.</li>
+            </ol>
+            <p>That strength and softening are your body's yes and no. Everyone's is a little different, so take your time getting to know yours. Our <a href="Muscle-Testing.html">Muscle Testing tool</a> goes much deeper, with other ways to test and the WombVerse anchoring that keeps it clear.</p>
+
+            <h3 class="fd-choose-title">Do you have a yes and no you can feel?</h3>
+            <div class="fd-choices">
+              <button type="button" class="fd-choice" data-reveal="mt-yes" data-group="mt">Yes, I can feel it</button>
+              <button type="button" class="fd-choice" data-reveal="mt-learning" data-group="mt">I'm still learning</button>
+            </div>
+            <div class="fd-reveal" id="mt-yes" data-group="mt" hidden>
+              <p>Beautiful. I'll show you how to use it on your menu soon, to ask your body exactly what it's calling for.</p>
+            </div>
+            <div class="fd-reveal" id="mt-learning" data-group="mt" hidden>
+              <p>That's completely okay. Keep going: building your menu doesn't need muscle testing. Practice in the <a href="Muscle-Testing.html">Muscle Testing tool</a> whenever you're ready, and your menu will be waiting.</p>
+            </div>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="cuisine">Continue</button>
+            </div>
+          </div>
+
+          <!-- ================= CUISINE ================= -->
+          <div class="fd-step" data-step="cuisine" hidden>
+            <p class="fd-kicker">Step 4 · Cuisine</p>
+            <h2>Your wellness cuisine</h2>
+            <p>Think of everything that can nourish you as a cuisine: all the different things that can be fed to the body and being. Some feed you through the breath, some through movement, some through food, some through Spirit.</p>
+            <p>Check everything you've studied, learned, or already integrated into your life, and anything you feel called to explore. Add your own in the box under each group. There are no right answers here, only yours.</p>
+
+            <div class="mf-unsure">
+              <p><strong>Not sure what you'd like to work with?</strong> That's a wonderful place to begin.</p>
+              <button type="button" class="btn-secondary" data-go="explore">I don't know yet</button>
+            </div>
+
+            <!-- Filled in by MOVE-Foundations.js, from the CATEGORIES list at its top -->
+            <div class="mf-cuisine" id="cuisineList"></div>
+            <p class="fd-soft">Check at least one practice, or write in your own, to create your menu.</p>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="menu" data-requires-menu>Create my menu</button>
+            </div>
+          </div>
+
+          <!-- ================= EXPLORE (for "I don't know yet") ================= -->
+          <div class="fd-step" data-step="explore" hidden>
+            <p class="fd-kicker">Step 4 · Cuisine</p>
+            <h2>Start simply</h2>
+            <p>You don't need a framework to begin. Every one of these is medicine, and none of them costs a thing. Check any that call to you, and they'll go on your menu.</p>
+            <!-- Filled in by MOVE-Foundations.js, from the EXPLORE list at its top -->
+            <div class="mf-explore" id="exploreList"></div>
+
+            <h3>And three foundational tools</h3>
+            <p>When you're ready to go a little deeper, these are the three I recommend beginning with. They're simple, they're free, and you can weave them into everything you already do.</p>
+            <div class="fd-paths">
+              <button type="button" class="fd-path" data-go="posture">
+                <span class="fd-path-icon" aria-hidden="true">🌳</span>
+                <span class="fd-path-name">Primal posture</span>
+                <span class="fd-path-text">Holding your body the way our ancestors did.</span>
+              </button>
+              <button type="button" class="fd-path" data-go="resistance">
+                <span class="fd-path-icon" aria-hidden="true">🌊</span>
+                <span class="fd-path-name">Resistance</span>
+                <span class="fd-path-text">Using your own muscles to meet every movement.</span>
+              </button>
+              <button type="button" class="fd-path" data-go="integral">
+                <span class="fd-path-icon" aria-hidden="true">🌀</span>
+                <span class="fd-path-name">Integral movement</span>
+                <span class="fd-path-text">Moving as if everything is connected, because it is.</span>
+              </button>
+            </div>
+            <p class="mf-add-row"><button type="button" class="btn-secondary" data-add-foundations>Add all three to my menu</button></p>
+            <p class="fd-soft mf-added" hidden>Added. You'll find them in B1 and B2 on your menu.</p>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-go="cuisine">← Back to the full cuisine</button>
+              <button type="button" class="btn-primary fd-next" data-go="menu" data-requires-menu>Create my menu</button>
+            </div>
+          </div>
+
+          <!-- ================= MENU ================= -->
+          <div class="fd-step" data-step="menu" hidden>
+            <p class="fd-kicker">Step 5 · Menu</p>
+            <h2>Your menu</h2>
+            <p>Here is your wellness cuisine, <span id="menuCount">0</span> practices, organized like an Emotion Code chart: two columns, six rows. That shape lets you ask your body what it's calling for, one question at a time, instead of guessing.</p>
+
+            <!-- Filled in by MOVE-Foundations.js -->
+            <div class="mf-grid" id="menuGrid"></div>
+
+            <div class="mf-inquiry">
+              <h3>Asking your menu</h3>
+              <p>Use your anchor, settle into your felt sense of wellness, and muscle test each question:</p>
+              <ol class="fd-visual-steps">
+                <li><strong>"Is there something on my menu my body is calling for right now?"</strong> If no, ask whether it's something new, or simply rest.</li>
+                <li><strong>"Is it in Column A?"</strong> If no, it's in Column B. Column A holds the inner currents: breath, stillness, energy, spirit, expression, and rest. Column B holds the outer currents: posture, mobility, strength, play, nourishment, and nature.</li>
+                <li><strong>"Is it in rows 1 to 3?"</strong> If no, it's in rows 4 to 6. Then ask row by row until you find it.</li>
+                <li><strong>Go through the practices in that box,</strong> one at a time, until you feel the yes.</li>
+                <li><strong>Then ask the details:</strong> how long, how often, now or later. Your body knows.</li>
+              </ol>
+              <p class="fd-soft">You can return to this menu anytime by tapping "Menu" in the dots above. Add to it as you grow: tap "Cuisine" to check more practices, or write in your own.</p>
+            </div>
+
+            <div class="mf-menu-actions">
+              <button type="button" class="btn-secondary" data-copy-menu>Copy my menu</button>
+              <button type="button" class="btn-secondary" data-print>Print or save as PDF</button>
+              <button type="button" class="btn-secondary" data-go="cuisine">Add to my menu</button>
+            </div>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="posture">The three foundational tools</button>
+            </div>
+          </div>
+
+          <!-- ================= FOUNDATION 1: PRIMAL POSTURE ================= -->
+          <div class="fd-step" data-step="posture" hidden>
+            <p class="fd-kicker">Foundations · 1 of 3</p>
+            <h2>Primal posture</h2>
+            <p>Esther Gokhale spent years observing and photographing how people stand, sit, and move in cultures where back pain is rare, and how our ancestors carried themselves. She shares what she found as the <a href="https://gokhalemethod.com" target="_blank" rel="noopener">Gokhale Method</a>, also called primal posture.</p>
+            <p>The heart of it: modern posture often curves the spine into an <strong>S</strong>. Primal posture shapes it more like a <strong>J</strong>: long and fairly straight up the back, with the curve down low, where the behind sits behind you.</p>
+            <h3>Try it standing</h3>
+            <ol class="fd-visual-steps">
+              <li><strong>Hips back, gently.</strong> Let your pelvis tip so your behind rests behind you, without arching your lower back.</li>
+              <li><strong>Rise from your belly.</strong> Breathe in and grow tall, lifting your chest gently from your stomach, as if you're being drawn up through the crown of your head. Keep that height as you breathe out.</li>
+              <li><strong>Draw your belly button in,</strong> just slightly, to hold the length.</li>
+              <li><strong>Let your shoulders settle</strong> back and down, and your neck grow long.</li>
+            </ol>
+            <p>Feel the J shape instead of the S. It may feel strange at first, and that's okay. Come back to it again and again through the day: while cooking, waiting, walking, sitting at the edge of a chair.</p>
+            <p class="fd-soft">This is a very simple doorway. The Gokhale Method's own book and classes go much deeper.</p>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="resistance">Next: Resistance</button>
+            </div>
+          </div>
+
+          <!-- ================= FOUNDATION 2: RESISTANCE ================= -->
+          <div class="fd-step" data-step="resistance" hidden>
+            <p class="fd-kicker">Foundations · 2 of 3</p>
+            <h2>Resistance</h2>
+            <!-- Credit: True Body Intelligence (Christopher Lee Maher). Add a link to their site here if you'd like. -->
+            <p>This one is simple, and it changes everything. Whenever you move, you can use the natural resistance of your own muscles to meet the movement, making it more of a challenge, and more of a conversation. <span class="mf-credit">This approach comes from True Body Intelligence.</span></p>
+            <p>Instead of letting a limb float or flop, engage the muscles as you move, as if you're moving through honey, or pushing gently against yourself. You become both the weight and the one lifting it.</p>
+            <h3>Try it</h3>
+            <ol class="fd-visual-steps">
+              <li><strong>Press your palms together</strong> in front of your heart, and slowly slide them up and down while pressing evenly. Feel your arms, chest, and back wake up.</li>
+              <li><strong>Lift one knee</strong> while pressing down on it with your hands. Let the leg win, slowly.</li>
+              <li><strong>Lower yourself to the floor slowly,</strong> resisting all the way down, then rise again the same way.</li>
+              <li><strong>Stretch with resistance:</strong> as you lengthen into a stretch, keep the muscle that's stretching gently engaged, instead of letting it go limp.</li>
+            </ol>
+            <p>Start gently. It should feel strong, never painful. A few slow repetitions are plenty, and you can add resistance to almost anything you already do.</p>
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="integral">Next: Integral movement</button>
+            </div>
+          </div>
+
+          <!-- ================= FOUNDATION 3: INTEGRAL MOVEMENT + MERIDIANS ================= -->
+          <div class="fd-step" data-step="integral" hidden>
+            <p class="fd-kicker">Foundations · 3 of 3</p>
+            <h2>Integral movement</h2>
+            <p>Move as if everything is connected, because it is. When you reach with your hand, let the movement begin in your feet and ripple up through your legs, hips, spine, and shoulder, all the way out through your fingertips. Let the energy travel.</p>
+            <h3>Try it</h3>
+            <ol class="fd-visual-steps">
+              <li><strong>Make a wave.</strong> Standing, let a gentle ripple rise from your toes, through your knees, hips, belly, chest, and neck, and out through the top of your head.</li>
+              <li><strong>Reach from the ground.</strong> Reach for something on a high shelf, and feel how the reach begins in the foot on the opposite side.</li>
+              <li><strong>Wake up the forgotten places.</strong> Move the parts you rarely move: each toe, each finger, your ribs, your jaw, your eyebrows. Be willing to engage all of you.</li>
+            </ol>
+
+            <h3>The meridian lines</h3>
+            <p>In Chinese medicine, energy flows through the body along lines called meridians. Each one runs from the head or torso out to a finger or toe, and each is connected with an organ, an element, and an emotion. Many energy frameworks, including the Emotion Code and the Body Code, work with these same connections.</p>
+            <p>So an ache in your toe can be an invitation to look along its whole line. An ache in your <strong>second toe</strong>, for example, sits at the end of the Stomach meridian, which runs all the way up the front of the leg and body to just below the eye. You might ask: is something along this line asking for attention? Is there worry I'm holding? Then muscle test, and let your body answer.</p>
+
+            <div class="mf-table-wrap">
+              <table class="mf-meridians">
+                <caption>The twelve main meridians, simplified</caption>
+                <thead>
+                  <tr><th scope="col">Meridian</th><th scope="col">Where it runs</th><th scope="col">Finger or toe</th><th scope="col">Element</th><th scope="col">Emotion it's linked with</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Lung</th><td>Chest, then the inner arm, thumb side</td><td>Thumb</td><td>Metal</td><td>Grief</td></tr>
+                  <tr><th scope="row">Large Intestine</th><td>Index finger, outer arm, shoulder, up beside the nose</td><td>Index finger</td><td>Metal</td><td>Grief, letting go</td></tr>
+                  <tr><th scope="row">Stomach</th><td>Below the eye, down the front of the body and leg</td><td>Second toe</td><td>Earth</td><td>Worry</td></tr>
+                  <tr><th scope="row">Spleen</th><td>Big toe (inner side), up the inner leg to the side of the chest</td><td>Big toe</td><td>Earth</td><td>Worry, overthinking</td></tr>
+                  <tr><th scope="row">Heart</th><td>Armpit, down the inner arm, little finger side</td><td>Little finger</td><td>Fire</td><td>Joy, and its shadow, anxiety</td></tr>
+                  <tr><th scope="row">Small Intestine</th><td>Little finger, back of the arm, shoulder blade, to the ear</td><td>Little finger</td><td>Fire</td><td>Discernment</td></tr>
+                  <tr><th scope="row">Bladder</th><td>Inner eye, over the head, down both sides of the spine and the back of the legs</td><td>Little toe</td><td>Water</td><td>Fear</td></tr>
+                  <tr><th scope="row">Kidney</th><td>Sole of the foot, up the inner leg and the front of the body to the collarbone</td><td>Sole of the foot</td><td>Water</td><td>Fear</td></tr>
+                  <tr><th scope="row">Pericardium</th><td>Chest, down the middle of the inner arm</td><td>Middle finger</td><td>Fire</td><td>Protecting the heart, intimacy</td></tr>
+                  <tr><th scope="row">Triple Burner</th><td>Ring finger, back of the arm, around the ear</td><td>Ring finger</td><td>Fire</td><td>Balance, warmth with others</td></tr>
+                  <tr><th scope="row">Gallbladder</th><td>Outer eye, side of the head and body, outer leg</td><td>Fourth toe</td><td>Wood</td><td>Frustration, decisions</td></tr>
+                  <tr><th scope="row">Liver</th><td>Big toe (outer side), up the inner leg to the ribs</td><td>Big toe</td><td>Wood</td><td>Anger, frustration</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fd-soft">This chart is a map for inquiry, not a diagnosis. Let it open questions, and let your own body answer them.</p>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-back>← Back</button>
+              <button type="button" class="btn-primary fd-next" data-go="closing">Closing</button>
+            </div>
+          </div>
+
+          <!-- ================= CLOSING ================= -->
+          <div class="fd-step" data-step="closing" hidden>
+            <p class="fd-kicker">Closing</p>
+            <h2>Yours to guide</h2>
+            <p>You have a felt sense of wellness, an anchor to return to it, a way to ask your body, and a menu to ask from. That's the foundation of a self-guided practice. Everything else grows from here, and I'd love to keep growing with you.</p>
+            <div class="fd-anchor-card">
+              <span class="fd-pair-label">My felt sense of wellness</span>
+              <p class="fd-anchor-def" data-show="felt"></p>
+              <p class="fd-anchor-felt" data-show="cue" data-show-prefix="Anchor: "></p>
+            </div>
+            <ul class="mf-points">
+              <li><strong>Return to the womb</strong> whenever your felt sense fades. The WombVerse Meditation is always waiting in step 1.</li>
+              <li><strong>Ask your menu</strong> each day, and keep adding to it as you learn.</li>
+              <li><strong>Practice the three foundations</strong> inside everything you already do.</li>
+            </ul>
+
+            <div class="fd-next-cards">
+              <a class="fd-next-card" href="MOVE.html#move-sessions">
+                <h4>Move W.i.s.e sessions with me</h4>
+                <p>Group or individual sessions, guided by muscle testing, so you train what your body actually needs.</p>
+              </a>
+              <a class="fd-next-card" href="Muscle-Testing.html">
+                <h4>Muscle Testing tool</h4>
+                <p>Go deeper into hearing your body's yes and no.</p>
+              </a>
+              <a class="fd-next-card" href="BE-Foundations.html">
+                <h4>BE Foundations</h4>
+                <p>Locate the wellspring of wellness within you, through breath, contemplation, and meditation.</p>
+              </a>
+            </div>
+
+            <p class="fd-soft">If this portal brought you value, you're welcome to <a href="/value">share your value</a> back.</p>
+
+            <div class="fd-actions">
+              <button type="button" class="fd-back" data-go="menu">← Back to my menu</button>
+              <button type="button" class="fd-skip fd-inline" data-restart>Start over</button>
+            </div>
+          </div>
+
+        </div>
+        <p class="fd-soft mf-disclaimer">Nothing here is medical advice. This is a self-guided practice, offered for your own exploration and sovereignty.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="main.js"></script>
+  <script src="gate.js"></script>
+  <script src="MOVE-Foundations.js"></script>
+</body>
+</html>

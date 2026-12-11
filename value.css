@@ -1,0 +1,129 @@
+/* =========================================================
+   value.css – the Value page
+   Journey Home Vitals · uses your site's colour variables
+   ========================================================= */
+
+.rcp-read { max-width: 760px;
+ margin-inline: auto;   /* center the narrow box */ }
+p.rcp-read + p.rcp-read { margin-top: .9rem; }
+
+/* small label above headings on light sections: easier to read */
+.sectionlight .eyebrow-inverse { color: var(--action-alt); }
+.rcp-intro .lead { margin-top: 1rem; }
+
+/* ---------- Cards for each way to offer ---------- */
+
+.rcp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: 1.5rem 1.5rem 1.4rem;
+  background: var(--section-light);
+  color: var(--text);                 /* dark text on the light card */
+  border-top: 4px solid var(--action);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  flex: 1 1 230px;           /* grow and shrink, starting around 230px wide */
+  max-width: 320px;   
+}
+.rcp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;   /* centers each row of cards */
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+
+.rcp-card--wide {
+  flex-basis: 100%;          /* crypto takes a full row */
+  max-width: 1000px;
+}
+.rcp-card h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  color: var(--text-strong);
+}
+.rcp-card p { margin: 0; }
+.rcp-card .btn-primary { margin-top: .3rem; }
+.rcp-card--wide { grid-column: 1 / -1; }
+
+.rcp-handle {
+  font-weight: 700;
+  font-size: 1.05rem;
+  word-break: break-all;
+}
+.rcp-small {
+  margin-top: auto !important;
+  padding-top: .4rem;
+  font-size: .85rem;
+  color: var(--text-soft);
+}
+
+/* ---------- Copy buttons ---------- */
+.rcp-copy {
+  padding: .45rem 1.1rem;
+  border: 1.5px solid var(--action-alt);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--action-alt);
+  font: inherit;
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.rcp-copy:hover {
+  background: var(--action-alt);
+  color: var(--text-inverse);
+}
+.rcp-copy:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- Crypto rows ---------- */
+.rcp-crypto {
+  list-style: none;
+  width: 100%;
+  margin: .2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .7rem;
+}
+.rcp-crypto li {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  align-items: center;
+  gap: .8rem;
+  padding: .7rem .9rem;
+  background: var(--background);
+  border-radius: 10px;
+}
+.rcp-coin { font-weight: 700; }
+.rcp-address {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: .85rem;
+  word-break: break-all;
+}
+
+/* ---------- Other forms: little pills ---------- */
+.rcp-pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .8rem 0 1.2rem;
+  padding: 0;
+}
+.rcp-pills li {
+  padding: .35rem 1rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--section-light);
+  color: var(--text);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .rcp-crypto li { grid-template-columns: 1fr; gap: .4rem; }
+  .rcp-crypto .rcp-copy { justify-self: start; }
+}

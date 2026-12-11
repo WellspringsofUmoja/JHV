@@ -47,7 +47,7 @@
 .be-more > summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
 .be-more-body {
-  padding: 2rem 1.6rem 1.8rem;
+  padding: .4rem 1.6rem 1.8rem;
   border-top: 1px solid var(--border);
 }
 .be-more-body > .be-sub:first-child { margin-top: 1.2rem; }
@@ -62,6 +62,7 @@
 /* ---------- Narrow reading column for long text ---------- */
 .be-read {
   max-width: 760px;
+  margin-inline: auto;   /* centered under the heading */
 }
 
 /* ---------- Section headings inside a section ---------- */
@@ -107,7 +108,7 @@
 .be-tile {
   color: var(--text);
   padding: 1.3rem 1.4rem;
-  background: var(--background);
+  background: var(--section);
   border-top: 4px solid var(--action);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -265,13 +266,46 @@
 /* List items stand out a little inside the light accordion */
 .be-more-body .be-list li { background: var(--background); }
 
-/* BE page only: its own background image */
-body.be-page {
-  background-image:
-    linear-gradient(rgba(233, 223, 210, .72), rgba(233, 223, 210, .72)),
-    url('images/IfeMed.jpg');
+/* Space between paragraphs beside an image */
+.split .stack p + p { margin-top: .9rem; }
+
+/* =========================================================
+   MOVE: the photo with its accordions beside it
+   (the Name, the three pillars, and who it's for)
+   ========================================================= */
+.move-hero-split { align-items: start; }
+/* The photo stays in view while the accordions open beside it */
+.move-hero-split > :first-child {
+  position: sticky;
+  top: 6rem;
 }
-/* BE page: the hero starts at the very top, so the menu floats over it */
-.BE-lead.page {
-  margin-top: 0;
+.move-acc { margin-top: .8rem; }
+.move-acc:first-of-type { margin-top: 1.4rem; }
+.move-acc > summary { padding: .8rem 1.1rem; font-size: 1.1rem; }
+.move-acc > summary small {
+  display: block;
+  margin-top: .15rem;
+  font-family: var(--font-body);
+  font-size: .85rem;
+  font-style: italic;
+  color: var(--text-soft);
 }
+.move-acc .be-more-body { padding: .2rem 1.2rem 1.3rem; }
+
+/* Compact points instead of tiles, so they fit the narrow column */
+.move-points { display: grid; gap: .9rem; margin-top: 1rem; }
+.move-point {
+  padding: .2rem 0 .2rem .9rem;
+  border-left: 3px solid var(--action);
+}
+.move-point h4 { margin: 0 0 .15rem; font-family: var(--font-head); font-size: 1.05rem; }
+.move-point .be-tag { display: block; margin-bottom: .3rem; font-size: .85rem; font-style: italic; color: var(--text-soft); }
+.move-point p { margin: 0; font-size: .96rem; }
+.move-point p + p { margin-top: .5rem; }
+.move-acc .closing { margin: 1rem 0 0; font-style: italic; }
+
+/* On phones the photo sits on top and scrolls normally */
+@media (max-width: 860px) {
+  .move-hero-split > :first-child { position: static; }
+}
+.move-acc .be-sub { font-size: 1.15rem; margin-top: 1.4rem; }

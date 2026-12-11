@@ -37,7 +37,7 @@ h1, h2, h3 {
   justify-content: center;
   align-items: flex-start;
   text-align: center;
-  padding: 4rem 10rem;
+  padding: 5rem 10rem;
   background-image: linear-gradient(rgba(233, 223, 210, .72), rgba(186, 117, 26, 0.72)),
   url('images/Ife&Aiye.jpeg');
   background-size: cover;
@@ -56,8 +56,8 @@ h1, h2, h3 {
 }
 
 .hero h1 {
-  font-family: 'Quin', Georgia, serif;
-  font-size: clamp(1.5rem, 2.0vw, 2.0rem);
+  font-family: var(--font-head-simple);
+  font-size: clamp(1.75rem, 1.75vw, 1.75rem);
   color: var(--text-inverse);
   max-width: 50ch;
   margin-left: auto;
@@ -66,9 +66,9 @@ h1, h2, h3 {
 }
 .hero h2 {
   font-family: var(--font-head);
-  font-size: clamp(2.0rem, 2.5vw, 2.5rem);
+  font-size: clamp(1.5rem, 1.75vw, 1.75rem);
   color: var(--text-inverse);
-  max-width: 37ch;
+  max-width: 50ch;
   margin-left: auto;
   margin-right: auto;
   line-height: 1.15;
@@ -531,6 +531,7 @@ footer a { color: var(--text-inverse); }
   gap: 1.8rem;
   align-items: center;
   margin-bottom: 2.4rem;
+  padding: 3rem;
 }
 
 .bio:last-of-type { margin-bottom: 0; }
@@ -945,3 +946,59 @@ a.linkinverse {
 a.linkinverse:hover {
   color: var(--text-warm)
 }
+.outline-text {
+   -webkit-text-fill-color: var(--text-soft);        /* the inside color: change this */
+  -webkit-text-stroke: 1px var(--text-inverse);  /* outline thickness + color */
+  paint-order: stroke fill;                       /* keeps the letters from looking thin */
+}
+.outline-text-soft {
+  -webkit-text-fill-color: var(--text-soft);                      /* the fill */
+  -webkit-text-stroke: 1px var(--text-inverse);  /* thickness + outline color */
+  paint-order: stroke fill;                        /* keeps the letters from looking thin */
+}
+
+h3.invert {
+  color: var(--text-inverse);
+}
+/* A compact list: less space around and between items */
+.tight-list {
+  margin: .3rem 0 .3rem 1.1rem;   /* small space above/below, small indent */
+  padding: 0;
+}
+.tight-list li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+.tight-list li + li {
+  margin-top: .25rem;             /* just a little space between items */
+}
+/* ===== Key takeaways: a highlighted summary box for any section ===== */
+.key-takeaways {
+  margin: 1.4rem 0 .4rem;
+  padding: 1rem 1.2rem 1.1rem;
+  background: color-mix(in srgb, var(--action) 14%, var(--section-light));
+  border-left: 5px solid var(--action);
+  border-radius: 10px;
+  color: var(--text);
+}
+.key-takeaways-title {
+  margin: 0 0 .5rem;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.key-takeaways-title::before {
+  content: "✦ ";
+  color: var(--action);
+}
+.key-takeaways ol,
+.key-takeaways ul {
+  margin: 0 0 0 1.3rem;
+}
+.key-takeaways li {
+  margin-bottom: .35rem;
+  line-height: 1.55;
+}
+.key-takeaways li:last-child { margin-bottom: 0; }

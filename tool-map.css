@@ -16,6 +16,7 @@
 .tmap-c-before { --c: #a87822; }   /* ochre: before */
 .tmap-c-during { --c: #2c7772; }   /* teal: during */
 .tmap-c-after  { --c: #7a4766; }   /* plum: after */
+.tmap-c-context { --c: #3f5478; }  /* dusk blue: in different contexts */
 
 
 /* ---------- The map frame ---------- */
@@ -28,7 +29,7 @@
   position: relative;
   height: clamp(420px, 68vh, 720px);
   overflow: hidden;
-  border: 0px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--section-light) 85%, white);
   box-shadow: var(--shadow);
@@ -245,4 +246,27 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tmap-canvas.is-animating { transition: none; }
+}
+
+/* A highlighted box on the map (filled with its colour family) */
+.tmap-item--feature {
+  background: var(--c);
+  color: #fff;
+  border-color: var(--c);
+  font-size: 22px;
+}
+.tmap-item--feature .tmap-detail { color: #fff; opacity: clamp(0, calc((var(--tmap-zoom) - 1.2) * 2.5), 1); }
+.tmap-item--feature:hover { filter: brightness(1.08); }
+
+/* Map hover: teal text instead of the site's yellow link hover */
+.tmap-item:hover,
+.tmap-step:hover {
+  color: var(--action-alt);
+}
+
+/* Boxes with a solid color background keep their white text */
+.tmap-pill:hover,
+.tmap-banner:hover,
+.tmap-item--feature:hover {
+  color: var(--text-inverse);
 }

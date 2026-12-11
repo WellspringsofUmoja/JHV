@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freeing Oral Wellness – Journey Home Vitals</title>
+
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tool.css">
+  <!-- Email gate: unlock right away for visitors who already signed up -->
+  <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
+
+  <!-- Small extras just for this tool (tables), so tool.css stays the same -->
+  <style>
+    .fow-table-wrap { overflow-x: auto; margin: 1rem 0; -webkit-overflow-scrolling: touch; }
+    .fow-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .95rem; }
+    .fow-table th, .fow-table td { padding: .55rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--text) 15%, transparent); }
+    .fow-table thead th { background: var(--action-alt); color: var(--text-inverse); }
+    .fow-table tbody th { color: var(--text-strong); }
+    .fow-callout { margin: 1rem 0; padding: .9rem 1.1rem; border-left: 4px solid var(--action); background: color-mix(in srgb, var(--action) 10%, transparent); border-radius: 8px; }
+    .fow-new { display: inline-block; font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--action-alt); color: var(--text-inverse); vertical-align: middle; margin-left: .3rem; }
+  </style>
+</head>
+
+<body class="no-photo-bg">
+  <div id="header-mount"></div>
+
+  <main class="site">
+
+    <!-- ===== HERO ===== -->
+    <!-- No photo yet, so the hero is one column (the inline style below).
+         To add a photo: delete the style="..." on tool-hero-inner and put
+         <img class="tool-hero-img" src="images/your-photo.jpg" alt="...">
+         right after the closing </div> of tool-hero-text. -->
+    <section class="tool-hero">
+      <div class="section-inner tool-hero-inner" style="grid-template-columns:1fr;max-width:820px">
+        <div class="tool-hero-text">
+          <p class="tool-badge">One of our T.O.O.L.S.</p>
+          <h1>Freeing Oral Wellness</h1>
+          <p class="tool-subtitle">Tools and techniques for teeth free from unnecessary chemicals and chronic decay, with Ife ShepsuMa'at</p>
+          <p>The tools, systems, and mindsets that helped our family break free from the cycle of toxic entrapment in mainstream dentistry: honoring both modern science and ancestral w.i.s.dom.</p>
+          <div class="tool-hero-actions">
+            <a class="btn-primary" href="#directory">Open the tool</a>
+            <a class="btn-secondary" href="#go-deeper">Go deeper together</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== EMAIL GATE ===== -->
+    <section class="tool-gate-section" id="unlock">
+      <div class="section-inner">
+        <div class="tool-gate">
+          <p class="tool-badge">Open this tool</p>
+          <h2>Step inside</h2>
+          <p>Share your email to open Freeing Oral Wellness. One email opens all of our T.O.O.L.S., and we'll let you know as they grow. No password, no account.</p>
+
+          <form name="tools-access" method="POST" action="/Freeing-Oral-Wellness.html?unlocked=1"
+                data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="tools-access">
+            <input type="hidden" name="tool" value="Freeing Oral Wellness">
+            <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+
+            <label class="tool-gate-label" for="gateName">Your name <span class="tool-gate-optional">(optional)</span></label>
+            <input type="text" id="gateName" name="name" autocomplete="name">
+
+            <label class="tool-gate-label" for="gateEmail">Your email</label>
+            <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="you@example.com">
+
+            <label class="tool-gate-consent">
+              <input type="checkbox" name="consent" value="yes" required>
+              <span>Yes, Journey Home Vitals may email me now and then. I can unsubscribe anytime.</span>
+            </label>
+
+            <button type="submit" class="btn-primary">Open the tool</button>
+            <p class="tool-gate-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== DIRECTORY ===== -->
+    <section class="tool-body" id="directory" data-gated>
+      <div class="section-inner">
+
+        <div class="tool-search">
+          <label for="toolSearch" class="tool-search-label">Search this tool</label>
+          <div class="tool-search-box">
+            <span class="tool-search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="toolSearch" placeholder="Try: tooth food, fluoride, bone powder, extraction, oil pulling…" autocomplete="off">
+          </div>
+          <p class="tool-search-status" aria-live="polite"></p>
+        </div>
+
+        <!-- No tabs: everything sits in one always-visible section, in groups. -->
+        <div class="tool-section" data-section="oral-wellness" data-always>
+
+
+          <!-- ================= OUR STORY ================= -->
+          <div class="tool-group" id="our-story">
+            <h2 class="tool-group-title">Why I wrote this</h2>
+
+            <details class="tool-entry" id="the-back-story" data-keywords="story childhood fluoride fluorosis mercury fillings root canal braces holistic">
+              <summary>The back story</summary>
+              <div class="tool-entry-body">
+                <p>Throughout my childhood, I struggled to achieve optimal oral health. I was neither breastfed nor given Indigenous traditional newborn foods, so I lacked the foundational nutrition necessary for strong tooth development. My parents habitually followed dental recommendations without question. When the dentist advocated increasing fluoride use, they complied, even after I developed fluorosis (white spots caused by excessive fluoride). They also accepted mercury-based fillings and, without hesitation, consented to two rounds of braces.</p>
+                <p>By adulthood, I had mercury fillings in every tooth possible, a root canal, and various misalignments stemming from misinformation that never addressed the underlying causes. So when it became my responsibility to safeguard my own health, and eventually my children's, I chose a different, more holistic approach. I removed all of the mercury, extracted the root canal, and began to explore what oral wellness was before this modern, scarcity-based society, and what it could be in the post-colonized, intentionally co-creative, symbiotically abundant one I believe we're stepping into as a species.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="pregnancy-turning-point" data-keywords="pregnancy pele antibiotic nursing decay dried fruit white flour raw milk bone broth lugol's iodine">
+              <summary>A pregnancy turning point</summary>
+              <div class="tool-entry-body">
+                <p>During my pregnancy with my first son, Pèlé, I went out of my way to eat whole foods, but I still clung to a lot of conventional habits. I wasn't yet ready to fully embrace the traditional dietary practices that could have fortified both my teeth and my baby's developing ones. After Pèlé's birth, the gaps in our foundational nutrition became very, very real. By the time he was nine months old, I was experiencing severe dental pain. I tried alternative remedies (acupuncture, garlic, various herbal tinctures), but the underlying nutrient deficiencies remained unaddressed.</p>
+                <p class="fow-callout">One day, when Pèlé was a little over a year old, I could barely open my mouth beyond an inch.</p>
+                <p>Reluctantly, I visited a dentist. When offered an antibiotic, I asked whether it would harm a nursing infant. The practitioner said they were prescribing the gentlest option available, and only recommended pausing nursing for an hour after each dose. But despite following those directions, within days Pèlé's teeth began to blacken at the gums. The dentist blamed his decay on dried fruit, which we realized many years later was a significant cause of decay, but definitely not the cause of this extreme reaction.</p>
+                <p>Not knowing what else to do, we temporarily minimized dried fruit, eliminated mineral-depleting foods like white flour and white rice, added freshly milled soured or whole and soaked grains, amped up our calcium through raw milk and bone broth (though I later discovered bone broth doesn't actually contain much calcium; more on that below), and topically used gentle microbiome-balancing minerals like Lugol's iodine. With these efforts, we paused Pèlé's decay.</p>
+                <p>But as he continued to mature, his dental issues returned and worsened. And when my second son, Aiyé, started showing decay too (more mildly, and despite never being exposed to antibiotics), I finally accepted that a comprehensive dietary and oral wellness overhaul was necessary.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="family-pattern" data-keywords="family history grandmother dentures pattern generations extraction">
+              <summary>Family history reveals a pattern</summary>
+              <div class="tool-entry-body">
+                <p>Back to the moment I couldn't open my mouth more than an inch: when I finally went to the dentist, I had three of my own teeth extracted, the only resolution I could find at the time. (Now I would do things very differently. Hindsight is 20/20.) When I shared what was happening with my father, he disclosed a little-known family fact:</p>
+                <p class="fow-callout">My grandmother had lost all her teeth by age 30, and lived the rest of her life with dentures.</p>
+                <p>That revelation helped me integrate that generations before me (my father, my grandmother, and now my sons) had struggled with relentless decay despite following conventional dental advice. Merely obeying the dentist's recommendations wasn't enough. I needed a fundamentally different strategy, rooted in traditional nutrition and holistic oral care.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="traditional-solutions" data-keywords="weston price foundation hydroxyapatite bone powder egg shells pearls calcium raw milk sugary drinks mirror">
+              <summary>Discovering traditional solutions</summary>
+              <div class="tool-entry-body">
+                <p>I turned to the Weston A. Price Foundation's network of dentists, nutritionists, and ancestral health advocates, seeking ways to halt my children's tooth decay. Despite applying so many of the principles, something was still missing. We also unwisely kept giving them sugary drinks at night (unrefined, but still) and allowed dried fruit to return, which perpetuated the problem. And we didn't inspect their teeth closely with a mirror, or enforce regular flossing (which we still don't do, but we've found a better alternative, shared below).</p>
+                <p>Around this time, a relative introduced me to <strong>hydroxyapatite</strong>, a term that sounded overly scientific at first. In reality, hydroxyapatite is essentially powdered bones, egg shells, or pearls: a direct source of the mineral that makes up tooth enamel and dentin. The Weston A. Price Foundation has even shifted its own perspective recently, recognizing that the calcium in bone broth stays locked in the bones; you have to consume the bone material itself to get bioavailable calcium. And while raw milk does offer calcium, we've painstakingly learned that with the multigenerational deficiency in my line (and likely many others), raw milk just isn't enough.</p>
+                <p>When I finally brought bone powder into our diet, preparing it in a palatable form and applying it topically to their teeth, the trajectory began to shift.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="why-this-tool" data-keywords="why this tool covers fluoride remineralize hydroxyapatite decay extractions prevention">
+              <summary>What this tool covers</summary>
+              <div class="tool-entry-body">
+                <ul class="tight-list">
+                  <li><strong>Eradicating fluoride exposure while still protecting enamel.</strong> Fluoride hardens the enamel's surface, but it doesn't truly rebuild lost minerals. It's like a mask that hides the decay while it continues under the surface, making it harder to see early, and so harder to treat naturally.</li>
+                  <li>Practical methods for <strong>remineralizing teeth</strong> with natural sources like hydroxyapatite.</li>
+                  <li>Strategies to <strong>reduce decay</strong> through diet, oral hygiene, and lifestyle.</li>
+                  <li>Approaches for <strong>managing pain and healing</strong> if extractions become unavoidable.</li>
+                  <li>Guidance for <strong>preventative care</strong> that can be passed on to future generations.</li>
+                </ul>
+                <p>If you're here, you likely recognize that conventional dental advice alone hasn't solved your problems, or those of someone you love. My hope is that our experiences and solutions empower you to take your oral wellness into your own hands. Welcome to the journey.</p>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= ANCESTRAL NUTRITION ================= -->
+          <div class="tool-group" id="nutrition">
+            <h2 class="tool-group-title">The foundation: ancestral nutrition</h2>
+
+            <details class="tool-entry" id="indigenous-diets" data-keywords="indigenous diets weston price 1920s traditional cavities displacing foods white flour sugar seed oils">
+              <summary>Why Indigenous diets matter</summary>
+              <div class="tool-entry-body">
+                <p>Our Indigenous ancestors had remarkably healthy teeth without modern dental products: no flossing, toothpaste, or regular dentist visits. Their diets and lifestyles naturally protected them from decay.</p>
+                <p>Dr. Weston A. Price documented this in the 1920s and 30s. After noticing rising rates of tooth decay among Americans, he traveled the world to study Indigenous peoples, their foods, and their oral health. He found a clear pattern: when people ate their traditional diets, cavities were virtually absent. Once they adopted modern "displacing" foods, dental disease surged.</p>
+                <h3>Key discoveries</h3>
+                <ul class="tight-list">
+                  <li>Indigenous nutrition consistently supplied ample fat-soluble vitamins A (as retinol), D3, and K2 (MK-4), which are most bioavailable from animal foods.</li>
+                  <li>Freshly milled grains, raw milk, and nutrient-dense animal products were central.</li>
+                  <li>Modern culprits (refined white flour, white sugar, and industrial seed oils) were linked to rapid tooth decay.</li>
+                </ul>
+                <p>Freeing oral wellness means reclaiming that ancestral w.i.s.dom. The diet alone isn't a silver bullet, but it's a solid foundation. For deeper study, explore the <a href="https://www.westonaprice.org/" target="_blank" rel="noopener">Weston A. Price Foundation</a>, and our own <a href="GATHER.html#ancestral-nutrition-101">Ancestral Nutrition 101</a>.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="vitamins-adk" data-keywords="vitamin a retinol vitamin d d3 vitamin k2 mk-4 fat soluble activators liver cod liver oil butter egg yolks organ meats roe">
+              <summary>Vitamins A, D, and K2: the synergistic trio</summary>
+              <div class="tool-entry-body">
+                <p>Vitamins A, D, and K2 are fat-soluble activators that work together to regulate mineral assimilation, support growth and development, protect against degenerative disease, and optimize fertility. They're most abundant and bioavailable in animal foods, especially from pasture-raised or wild sources.</p>
+                <h3>Vitamin A (retinol)</h3>
+                <p>The animal form, retinol, is the most easily absorbed and used by humans. It's an activator for mineral use and protein metabolism, and is essential for fertility, healthy development, eyesight, and immune function. In <em>Nutrition and Physical Degeneration</em>, Price describes a prospector blinded by xerophthalmia in the Rocky Mountains. An Indigenous man fed him trout heads and eyes, the richest source of vitamin A in the animal body, and his sight began returning within hours.</p>
+                <p><strong>Best sources:</strong> liver, cod liver oil, organ meats, seafood, butter from grass-fed animals, egg yolks, and the eyes of fish and animals.</p>
+                <h3>Vitamin D (D3)</h3>
+                <p>Made when sunlight converts a form of cholesterol in the skin into vitamin D3, which the liver and kidneys then activate. Contrary to common claims, people have historically gotten meaningful amounts from food too, especially in low-sun winters. It regulates calcium and phosphate in the blood, and promotes bone growth and remodeling, along with many other roles in immunity, hormones, and energy.</p>
+                <p><strong>Best sources:</strong> sunlight, pastured egg yolks, cod liver oil, wild fatty fish, salmon roe, shellfish, liver, raw dairy and butterfat from grass-grazing animals, organ meats, poultry fat, lard, and insects.</p>
+                <h3>Vitamin K2 (MK-4)</h3>
+                <p>The animal-derived form is the most bioactive for humans. K2 directs calcium into bones and teeth, rather than arteries and soft tissues. It's vital for bone growth, tooth decay prevention, heart health, and brain development, especially in pregnancy and childhood.</p>
+                <p><strong>Best sources:</strong> full-fat pastured cheeses, goose and duck liver and fat, high-quality butter oil, butter, organ meats, animal fats, fish eggs, and pastured egg yolks.</p>
+                <p class="fow-callout"><strong>How they work together:</strong> vitamin A activates mineral and protein use, vitamin D manages calcium and phosphate, and vitamin K2 makes sure calcium is deposited in bones and teeth. Traditional diets rich in animal fats, organs, and seafood supplied this trio in balance, which is exactly what modern industrial diets often lack.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="nutrition-protocols" data-keywords="protocols animal fats seed oils butter ghee tallow lard mineral rich freshly milled grains honey maple dried fruit sugary drinks night spring water how we eat fats first">
+              <summary>How we eat: simple ancestral principles</summary>
+              <div class="tool-entry-body">
+                <div class="fow-table-wrap">
+                  <table class="fow-table">
+                    <thead><tr><th scope="col">Principle</th><th scope="col">Practical tips</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Choose animal fats over seed oils</th><td>Use butter, ghee, tallow, lard, coconut oil, or palm oil instead of vegetable and seed oils. Olive and avocado oils should be cold-pressed and unrefined.</td></tr>
+                      <tr><th scope="row">Prioritize mineral-rich foods</th><td>Freshly mill whole grains. Use unrefined sweeteners (honey, maple syrup, sucanat) rather than white sugar. Pair sweet foods with fat to slow glucose spikes.</td></tr>
+                      <tr><th scope="row">Raw dairy and bone-derived nutrients</th><td>Drink raw milk for calcium and vitamins A and D. Include bone broth or meat stocks for minerals and collagen.</td></tr>
+                      <tr><th scope="row">Limit dried fruit</th><td>Dried fruit sticks to teeth and delivers concentrated sugars that disrupt the oral microbiome. Brush and water-pick well after eating it.</td></tr>
+                      <tr><th scope="row">Reduce sugary drinks, especially at night</th><td>Choose plain spring water or mineral-enhanced filtered water before bed. (A pinch of salt and a prayer of wellness go a long way.)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3>Our daily rhythm</h3>
+                <ol class="tool-steps">
+                  <li><strong>Fats first.</strong> Begin the day with a solid source of animal fat to stabilize blood sugar.</li>
+                  <li><strong>Whole foods.</strong> Favor fresh, minimally processed, local and seasonal ingredients. Mill grains just before use, ideally soaking and/or souring them.</li>
+                  <li><strong>Raw milk and bone broth</strong> daily, for calcium, vitamins A and D, and trace minerals.</li>
+                  <li><strong>Smart sweetening.</strong> If you use sweeteners, pair them with fat: milk and honey, for example. (Pour some for Oshun, orisha of the sweet rivers, while you're at it.)</li>
+                  <li><strong>Hydration.</strong> Choose spring water, or add minerals back to filtered water. Avoid sweet drinks, especially at night.</li>
+                </ol>
+                <p>Apply these gradually. Start by swapping one modern ingredient (seed oil, for example) for an ancestral one, and build on each success.</p>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= CALCIUM & TOOTH FOOD ================= -->
+          <div class="tool-group" id="tooth-food-group">
+            <h2 class="tool-group-title">Calcium, hydroxyapatite, and tooth food</h2>
+
+            <details class="tool-entry" id="diet-not-enough" data-keywords="diet not enough calcium gum infections extraction lineage bones raw milk">
+              <summary>Why diet alone wasn't enough</summary>
+              <div class="tool-entry-body">
+                <p>We've met many young children (ages 2 to 4) who developed gum infections and lost teeth early. While we believe our diet protected us from that, we've still had major issues that required dental care. One of our children needed a tooth extracted, not from infection, but because decay reached the nerve before we adjusted one critical piece of the diet: <strong>calcium</strong>.</p>
+                <p><strong>The root cause:</strong> our lineage (and likely many others) lacks sufficient calcium, because we don't traditionally eat bones or drink raw milk. Drinking raw milk daily raised our calcium modestly, but not to the level apparently needed to stop decay.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="restoring-calcium" data-keywords="bones chicken feet hydroxyapatite nano micro bliss energetics safety">
+              <summary>Restoring calcium: from bones to hydroxyapatite</summary>
+              <div class="tool-entry-body">
+                <ol class="tool-steps">
+                  <li><strong>Eating bones.</strong> Recommended by the Weston A. Price Foundation; our Indigenous ancestors ate whole bones, marrow, and even chicken feet. The challenge is that children often reject them. Pèlé loved chicken feet when he was too young to know what he was eating, but once the chicken feet took form in his mind, he wasn't having it anymore.</li>
+                  <li><strong>Supplemental hydroxyapatite.</strong> We turned to calcium-phosphate crystals (hydroxyapatite) to bridge the gap.</li>
+                </ol>
+                <h3>Nano or micro?</h3>
+                <ul class="tight-list">
+                  <li><strong>Nano-hydroxyapatite</strong> is made of lab-manufactured, ultra-small particles. Emerging data suggest it may cross biological barriers, and <a href="https://blissenergetics.com/pages/why-we-use-micro-hydroxyapatite-instead-of-nano" target="_blank" rel="noopener">experiments by Bliss Energetics</a> found nano isn't more effective than micro when used the way we use it. We avoid it for safety reasons and for our natural-product philosophy. (See also the European Commission's <a href="https://health.ec.europa.eu/system/files/2022-08/sccs_o_246.pdf" target="_blank" rel="noopener">safety opinion on nano-hydroxyapatite</a>.)</li>
+                  <li><strong>Micro-hydroxyapatite</strong> has larger particles, closer to natural bone mineral. Some people worry it's too abrasive to brush with, so we add it to food and apply it directly to our teeth as a healing, nourishing salve instead. We've sourced it <a href="https://store.orawellness.com/products/mcha-bulk-bag" target="_blank" rel="noopener">in bulk</a> before, and now we make our own from the bones left over from bone broth.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="diy-hydroxyapatite" data-keywords="diy recipe micro hydroxyapatite bone powder broth simmer pressure cooker blend dry oven dehydrator sift">
+              <summary>DIY micro-hydroxyapatite (bone powder)</summary>
+              <div class="tool-entry-body">
+                <h3>1. Choose your bones</h3>
+                <div class="fow-table-wrap">
+                  <table class="fow-table">
+                    <thead><tr><th scope="col">Animal</th><th scope="col">Typical bones</th><th scope="col">Notes</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Chicken / fish</th><td>Carcasses, wings, heads, fish heads</td><td>Fastest to extract</td></tr>
+                      <tr><th scope="row">Turkey</th><td>Drumsticks, backs, carcass</td><td>Slightly longer simmer</td></tr>
+                      <tr><th scope="row">Beef / venison / goat / pork</th><td>Marrow-rich joints, shank, neck</td><td>Dense bones need longer cooking</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3>2. First simmer: classic bone broth</h3>
+                <p>Cover the bones with cold water, add aromatics if you like (onion, carrot, celery, herbs, peppercorns), bring to a gentle boil, then lower to a simmer. Fish: 1 to 3 hours. Chicken: 12 to 24 hours. Red-meat bones: 2 to 4 days. (Pressure cooker: 2 to 3 hours on high for chicken; 4 to 6 hours for beef.)</p>
+                <h3>3. Strain</h3>
+                <p>Strain the broth and enjoy it. Compost the vegetables and leave the bones in the pot.</p>
+                <h3>4. Second simmer: soften the bones</h3>
+                <p>Cover the bones with fresh water and keep a vigorous simmer until they're soft enough to snap with your fingers (similar timing as above).</p>
+                <h3>5. Make a paste</h3>
+                <p>Blend the bones in a high-speed blender or food processor, or mash them in a mortar and pestle, until a thick paste forms.</p>
+                <h3>6. Dry the paste</h3>
+                <p>Spread it thinly on a baking sheet or dehydrator tray. Oven: lowest setting (about 90°C / 190°F) for 3 to 6 hours. Dehydrator: about 70°C (170°F) for 3 to 5 hours. Stir every half hour or so.</p>
+                <h3>7. Powder it</h3>
+                <p>Blend again until it's fine and sand-like, sift through a fine mesh sieve, and re-process any larger chunks.</p>
+                <p class="fow-callout">You now have a calcium-rich micro-hydroxyapatite powder you can add to soups, smoothies, and sauces, use in tooth food, and store airtight for several months.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="tooth-food" data-keywords="tooth food recipe royal blend fermented cod liver oil butter oil hydroxyapatite paste nighttime application remineralize pain">
+              <summary>Tooth food: the recipe and how to use it</summary>
+              <div class="tool-entry-body">
+                <p>Tooth food pairs micro-hydroxyapatite with the fat-soluble vitamins (A, D, and K2) that Weston Price found essential for dental health.</p>
+                <ol class="tool-steps">
+                  <li><strong>Make the base paste.</strong> Start with <a href="https://amzn.to/3HBz0ph" target="_blank" rel="noopener sponsored">Royal Blend</a> (fermented cod liver oil and butter oil). Stir in micro-hydroxyapatite powder until the mixture thickens slightly but stays spreadable.</li>
+                  <li><strong>Apply it at night.</strong> Smear a thick layer onto the teeth before bed (or right after, for young children), and leave it on overnight so the vitamins and calcium can soak into the enamel.</li>
+                </ol>
+                <p><strong>Why it works:</strong> it's rich in vitamins A, D, and K2, and supplies bioavailable calcium. Together, they support remineralization and ease pain.</p>
+                <p>Feel free to adapt it to your family, but keep the core: micro-hydroxyapatite plus a vitamin-rich fat base (tallow, lard, and emu oil are other great options), applied overnight.</p>
+              </div>
+            </details>
+
+            <!-- NEW. Ife: add your amount of gelatin where marked. -->
+            <details class="tool-entry" id="tooth-food-gelatin" data-keywords="gelatin collagen protein scaffold texture enamel regenerate keratin research orawellness new">
+              <summary>Adding gelatin to tooth food <span class="fow-new">New</span></summary>
+              <div class="tool-entry-body">
+                <p>Something I've found really helpful more recently: adding a little gelatin to our tooth food. It gives the paste a texture that holds onto the teeth better, and I believe it adds a deeper benefit too.</p>
+                <!-- Ife: add your amount here, e.g. "about 1 teaspoon of gelatin per ___ of tooth food" -->
+                <p>Here's why. OraWellness recently shared research suggesting that minerals may not be the whole story when it comes to rebuilding teeth. <a href="https://orawellness.com/can-tooth-enamel-regenerate/" target="_blank" rel="noopener">Their article</a> explains that, given the right environment and the right protein scaffold, new tooth-like hydroxyapatite structures can form on damaged enamel. In the study they highlight, <em>Biomimetic Mineralization of Keratin Scaffolds for Enamel Regeneration</em>, researchers coated damaged enamel with a protein, and an enamel-like mineralized layer formed on it, even though they didn't add any hydroxyapatite themselves. The hypothesis: proteins help hold calcium and phosphate in place and guide them into the organized structure of enamel.</p>
+                <p>Gelatin is a protein, made from collagen. So my sense is that it may offer a similar kind of scaffold, alongside the minerals and fat-soluble vitamins already in our tooth food. The research is still young, but the texture alone has made it worth it for us.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="primal-puddy" data-keywords="primal puddy bliss energetics alternative discount code commercial">
+              <summary>An alternative: Primal Puddy</summary>
+              <div class="tool-entry-body">
+                <p><a href="https://blissenergetics.com/collections/all-products/products/primal-puddy?sca_ref=9435601.DYaNo0qSBBaGR1qv&amp;variant=46586376388863" target="_blank" rel="noopener sponsored">Primal Puddy</a> from Bliss Energetics is commercially available and made with quality ingredients. Their results are amazing! It costs more, and we find our homemade tooth food easier to spread, more effective for pain relief, and gentler in flavor. We use both, and sometimes even mix them together.</p>
+                <p>Use the code <strong>IFESHEPSUMA'AT</strong> for 10% off at checkout.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="tooth-food-children" data-keywords="children kids night sleeping taste aversion chocolate nut butter flavor">
+              <summary>Tooth food for children</summary>
+              <div class="tool-entry-body">
+                <ul class="tight-list">
+                  <li><strong>Nighttime smearing:</strong> apply the paste while your child is deeply asleep. Gently open their mouth and coat the teeth. This bypasses any taste aversion.</li>
+                  <li><strong>Flavor masking:</strong> now and then, mix tooth food into chocolate, nut butter bars, or other fat-based foods to hide the cod liver oil flavor. Direct application is still the most reliable.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= REMINERALIZATION ================= -->
+          <div class="tool-group" id="remineralization">
+            <h2 class="tool-group-title">Remineralizing, and caring for cavities</h2>
+
+            <details class="tool-entry" id="which-cavities" data-keywords="cavities remineralize brown spots soft flat concave black advanced decay dentin">
+              <summary>Which cavities can remineralize?</summary>
+              <div class="tool-entry-body">
+                <p>Tooth decay isn't always irreversible. Early-stage cavities can often be halted or even reversed through nutrition and targeted care, while more advanced decay needs a different approach.</p>
+                <ul class="tight-list">
+                  <li><strong>Remineralizable:</strong> soft, flat brown spots on the surface are usually early to moderate decay. These can respond well to a nutrient-dense diet rich in A, D, and K2, plus minerals and tooth food. The key is improving saliva quality and mineral flow, as Price documented in cases where open cavities stopped and their surfaces became glassy and hard.</li>
+                  <li><strong>Limited:</strong> once a lesion becomes concave (caved in) and turns black, the damage is usually too advanced for full natural remineralization. Tooth food can still nourish the surrounding tooth and gums and may stabilize it, but the hole itself will likely remain.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="advanced-cavities" data-keywords="advanced cavity filling composite mercury amalgam packing beeswax tallow emu oil monitor mirror">
+              <summary>Options for advanced cavities</summary>
+              <div class="tool-entry-body">
+                <ul class="tight-list">
+                  <li><strong>A filling:</strong> consider having the cavity filled by a dentist. Avoid mercury (amalgam) fillings; choose biocompatible alternatives like composite resin.</li>
+                  <li><strong>Packing it with tooth food:</strong> as a temporary or long-term alternative, blend an animal fat (like tallow or lard, for vitamins A and D) with a K2-rich oil (like emu, duck, or goose fat), add bone powder, then add beeswax to firm it up for packing. Pack it carefully into the cavity daily, or as needed.</li>
+                  <li><strong>Watch closely:</strong> monitor with a mirror and good lighting. If you notice it growing, darkening, or becoming painful or sensitive, consult a dentist.</li>
+                </ul>
+                <p class="fow-callout">Prevention through a traditional, nutrient-rich diet is ideal. For existing decay, catch it early, while it's soft and flat and brown, for the best chance at natural repair.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="action-plan" data-keywords="action plan new decay early lesion lugol's iodine ozone plaque nightly">
+              <summary>An action plan for new decay</summary>
+              <div class="tool-entry-body">
+                <h3>A soft brown spot (early cavity)</h3>
+                <ol class="tool-steps">
+                  <li>Leave the plaque alone.</li>
+                  <li>Apply tooth food nightly, plus once or twice during the day.</li>
+                  <li>Remove demineralizing foods (white flour, sugar, seed oils, and so on).</li>
+                  <li>Watch closely.</li>
+                </ol>
+                <h3>An advanced lesion (concave, darkened)</h3>
+                <ol class="tool-steps">
+                  <li>Know that full remineralization is unlikely.</li>
+                  <li>Aim to stabilize it by balancing harmful bacteria gently: <a href="https://amzn.to/4ik993e" target="_blank" rel="noopener sponsored">Lugol's iodine</a> applied to the tooth at night, which can be mixed into tooth food for a gentler application. Ozone therapy is another option, though its smell can be off-putting.</li>
+                  <li>If it's an adult tooth, consider having it filled with the least harmful material available. Avoid mercury at all costs.</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= DAILY PRACTICES ================= -->
+          <div class="tool-group" id="daily-practices">
+            <h2 class="tool-group-title">Daily practices</h2>
+
+            <details class="tool-entry" id="brushing" data-keywords="brushing tooth powder bentonite clay baking soda wintergreen fennel essential oil natural bristle boar horse toothbrush">
+              <summary>Brushing, and our tooth powder</summary>
+              <div class="tool-entry-body">
+                <p>For us, brushing is mainly for cleaning and detoxifying: removing plaque and toxins. It isn't how we mineralize. We apply hydroxyapatite (in tooth food) <em>after</em> brushing, so the minerals can sit on the enamel longer.</p>
+                <h3>Our tools</h3>
+                <ul class="tight-list">
+                  <li><strong>A plastic-free brush</strong> with natural bristles: <a href="https://amzn.to/47ySVzQ" target="_blank" rel="noopener sponsored">boar</a> or <a href="https://amzn.to/3JjF2vi" target="_blank" rel="noopener sponsored">horse hair</a>. Keep it dry in a <a href="https://amzn.to/x3LRg7k5" target="_blank" rel="noopener sponsored">solid holder</a>.</li>
+                  <li><strong>DIY tooth powder:</strong> 3 parts <a href="https://amzn.to/3URpeTj" target="_blank" rel="noopener sponsored">bentonite clay</a>, 1 part <a href="https://amzn.to/3Uwun2M" target="_blank" rel="noopener sponsored">baking soda</a>, and a few drops of essential oil: <a href="https://amzn.to/4mkZI4U" target="_blank" rel="noopener sponsored">wintergreen</a> for adults, <a href="https://amzn.to/4ilMCTF" target="_blank" rel="noopener sponsored">fennel</a> for kids.</li>
+                </ul>
+                <p><strong>A store-bought option we've tried:</strong> <a href="https://amzn.to/49uWCI0" target="_blank" rel="noopener sponsored">Earth Paste</a> is ready to use, with a decent ingredient list, but it contains colloidal silver, and daily use of that feels risky to us.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="oral-routine" data-keywords="floss silk water pick flossing gaps gum stimulation dental tools mirror mineral cell salts wiping cloth babies">
+              <summary>Flossing, water-picking, and our full routine</summary>
+              <div class="tool-entry-body">
+                <p>We use floss only when something is truly lodged. Some dentists advise against routine flossing on naturally tight teeth (unless you've had a lot of dental work that created unnatural gaps), because aggressive flossing can create micro-gaps. We follow that guidance, and use a water-pick for daily cleaning between teeth.</p>
+                <ol class="tool-steps">
+                  <li><strong><a href="https://amzn.to/4mmtwOx" target="_blank" rel="noopener sponsored">Silk floss</a>:</strong> gentle, used only when necessary.</li>
+                  <li><strong><a href="https://amzn.to/4ic6jNK" target="_blank" rel="noopener sponsored">Water-pick</a>:</strong> our main way of cleaning between teeth.</li>
+                  <li><strong><a href="https://amzn.to/41EFbjg" target="_blank" rel="noopener sponsored">Gum stimulation</a>:</strong> light massage to help gums tighten. Great when things get stuck in the gums, or for wiggly permanent teeth.</li>
+                  <li><strong><a href="https://amzn.to/45TIYM4" target="_blank" rel="noopener sponsored">Small dental tools</a>:</strong> picks, scrapers, and mirrors for stubborn food particles. Use a mirror on young children as often as they'll let you, to catch any decay early.</li>
+                  <li><strong><a href="https://amzn.to/3LQ07yY" target="_blank" rel="noopener sponsored">Mineral salts</a>:</strong> which ones and how much, chosen with <a href="https://alfavedic.com/collections/cell-salts/products/12-tissue-salts-in-one?variant=52465264984428" target="_blank" rel="noopener">this protocol</a> or through deductive <a href="Muscle-Testing.html">muscle testing</a>.</li>
+                  <li><strong><a href="https://amzn.to/3K1QQTR" target="_blank" rel="noopener sponsored">A wiping cloth</a>:</strong> for babies, instead of a toothbrush.</li>
+                </ol>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="oil-pulling" data-keywords="oil pulling coconut swish gums toxins clove peppermint">
+              <summary>Supporting the gums: oil pulling</summary>
+              <div class="tool-entry-body">
+                <p>Swish 1 tablespoon of oil (coconut is our favorite) for about 20 minutes to draw out toxins. You can add herbs or essential oils for extra benefit: clove for soothing, peppermint for freshness.</p>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= EXTRACTIONS ================= -->
+          <div class="tool-group" id="extractions">
+            <h2 class="tool-group-title">If extraction is unavoidable</h2>
+
+            <details class="tool-entry" id="extraction-care" data-keywords="extraction pull tooth before after healing vitamin a cod liver oil arnica dmso white willow bark clove oil ice cream comfort">
+              <summary>Caring for yourself before and after</summary>
+              <div class="tool-entry-body">
+                <p><strong>Before:</strong> support tissue healing with extra vitamin A from natural sources like cod liver oil.</p>
+                <p><strong>After</strong> (we choose dosing through deductive muscle testing):</p>
+                <ul class="tight-list">
+                  <li><a href="https://amzn.to/3LTvGHV" target="_blank" rel="noopener sponsored">Arnica</a> (homeopathic) for healing wounds; it can be taken as often as every 15 minutes.</li>
+                  <li><a href="https://amzn.to/4rcuAaw" target="_blank" rel="noopener sponsored">DMSO</a> (20 to 80% in distilled water) applied to the cheek closest to the tooth. It pairs well with homeopathy.</li>
+                  <li><a href="https://amzn.to/48p2VeW" target="_blank" rel="noopener sponsored">White willow bark tincture</a> for inflammation, swished and swallowed.</li>
+                  <li><a href="https://amzn.to/3K95V5T" target="_blank" rel="noopener sponsored">Clove oil</a> for extra numbing.</li>
+                </ul>
+                <p><strong>Comfort:</strong> a soothing, cool treat. Raw-milk ice cream, or raw milk with a drizzle of maple syrup. If raw milk isn't available, gum-free coconut-milk ice cream, or plain crushed ice to melt slowly in the mouth.</p>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= WHERE WE ARE NOW ================= -->
+          <div class="tool-group" id="where-we-are">
+            <h2 class="tool-group-title">Where we are now</h2>
+
+            <details class="tool-entry" id="our-sons-now" data-keywords="sons pele aiye current situation scars remineralized monitoring">
+              <summary>What I hope for you, and where our sons are now</summary>
+              <div class="tool-entry-body">
+                <p>My hope is that you can avoid the many missteps we've made, and prevent decay before it starts. That ideal isn't always achievable, and my own experience proves it: I have sensitivities and ongoing issues that will likely need lifelong attention, because of the dysfunctional dental foundation of my childhood. I'm praying with everything that this won't be the case for my children, by taking actions now that, while humbling, are fortifying, and will stabilize their adult teeth much like our Indigenous ancestors' teeth.</p>
+                <div class="fow-table-wrap">
+                  <table class="fow-table">
+                    <thead><tr><th scope="col">Child</th><th scope="col">Status</th><th scope="col">What we see</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Aiyé, our second</th><td>Teeth largely remineralized; no active decay</td><td>Brown lines (scars) remain where remineralization left marks. No progression of the cavities that appeared a couple of years ago.</td></tr>
+                      <tr><th scope="row">Pèlé, our first</th><td>Ongoing, multi-stage decay</td><td>A poor gestational foundation, with lesions at different stages. Early brown spots can still be mineralized with tooth food. Once a lesion is concave and darker, the focus shifts to halting progression.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>For children's teeth that are stable but cosmetically imperfect, we simply monitor. If bullying or self-esteem ever became a concern, we'd consider aesthetic covers, but in our safe home, our children are comfortable with how they look.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="why-this-story-matters" data-keywords="thank you vulnerability perception testimony closing weston price teach">
+              <summary>Why this story matters</summary>
+              <div class="tool-entry-body">
+                <p>This isn't perfect, and neither are we. But we've uncovered solutions that are rarely discussed elsewhere, and we felt compelled to share both the strategies and our personal journey.</p>
+                <ul class="tight-list">
+                  <li><strong>Vulnerability:</strong> dental issues can feel exposing.</li>
+                  <li><strong>The perception gap:</strong> society readily accepts crooked or misaligned teeth, yet even slight discoloration on otherwise straight, healthy teeth often triggers discomfort.</li>
+                  <li><strong>Our experience:</strong> our children's teeth are exceptionally straight, yet many people still focus on the remnants of decay and the scars it leaves behind.</li>
+                </ul>
+                <p>By facing these realities head-on, we hope to turn our tests into testimony, and to offer an honest story that may support your sovereign wellness, and that of the people you love.</p>
+                <p class="fow-callout">Weston A. Price's famous last words were, "You teach, you teach, you teach!" In that spirit, we offer this as a teaching tool. May you receive it with a sense of overflowing wellness and peace.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="resources" data-keywords="resources links books nutrition and physical degeneration podcast dominik nischwitz">
+              <summary>More resources</summary>
+              <div class="tool-entry-body">
+                <ul class="tight-list">
+                  <li>Weston A. Price, <a href="https://amzn.to/4pmE29n" target="_blank" rel="noopener sponsored"><em>Nutrition and Physical Degeneration</em></a></li>
+                  <li><a href="https://www.westonaprice.org/" target="_blank" rel="noopener">The Weston A. Price Foundation</a></li>
+                  <li>Podcast: <a href="https://www.westonaprice.org/podcast/top-tips-for-strong-healthy-teeth-tongue-scraping-jaw-strengthening-reversing-cavities-and-more-with-dr-dominik-nischwitz/" target="_blank" rel="noopener">Top Tips for Strong Healthy Teeth, with Dr. Dominik Nischwitz</a></li>
+                  <li><a href="https://orawellness.com/can-tooth-enamel-regenerate/" target="_blank" rel="noopener">OraWellness: Can Tooth Enamel Regenerate?</a></li>
+                </ul>
+                <p>Every product mentioned is linked in its own entry above.</p>
+              </div>
+            </details>
+          </div>
+
+        </div>
+
+        <p class="tool-no-results" hidden>Nothing matches that search yet. Try a simpler word, or <a href="index.html#connect">ask us directly</a>.</p>
+
+        <p class="tool-closing-note">Nothing here is medical or dental advice. It's our family's experience, offered for your own sovereign exploration.</p>
+        <p class="tool-disclosure">Some links on this page are affiliate links. They don't change your price.</p>
+      </div>
+    </section>
+
+    <!-- ===== GO DEEPER TOGETHER ===== -->
+    <section class="sectionstrong tool-deeper" id="go-deeper">
+      <div class="section-inner">
+        <p class="eyebrow">Go deeper together</p>
+        <h2>Want support on your oral wellness journey?</h2>
+        <p class="lead-inverse">Reach out with any questions that come up. Your curiosity helps us all keep learning. And if you'd like to go deeper:</p>
+        <div class="tool-deeper-ways">
+          <div class="tool-deeper-way">
+            <h3>One-on-one sessions</h3>
+            <p>Tailor this plan to your family's needs, or learn deductive muscle testing for choosing remedies and dosing.</p>
+          </div>
+          <div class="tool-deeper-way">
+            <h3>Ancestral nutrition</h3>
+            <p>Our <a href="GATHER.html#ancestral-nutrition-101" style="color:inherit;text-decoration:underline">Ancestral Nutrition</a> presentations go deeper into the foundation beneath healthy teeth.</p>
+          </div>
+          <div class="tool-deeper-way">
+            <h3>Share your value</h3>
+            <p>If this tool brought you value, you're welcome to <a href="/value" style="color:inherit;text-decoration:underline">share your value</a> back.</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="index.html#connect">Reach out to us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="main.js"></script>
+  <script src="gate.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>

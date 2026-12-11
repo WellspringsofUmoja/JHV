@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="BE-Foundations.css">
   <link rel="stylesheet" href="tool.css"><!-- for the email gate's styles -->
+  
   <!-- Email gate: unlock right away for visitors who already signed up -->
   <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
   <link rel="preload" as="image" href="images/BeRainbow.jpeg">
@@ -76,7 +77,7 @@
             <div class="fd-video">
               <!-- Replace the src with your video file (or see the note in BE-Foundations.js for YouTube) -->
               <video id="fdVideo" controls playsinline preload="metadata" poster="images/WellBreathPoster.jpg">
-                <source src="video/Well-Breath.mp4" type="video/mp4">
+                <source src="video/WellBreath.mp4" type="video/mp4">
                 Your browser can't play this video.
               </video>
             </div>
@@ -92,7 +93,7 @@
           <div class="fd-step" data-step="define" hidden>
             <p class="fd-kicker">Step 1 · Your words</p>
             <h2>Now, tell me how you define wellness.</h2>
-            <p>Before we go further, let's talk about words. The way we word our world shapes whether we can access the wellness that is always present. There is a difference between the felt reality and the word we use to point at it: the map is not the territory. And every person's felt sense of a word like <em>wellness</em> is their own.</p>
+            <p>Before we go further, let's talk about words. The way we word our world shapes whether we can access the wellness that is always present. There is a difference between the felt reality and the word we use to point at it: <a href="https://link.amazon/B06BDbbzN" target="blank">the map is not the territory.</a> And every person's felt sense of a word like <em>wellness</em> is their own.</p>
             <p>So write your honest definition. Not the "right" answer. Not the polished version. Whatever comes first.</p>
             <label for="fdDefinition" class="fd-label">What does <em>wellness</em> mean to you, right now?</label>
             <textarea id="fdDefinition" data-save="definition" rows="4" placeholder="Write your definition here…"></textarea>
@@ -318,7 +319,7 @@
             <p class="fd-soft">Your environment is already culturing you.</p>
 
             <p>Now that you are here, inside of this anchor of wellness, yumming it up and referencing it as your foundation. Now that you're here, with me, with us, I'd like to share a little of my own story of holding this for quite a while now. To give something of a bird's eye view of what your journey could look like, in some ways.</p>
-            <p>I first began to come into the value of this anchor when I was 20, about 18 years ago. Slightly different language, slightly different processes, but the same thread of thinking. And when it happened, I did what I always do: I began to talk about it. To everyone I knew. I wanted to see if anyone else was thinking like I was thinking. If anyone could give me insight. If anyone could help me grow into it more.</p>
+            <p>I first began to come into the value of this anchor when I was 20, almost 20 years ago. Slightly different language, slightly different processes, but the same thread of thinking. And when it happened, I did what I always do: I began to talk about it. To everyone I knew. I wanted to see if anyone else was thinking like I was thinking. If anyone could give me insight. If anyone could help me grow into it more.</p>
             <p>And what I found was that people liked the ideas I was sharing. Or at least they thought they did, and they would say they did. But when it came to actually shifting, transforming, and working with the ideas in a focused way, most of the people I knew weren't willing to do that work. Instead, they would try to pull me away from the focus.</p>
             <p>They'd draw my attention toward something in society that seemed more interesting than the self-work I was trying to engage. Or even within self-work communities, they'd say: release your mind, ignore your body and pleasure, have no feelings, never mind your sensations, just be empty of everything.</p>
             <p>And if they weren't trying to distract me, they were trying to define for me. <em>Well, yeah, I like these ideas of wellness, but wellness means doing this, and this, and this.</em> And I'll be honest: until I read a few key books on this journey, <em>The Tyranny of Words</em> and a general semantics book called <em>Science and Sanity</em>, I was just as likely to hand someone a definition of wellness as anyone else.</p>
@@ -359,15 +360,17 @@
             <div class="fd-actions">
               <button type="button" class="fd-back" data-back>← Back</button>
               <div class="fd-actions-right">
-                <button type="button" class="fd-skip fd-inline" data-go="continue">Skip to next steps</button>
-                <button type="button" class="btn-primary fd-next" data-go="huestory">Read the Huestory</button>
+                <button type="button" class="btn-secondary fd-bonus-btn" data-go="huestory">✦ Bonus: the Huestory</button>
+                <button type="button" class="btn-primary fd-next" data-go="continue">Closing</button>
               </div>
             </div>
           </div>
 
-          <!-- ================= CLOSING 2: HUESTORY ================= -->
+          <!-- ================= BONUS: HUESTORY =================
+               Its own "Bonus" dot in the progress bar, after Closing,
+               so people can come back to it anytime. -->
           <div class="fd-step" data-step="huestory" hidden>
-            <p class="fd-kicker">Closing · Bonus</p>
+            <p class="fd-kicker">✦ Bonus</p>
             <h2>Huestory</h2>
             <p class="fd-soft">The first box, the second box, and the synthesis.</p>
             <p>This is the deeper context: the huestory of why anchoring into your wellspring is not just a personal act, but an evolutionary one. Read in order, or jump to any section.</p>
@@ -413,13 +416,13 @@
 
             <div class="fd-actions">
               <button type="button" class="fd-back" data-back>← Back</button>
-              <button type="button" class="btn-primary fd-next" data-go="continue">Continue</button>
+              <button type="button" class="btn-primary fd-next" data-go="continue">Go to the closing</button>
             </div>
           </div>
 
-          <!-- ================= CLOSING 3: NEXT STEPS ================= -->
+          <!-- ================= CLOSING: NEXT STEPS ================= -->
           <div class="fd-step" data-step="continue" hidden>
-            <p class="fd-kicker">Continue</p>
+            <p class="fd-kicker">Closing</p>
             <h2>Keep coming home.</h2>
             <p>You finished. Not everyone does.</p>
             <p>You arrived here seeking wellness. You leave knowing where it lives: in your body, in your breath, in your own words. That is not a small thing. That is the thing everything else rests on.</p>
@@ -445,6 +448,13 @@
                 <p>Focused support for bringing your anchor into every area of your life, at your own pace.</p>
                 <span class="fd-card-link">Explore individual sessions →</span>
               </a>
+            </div>
+
+            <div class="fd-bonus-card">
+              <span class="fd-pair-label">✦ Bonus</span>
+              <h4>Huestory</h4>
+              <p>The deeper context: why anchoring into your wellspring is not just a personal act, but an evolutionary one. The first box, the second box, and the synthesis.</p>
+              <button type="button" class="btn-secondary" data-go="huestory">Read the Huestory</button>
             </div>
 
             <div class="cta-row">
@@ -486,5 +496,6 @@
   <script src="main.js"></script>
   <script src="gate.js"></script>
   <script src="BE-Foundations.js"></script>
+  <script src="value.js"></script>
 </body>
 </html>

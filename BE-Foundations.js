@@ -37,9 +37,12 @@
     { label: 'Connect',   steps: ['compare', 'rewrite'] },
     { label: 'Anchor',    steps: ['anchored'] },
     { label: 'Deepen',    steps: ['contemplation', 'visualization', 'meditation'] },
-    { label: 'Culture',   steps: ['culturing', 'huestory'] },
-    { label: 'Continue',  steps: ['continue'] }
+    { label: 'Culture',   steps: ['culturing'] },
+    { label: 'Closing',   steps: ['continue'] },
+    { label: 'Bonus',     steps: ['huestory'], bonus: true }  // the Huestory
   ];
+  // The Bonus opens up as soon as someone reaches Culture
+  const CULTURE = STAGES.findIndex(s => s.label === 'Culture');
 
   /* ---------- Remembering answers (this browser only) ---------- */
   let state = { answers: {}, step: 'welcome', trail: [], furthest: 0, lastIn: {} };
@@ -96,7 +99,7 @@
   /* ---------- Progress dots ---------- */
   if (progress) {
     progress.innerHTML = STAGES.map((s, i) =>
-      `<li><button type="button" class="fd-dot-btn" data-stage="${i}">` +
+      `<li${s.bonus ? ' class="is-bonus"' : ''}><button type="button" class="fd-dot-btn" data-stage="${i}">` +
       `<span class="fd-dot"></span><span class="fd-dot-label">${s.label}</span></button></li>`
     ).join('');
 
@@ -105,7 +108,8 @@
       const btn = e.target.closest('.fd-dot-btn');
       if (!btn || btn.disabled) return;
       const i = +btn.dataset.stage;
-      const target = state.lastIn[i] || STAGES[i].steps[0];
+      const last = state.lastIn[i];
+      const target = (last && STAGES[i].steps.includes(last)) ? last : STAGES[i].steps[0];
       if (target !== state.step) show(target);
     });
   }
@@ -114,7 +118,7 @@
     const current = stageOf(stepName);
     [...progress.children].forEach((li, i) => {
       const btn = li.querySelector('.fd-dot-btn');
-      const reachable = i <= state.furthest;
+      const reachable = i <= state.furthest || (STAGES[i].bonus && state.furthest >= CULTURE);
       btn.disabled = !reachable;
       btn.title = reachable ? 'Go to ' + STAGES[i].label : STAGES[i].label + ' (not reached yet)';
       li.classList.toggle('is-reached', reachable);
