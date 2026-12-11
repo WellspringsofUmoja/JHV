@@ -131,5 +131,18 @@ document.querySelectorAll('.detail-close').forEach(btn => {
     history.replaceState(null, '', '#techniques');
   });
 });
-
+/* ---- Footer "Social" dropdown: tap to open, tap anywhere else to close ---- */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('footer .has-dropdown > .nav-text');
+  document.querySelectorAll('footer .has-dropdown.is-open').forEach((item) => {
+    if (!btn || item !== btn.parentElement) {
+      item.classList.remove('is-open');
+      item.querySelector('.nav-text').setAttribute('aria-expanded', 'false');
+    }
+  });
+  if (btn) {
+    const open = btn.parentElement.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  }
+});
 init();

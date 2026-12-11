@@ -436,3 +436,27 @@
     padding: 2rem;
   }
 }
+/* ===== Footer "Social" dropdown: closed until opened, opens upward ===== */
+footer .has-dropdown { position: relative; }
+
+footer .has-dropdown > .nav-text {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+footer .dropdown-inverse {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);     /* opens upward, since it's at the bottom of the page */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+
+footer .has-dropdown:hover .dropdown-inverse,
+footer .has-dropdown:focus-within .dropdown-inverse,
+footer .has-dropdown.is-open .dropdown-inverse { display: block; }
