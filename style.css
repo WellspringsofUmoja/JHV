@@ -876,6 +876,7 @@ a:hover {
 
   body {
     background-attachment: scroll; 
+    background-position: right 10% top 0rem;
   }
 
   .page {

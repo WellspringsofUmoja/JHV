@@ -131,18 +131,35 @@ document.querySelectorAll('.detail-close').forEach(btn => {
     history.replaceState(null, '', '#techniques');
   });
 });
-/* ---- Footer "Social" dropdown: tap to open, tap anywhere else to close ---- */
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('footer .has-dropdown > .nav-text');
-  document.querySelectorAll('footer .has-dropdown.is-open').forEach((item) => {
-    if (!btn || item !== btn.parentElement) {
-      item.classList.remove('is-open');
-      item.querySelector('.nav-text').setAttribute('aria-expanded', 'false');
-    }
-  });
-  if (btn) {
-    const open = btn.parentElement.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded', String(open));
+
+
+/* ===== Click-to-open dropdowns =====
+   Click to open, click again to close. Clicking anywhere outside,
+   or pressing Escape, closes it too. */
+document.addEventListener('click', function (e) {
+  const trigger = e.target.closest('.has-dropdown > button');   // only buttons toggle; links still go to their page
+  const openOne = document.querySelector('.has-dropdown.is-open');
+
+  if (trigger) {
+    e.preventDefault();
+    const item = trigger.parentElement;
+    const willOpen = !item.classList.contains('is-open');
+    if (openOne && openOne !== item) openOne.classList.remove('is-open');
+    item.classList.toggle('is-open', willOpen);
+    trigger.setAttribute('aria-expanded', willOpen);
+    return;
   }
+
+  if (openOne && !openOne.contains(e.target)) {
+    openOne.classList.remove('is-open');
+    const t = openOne.querySelector(':scope > button');
+    if (t) t.setAttribute('aria-expanded', 'false');
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  const openOne = document.querySelector('.has-dropdown.is-open');
+  if (openOne) openOne.classList.remove('is-open');
 });
 init();

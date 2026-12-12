@@ -16,10 +16,8 @@ window.JHV_EVENTS = [
     date: '2026-12-29',                       //
     // endDate: '2027-02-17',                 // optional, for multi-day events
     location: 'Gainesville, Florida',
-    description: "We'll be offering our From Giving to Weaving as a short presentation: A story from the Mijikenda people of Kenya opens a conversation about how communities have and can pool what they have, and what they promise, so everyone can access what they need.",
+    description: "We'll be offering our <a href='GATHER.html#from-giving'>From Giving to Weaving</a> as a short presentation..",
     link: '#',                                // 
-    offeringLink: '#From-Giving',     // optional: opens a panel on this page
-    offeringLabel: 'About the presentation',
     time:    '6pm – 9pm',
     address: 'African Cultural Center, Inc. Cotton Club Museum, & Cultural Center, 837 SE 7th Ave, Gainesville, FL',
     price:   'Free',
@@ -33,7 +31,7 @@ window.JHV_EVENTS = [
     date: '2026-12-30',                       // YYYY-MM-DD  (confirm the date!)
     // endDate: '2027-02-17',                 // optional, for multi-day events
     location: 'Gainesville, Florida',
-    description: "We'll be bringing together many of our offerings, from meditation to movement as we facilitate folks to discover their own purpose.",
+    description: "We'll be bringing together many of our offerings, from <a href='BE.html'>meditation</a> to <a href='MOVE.html'>movement </a>as we facilitate folks to discover their own purpose.",
     link: '#',                                // replace with the event's page
     linkLabel: 'Event details',
     offeringLink: '',     // optional: opens a panel on this pageofferingLink: '#dynamic-reciprocity',     // optional: opens a panel on this page
@@ -52,7 +50,7 @@ window.JHV_EVENTS = [
     date: '2027-02-09',                       // YYYY-MM-DD  (confirm the date!)
     endDate: '2027-02-14',                 // optional, for multi-day events
     location: 'OBrien, Florida',
-    description: "We'll be offering Earth Based Communication, Capoiera Angola, and Capoeira Instruments, come play!",
+    description: "We'll be offering <a href='GATHER.html#wise-communications'>Earth Based Communication</a>, <a href='#capoeira-angola'>Capoiera Angola, and Capoeira Instruments</a>, come play!",
     link: 'https://floridaearthskills.org/',                                // replace with the event's page
     linkLabel: 'Event details',
 
@@ -111,9 +109,9 @@ function startEvents() {
   const REF = Date.UTC(2000, 0, 6, 18, 14) / DAY;   // new moon, Jan 6 2000
   const MOON = [
     { name: 'New Moon',           icon: '🌑' },
-    { name: 'Waxing Crescent', icon: '🌓' },
+    { name: 'First Quarter', icon: '🌓' },
     { name: 'Full Moon',          icon: '🌕' },
-    { name: 'Waning Crescent',  icon: '🌗' }
+    { name: 'Last Quarter',  icon: '🌗' }
   ];
   const quarterIndex = date => Math.floor((date.getTime() / DAY - REF) / QUARTER);
   const quarterStart = i => new Date((REF + i * QUARTER) * DAY);
@@ -156,24 +154,31 @@ function startEvents() {
       ].filter(r => r[1]);
       const hasMore = rows.length || e.more;
       const hasLink = e.link && e.link !== '#';
+      // Links to other websites open in a new tab, with a small ↗ to show it
+      const isExternal = hasLink && /^https?:\/\//.test(e.link);
+      const newTab = isExternal ? ' target="_blank" rel="noopener"' : '';
+      const arrow = isExternal ? ' ↗' : '';
 
       return `
       <article class="card event-card" id="event-${esc(e.id)}">
         <span class="placeholder-chip">${esc(formatWhen(e, true))}</span>
         <h3>${esc(e.title)}</h3>
         <p class="event-when">${esc(formatWhen(e))}${e.location ? ' · ' + esc(e.location) : ''}</p>
-        ${e.description ? `<p>${esc(e.description)}</p>` : ''}
-        ${hasMore ? `
+        ${e.description ? `<p>${e.description}</p>` : ''}
+              ${hasMore ? `
         <details class="event-info">
-          <summary>${esc(e.moreLabel || 'More info')}</summary>
+          <summary>More info</summary>
           ${rows.length ? `<dl>${rows.map(([label, value]) =>
             `<dt>${label}</dt><dd>${esc(value)}</dd>`).join('')}</dl>` : ''}
           ${e.more || ''}
-        </details>` : ''}
+          ${hasLink ? `<p><a class="event-info-page" href="${esc(e.link)}"${newTab}>${esc(e.linkLabel || 'Visit the event page')}${arrow}</a></p>` : ''}
+        </details>`
+        : hasLink ? `
+        <a class="event-info event-info-link" href="${esc(e.link)}"${newTab}>More info${arrow}</a>` : ''}
+        ${e.offeringLink ? `
         <div class="event-actions">
-          ${hasLink ? `<a class="btn-primary" href="${esc(e.link)}">${esc(e.linkLabel || 'Event details')}</a>` : ''}
-          ${e.offeringLink ? `<a class="event-more" href="${esc(e.offeringLink)}">${esc(e.offeringLabel || 'Learn more')}</a>` : ''}
-        </div>
+          <a class="event-more" href="${esc(e.offeringLink)}">${esc(e.offeringLabel || 'Learn more')}</a>
+        </div>` : ''}
       </article>`;
     }).join('');
 
@@ -295,7 +300,9 @@ function startEvents() {
           </div>
         </div>
         ${body}
-        <p class="cal-legend"><span class="cal-dot"></span> Gathering &nbsp; 🌑 New &nbsp; 🌓 First quarter &nbsp; 🌕 Full &nbsp; 🌗 Last quarter</p>`;
+                <p class="cal-legend"><span class="cal-dot"></span> Gathering${state.view === 'month'
+          ? ' &nbsp; 🌑 New &nbsp; 🌓 First quarter &nbsp; 🌕 Full &nbsp; 🌗 Last quarter'
+          : ''}</p>`;
     }
 
     cal.addEventListener('click', e => {

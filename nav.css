@@ -175,11 +175,14 @@
 }
 
 
-.has-dropdown:hover .dropdown,
-.has-dropdown:focus-within .dropdown {
+.has-dropdown.is-open .dropdown {
   display: block;
 }
-
+/* Header menus: open on hover (and stay open while you click inside them) */
+.site-header .has-dropdown:hover > .dropdown,
+.site-header .has-dropdown:focus-within > .dropdown {
+  display: block;
+}
 .dropdown a {
   display: block;
   padding: .5rem .8rem;
@@ -416,7 +419,6 @@
 
   .nav-item {
     width: 100%;
-    border-bottom: 1px solid rgba(0,0,0,.1);
   }
 
   .dropdown {
@@ -436,29 +438,7 @@
     padding: 2rem;
   }
 }
-/* ===== Footer "Social" dropdown: closed until opened, opens upward ===== */
-footer .has-dropdown { position: relative; }
 
-footer .has-dropdown > .nav-text {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-footer .dropdown-inverse {
-  display: none;
-  position: absolute;
-  bottom: calc(100% + 8px);     /* opens upward, since it's at the bottom of the page */
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 50;
-}
-
-footer .has-dropdown:hover .dropdown-inverse,
-footer .has-dropdown:focus-within .dropdown-inverse,
 footer .has-dropdown.is-open .dropdown-inverse { display: block; }
 
 /* Footer Social dropdown: opens upward, icons in a row */
@@ -479,4 +459,27 @@ footer .has-dropdown.is-open .dropdown-inverse { display: block; }
 }
 .footer-social.is-open .caret {
   transform: rotate(180deg);   /* the ▾ flips to ▴ when open */
+}
+
+/* ===== Footer "Social" dropdown ===== */
+footer .has-dropdown { position: relative; }
+
+footer .has-dropdown > .nav-text {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* Footer Social button: hover like the other footer links */
+footer .has-dropdown > .nav-text {
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+footer .has-dropdown > .nav-text:hover,
+footer .has-dropdown.is-open > .nav-text {
+  color: var(--action-hover)
 }
