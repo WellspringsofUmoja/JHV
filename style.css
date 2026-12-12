@@ -1012,3 +1012,8 @@ body.be-page {
     linear-gradient(rgba(233, 223, 210, .72), rgba(233, 223, 210, .72)),
     url('images/IfeMed.jpg');
 }
+body.move-page {
+  background-image:
+    linear-gradient(rgba(233, 223, 210, .72), rgba(233, 223, 210, .72)),
+    url('images/GroupMovement.jpg');
+}
