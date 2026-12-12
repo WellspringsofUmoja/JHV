@@ -1007,3 +1007,8 @@ h3.invert {
   color: var(--text-inverse);
 }
 
+body.be-page {
+  background-image:
+    linear-gradient(rgba(233, 223, 210, .72), rgba(233, 223, 210, .72)),
+    url('images/IfeMed.jpg');
+}
