@@ -54,7 +54,7 @@ window.JHV_EVENTS = [
     link: 'https://floridaearthskills.org/',                                // replace with the event's page
     linkLabel: 'Event details',
 
-  }
+  },
     {
     id: 'earth-solutions-2027',
     title: 'Earth Solutions Skillshare Gathering 2027',
