@@ -47,7 +47,7 @@
 .be-more > summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
 .be-more-body {
-  padding: .4rem 1.6rem 1.8rem;
+  padding: 2rem 1.6rem 1.8rem;
   border-top: 1px solid var(--border);
 }
 .be-more-body > .be-sub:first-child { margin-top: 1.2rem; }
@@ -309,3 +309,6 @@
   .move-hero-split > :first-child { position: static; }
 }
 .move-acc .be-sub { font-size: 1.15rem; margin-top: 1.4rem; }
+
+/* "Scroll for more" under card rails: dark enough to read inside the light accordion */
+.be-more-body .rail-hint { color: var(--text-soft); }

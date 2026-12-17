@@ -44,6 +44,18 @@ window.JHV_EVENTS = [
     contact: 'JourneyHomeVitals@gmail.com',
     offeringLabel: 'About the presentation'
   },
+    {
+    id: 'earth-solutions-2027',
+    title: 'Earth Solutions Skillshare Gathering 2027',
+    date: '2027-02-18',
+    endDate: '2027-02-21',
+    location: 'The Enchanted Garden, Hawthorne, Florida',
+    description: "We'll be sharing <a href='#wise-communications'>W.i.s.e Communications</a>.",
+    address: 'The Enchanted Garden, Hawthorne, Florida',
+    more: "<p>More details about the gathering are coming soon, including where to get tickets. Check back here, or <a href='index.html#connect'>reach out to us</a> and we'll let you know as soon as they're ready.</p>",
+    link: '#',                     // add the gathering's website here when you have it
+    linkLabel: 'Visit the gathering page',
+  },
    {
     id: 'FE-2027',      // lowercase-with-dashes, unique
     title: 'Florida Earthskills - 2027',
@@ -55,33 +67,17 @@ window.JHV_EVENTS = [
     linkLabel: 'Event details',
 
   },
-    {
-    id: 'earth-solutions-2027',
-    title: 'Earth Solutions Skillshare Gathering 2027',
-    date: '2027-02-18',
-    endDate: '2027-02-21',
-    location: 'The Enchanted Garden, Hawthorne, Florida',
-    description: "We'll be sharing <a href='#wise-communications'>W.i.s.e Communications</a>: learning to speak from wellness and inner guidance instead of arguing over who's right - with stories, interactive practices, and the Wellspring Relay, so we can co-create the w.i.s.e world we know is possible.",
-    address: 'The Enchanted Garden, Hawthorne, Florida',
-    more: "<p>More details about the gathering are coming soon, including where to get tickets. Check back here, or <a href='index.html#connect'>reach out to us</a> and we'll let you know as soon as they're ready.</p>",
-    link: '#',                     // add the gathering's website here when you have it
-    linkLabel: 'Visit the gathering page',
-    offeringLink: '#wise-communications',
-    offeringLabel: 'About W.i.s.e Communications'
-  },
   {
     id: 'carry-the-fire-2027',
     title: 'Carry the Fire Gathering 2027',
     date: '2027-02-24',
     endDate: '2027-02-28',
     location: 'The Enchanted Garden, Hawthorne, Florida',
-    description: "We'll be sharing <a href='#wise-communications'>W.i.s.e Communications</a>: a hands-on journey from who's ultimately right to what's relatively and inextricably well. Through stories of the w.i.s.e values, power-with practices, and the Wellspring Relay, we'll explore how we speak, listen, and co-create together.",
+    description: "We'll be sharing <a href='#wise-communications'>W.i.s.e Communications</a>",
     address: 'The Enchanted Garden, Hawthorne, Florida',
     more: "<p>More details about the gathering are coming soon, including where to get tickets. Check back here, or <a href='index.html#connect'>reach out to us</a> and we'll let you know as soon as they're ready.</p>",
     link: '#',                     // add the gathering's website here when you have it
     linkLabel: 'Visit the gathering page',
-    offeringLink: '#wise-communications',
-    offeringLabel: 'About W.i.s.e Communications'
   }
 ];
 
