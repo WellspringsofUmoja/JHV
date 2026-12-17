@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nurturing W.i.s.e Relationships – Journey Home Vitals</title>
+
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tool.css">
+  <!-- Email gate: unlock right away for visitors who already signed up -->
+  <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
+
+  <!-- Small extras just for this tool, so tool.css stays the same -->
+  <style>
+    /* The affirmation that closes each entry */
+    .nwr-anchor { margin: 1.2rem 0 .4rem; padding: .9rem 1.1rem; border-left: 4px solid var(--action); background: color-mix(in srgb, var(--action) 10%, transparent); border-radius: 8px; font-style: italic; }
+    /* Cards in "Continue the work" */
+    .nwr-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .nwr-way { padding: 1.1rem 1.2rem; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--section-light); display: flex; flex-direction: column; gap: .5rem; }
+    .nwr-way h4 { margin: 0; font-family: var(--font-head); color: var(--text-strong); }
+    .nwr-way p { margin: 0; flex: 1; }
+    .nwr-ways + .nwr-anchor, .tool-entry-body h3 { margin-top: 1.4rem; }
+    .nwr-way a.btn-secondary { align-self: flex-start; margin-top: .4rem; color: var(--text-inverse); text-decoration: none; }
+  </style>
+</head>
+
+<body class="no-photo-bg nurturing-wise-relationships">
+  <div id="header-mount"></div>
+
+  <main class="site">
+
+    <!-- ===== HERO ===== -->
+    <!-- No photo yet, so the hero is one column (the inline style below).
+         To add a photo: delete the style="..." on tool-hero-inner and put
+         <img class="tool-hero-img" src="images/your-photo.jpg" alt="...">
+         right after the closing </div> of tool-hero-text. -->
+    <section class="tool-hero">
+      <div class="section-inner tool-hero-inner" style="grid-template-columns:1fr;max-width:820px">
+        <div class="tool-hero-text">
+          <p class="tool-badge">One of our T.O.O.L.S.</p>
+          <h1>Nurturing W.i.s.e Relationships</h1>
+          <p class="tool-subtitle">Devotional, platonic, and universal, with Ife ShepsuMa'at</p>
+          <p>Every w.i.s.e relationship begins inside you, in the overflowing wellspring that has always been yours. This tool moves outward from there, into every dimension of how you relate.</p>
+          <div class="tool-hero-actions">
+            <a class="btn-primary" href="#directory">Open the tool</a>
+            <a class="btn-secondary" href="#go-deeper">Go deeper together</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== EMAIL GATE ===== -->
+    <section class="tool-gate-section" id="unlock">
+      <div class="section-inner">
+        <div class="tool-gate">
+          <p class="tool-badge">Open this tool</p>
+          <h2>Step inside</h2>
+          <p>Share your email to open Nurturing W.i.s.e Relationships. One email opens all of our T.O.O.L.S., and we'll let you know as they grow. No password, no account.</p>
+
+          <form name="tools-access" method="POST" action="/Nurturing-Wise-Relationships.html?unlocked=1"
+                data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="tools-access">
+            <input type="hidden" name="tool" value="Nurturing W.i.s.e Relationships">
+            <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+
+            <label class="tool-gate-label" for="gateName">Your name <span class="tool-gate-optional">(optional)</span></label>
+            <input type="text" id="gateName" name="name" autocomplete="name">
+
+            <label class="tool-gate-label" for="gateEmail">Your email</label>
+            <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="you@example.com">
+
+            <label class="tool-gate-consent">
+              <input type="checkbox" name="consent" value="yes" required>
+              <span>Yes, Journey Home Vitals may email me now and then. I can unsubscribe anytime.</span>
+            </label>
+
+            <button type="submit" class="btn-primary">Open the tool</button>
+            <p class="tool-gate-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== DIRECTORY ===== -->
+    <section class="tool-body" id="directory" data-gated>
+      <div class="section-inner">
+
+        <div class="tool-search">
+          <label for="toolSearch" class="tool-search-label">Search this tool</label>
+          <div class="tool-search-box">
+            <span class="tool-search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="toolSearch" placeholder="Try: emotions, power with, friendship, devotion, judgment…" autocomplete="off">
+          </div>
+          <p class="tool-search-status" aria-live="polite"></p>
+        </div>
+
+        <!-- No tabs: everything sits in one always-visible section, in groups. -->
+        <div class="tool-section" data-section="relationships" data-always>
+
+
+          <!-- ================= WELCOME ================= -->
+          <div class="tool-group" id="welcome">
+            <h2 class="tool-group-title">Welcome</h2>
+
+            <details class="tool-entry" id="about-this-tool" data-keywords="welcome about start foundations portal wellspring devotional platonic universal potent few">
+              <summary>About this tool</summary>
+              <div class="tool-entry-body">
+                <p>Welcome. This tool begins where you do, at the center of your own inner wellspring, and moves outward from there into every dimension of how you relate: devotionally, platonically, and universally.</p>
+                <p>It's built on the foundation of the BE Foundations Portal. Before you move through what's here, I invite you to begin there, or to return there if you haven't visited in a while. Everything we explore in this tool flows from your innerstanding of how abstractions work, the anchor of your wellspring, and your commitment to culturing yourself. If that foundation is solid, you're ready. If it isn't yet, it will be.</p>
+                <p><strong>Start with yourself first.</strong> The Foundations Portal is where you'll innerstand how abstractions work, locate and anchor your wellspring, and commit to culturing yourself, at your own pace. It makes everything here possible.</p>
+                <p><a class="btn-primary" href="BE-Foundations.html">Enter the Foundations Portal</a></p>
+                <p>If you've done that work, or if you're ready to begin here and return to the foundations as needed, then welcome. What follows is a deep dive into the quality of your relating: how you read your emotions, how you orient in relationship through power with rather than power over, and how that foundation shapes every devotional, platonic, and universal connection you carry.</p>
+                <p>I won't say I have millions of relationships. What I'll say is that I know myself inside of the relationships I do have. My devotional, platonic, and universal connections feel authentic, sustainable, and genuinely aligned with my goal of inspiring and embodying w.i.s.dom (anchored, amplified, and adaptable), so that we can all feel more at home on this Earth. I'd rather have a potent few than an ambiguous many, any day. And it's that orientation I'm sharing here.</p>
+                <p class="nwr-anchor">Every w.i.s.e relationship begins inside you, in the overflowing wellspring that has always been yours.</p>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= PART ONE ================= -->
+          <div class="tool-group" id="wise-relating">
+            <h2 class="tool-group-title">Part one: W.i.s.e relating</h2>
+
+            <details class="tool-entry" id="abstractions" data-keywords="abstractions abstract words definitions map territory stuart chase tyranny of words korzybski science and sanity love respect loyalty assume ask conflict">
+              <summary>Working with abstractions</summary>
+              <div class="tool-entry-body">
+                <p>Before we move into emotions, relating patterns, and relationships themselves, I want to bring something forward from the Foundations Portal that's especially important as we go deeper into relating with others: the way we work with abstract words.</p>
+                <p>You may remember this from the foundations: Stuart Chase in <em>The Tyranny of Words</em> and Alfred Korzybski in <em>Science and Sanity</em> both explore the difference between physical reality and the abstract words we use to describe it. Abstract words are not based in physical reality. They are concepts we create, and they are always relatively defined. Every person carries a unique visceral referent for every abstract word they use. The map is not the territory.</p>
+                <p>This matters enormously in relationships, because so much conflict arises from the assumption that our abstractions are defined the same way. They're not. They can't be. When your partner says "love," or your friend says "respect," or a family member says "loyalty," they are pointing at a felt sense that is entirely their own. And when you respond to those words as though they mean what they mean to you, you are responding to a map, not to their territory.</p>
+                <p>W.i.s.e relating is the ongoing practice of remembering this. Of asking rather than assuming. Of sharing your own referent rather than projecting it. Of defining all of your abstractions in relationship to your wellspring, and honoring that others have the sovereign right to do the same. This single shift dissolves more relational conflict than almost anything else we could offer.</p>
+                <p class="nwr-anchor">I define my abstractions in relationship to my wellspring. And I honor that yours are yours. W.i.s.e relating is the practice of discovering, not assuming, what we each mean.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="emotions-as-signal" data-keywords="emotions feelings signal not sentence verdict thought alarm fire reactivity compassion children first seven years subconscious internally externally relationally">
+              <summary>Your emotions as signal</summary>
+              <div class="tool-entry-body">
+                <p>Most of us grew up being told, or being shown, something like this: <em>"You made me feel this way."</em> Or: <em>"I'm feeling this, so you need to change."</em> Or even more subtly: <em>"If you loved me, you wouldn't make me feel like this."</em> We were raised in a culture that treated emotions as objective evidence of someone else's wrongdoing. As verdicts, not signals. As things that lived outside of us, caused by the people and conditions around us.</p>
+                <p>And this made sense in the second-box orientation: the world of domination and scarcity, where feelings of threat were frequently accurate reflections of genuine threat. In that world, if something felt wrong, something probably was wrong, and looking outward for the source of the problem was a reasonable survival strategy. But we are no longer in those conditions, and yet most of us still run this emotional program as though we are.</p>
+                <p>The w.i.s.e reorientation is simple to state and genuinely difficult to embody: your emotions are signals, not sentences. They are not objective truth about the world. They are an indication of an internal process, specifically of a thought you are thinking, often below the level of conscious awareness. The emotion is the alarm. The thought is the fire. And the thought is always built on an abstraction: a word or concept you have implicitly defined in a particular way, often without realizing it.</p>
+
+                <h3>The w.i.s.e emotional process</h3>
+                <ol class="tool-steps">
+                  <li>An emotion arises. Let it be only a signal, not objective truth.</li>
+                  <li>Surface the underlying thought. What abstraction is generating this feeling?</li>
+                  <li>Ask: is this thought in alignment with my felt sense of wellness, with w.i.s.dom? Or with d.i.s.ease: the delusion of division, the invocation of illness, and the sustaining of scarcity?</li>
+                  <li>If it's not in alignment, explore how you can nurture w.i.s.dom within this particular context. This could be:
+                    <ul class="tight-list">
+                      <li><strong>Internally:</strong> simply reflecting, and realigning your thoughts to w.i.s.dom. This is always the first step.</li>
+                      <li><strong>Personally external:</strong> creating reminders in your environment, journaling, or building systems that make it easier to return to your w.i.s.e orientation.</li>
+                      <li><strong>Relationally:</strong> engaging others who innerstand this w.i.s.e orientation, and asking for support in that spirit.</li>
+                      <li><strong>With the one who helped the emotion arise:</strong> this is the most delicate approach. The person who helped bring this emotion to the surface likely has little capacity to contribute to the w.i.s.e process if they don't yet innerstand it themselves. When you do bring something forward this way, bring it from your wellspring: not as an indictment, but as a sharing.</li>
+                    </ul>
+                  </li>
+                </ol>
+
+                <h3>This takes time. And that's okay.</h3>
+                <p>I want to honor something here: this is not easy. It's genuinely, radically countercultural to pause when a feeling arises and look inward before looking outward. We have been trained by every story, every relationship model, every cultural script to do the opposite. So it will take time, and trying again, and patience with yourself as you go back and forth. That is not failure. That is the process.</p>
+                <p>What's more, when we have moments of reactivity, when we fall back into the old pattern of locating the cause of our feeling in someone else, we can meet ourselves with compassion. Because that pattern is ancient. It's held in place by millennia of second-box conditioning. We are doing something genuinely new when we choose to look within. And genuinely new things take practice.</p>
+                <p>One of the most beautiful dimensions of this work is the opportunity it creates with children, especially in those first seven years of life, when the subconscious is still forming. When we can say to a child, again and again, in gentle and loving ways: "No one can make you feel anything. Your feeling is a signal of what you're thinking inside. Let's find out what that is." That is one of the most profound gifts we can offer the next generation, and one of the most w.i.s.e things we can do for the world we're building together.</p>
+                <p class="nwr-anchor">My feelings are signals, not sentences. They invite me back to my wellspring, not away from it.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="power-with" data-keywords="power with power over victim villain vindicator hero blame d.i.s.ease second box through as by you bayou source womb co-creator opportunity">
+              <summary>Power with vs. power over</summary>
+              <div class="tool-entry-body">
+                <h3>The power over dynamic</h3>
+                <p>In a power over orientation, we relate through three roles: the victim (things happen to me), the villain (something went wrong, and someone is to blame), and the vindicator (the hero trying to define reality and name what's just). This dynamic is rooted in d.i.s.ease: the delusion of division, the invocation of illness, and the sustaining of scarcity.</p>
+                <p>What makes this dynamic so pervasive is that it feels legitimate. When we're the victim, we feel that our pain is proof of someone else's wrongdoing. When we're the vindicator, we feel that our judgment is righteous. When we're the villain (and many people walk around in this role too), we feel that something is fundamentally broken in us, and we either punish ourselves or distract endlessly from that feeling. In all three cases, the orienting belief is the same: something is objectively wrong, someone is objectively to blame, and that arrangement is the truth of what's happening. This is power over. And it perpetuates the d.i.s.ease that generated the original problem.</p>
+                <p>It's worth recognizing that power over is not evil. It was a survival tool, born from the second box of scarcity and domination, that helped people navigate conditions where genuine threat was constant. The problem is that most of us are no longer in those conditions, and yet we carry the orientation as though we are. We continue to build the good box and the bad box, the saved and the damned, the victim and the villain, long after the conditions that required it have passed.</p>
+
+                <h3>The power with orientation</h3>
+                <p>Power with begins with a single recognition: everything that arises (every emotion, every conflict, every apparent rupture in a relationship) is an opportunity. Not a threat. Not a verdict. An opportunity to ask: what can I do in this moment to nurture my wellness, in the context of the fact that we are all connected and all sovereign? This is w.i.s.dom in action.</p>
+                <p>Power with has three dimensions that deepen as the orientation matures.</p>
+                <p><strong>Life happening <em>through</em> you.</strong> In this first dimension, you begin to sense that Source, the same nourishing, holding intelligence that sustained you in the womb, underlies all of existence and sometimes moves through you. Something kind is said without planning. An insight arrives that solves what logic couldn't. A sense of ease fills a space that fear had occupied. Just as the womb held all the conditions for life without forcing or demanding, Source holds the conditions for your w.i.s.dom without needing you to earn it. This is Source expressing through you, and recognizing it is the beginning of power with.</p>
+                <p><strong>Life happening <em>as</em> you.</strong> Here, you recognize that Source is not separate from you: that you are a continuous expression of it, the way a child in the womb is not separate from the nourishment surrounding it. Your wellness, your curiosity, your love, your creativity are not things you produce. They are what you are when you are not contracted by a d.i.s.easeful orientation. In this dimension, everything that arises in your experience is yours to inhabit, not to observe from a distance.</p>
+                <p><strong>Life happening <em>by</em> you.</strong> The third and deepest dimension is what I like to call the By-You Bayou: an embodied and empowered place that you can deeply flow within. This is the recognition that you are a co-creator. That what you orient toward, what you yum up, what you celebrate and amplify in yourself and in your relationships, is what you call into existence. Source, like the womb, is always already saying yes to your nourishment. When you orient by nourishment rather than by judgment, you call in more nourishment. When you stop feeding the d.i.s.ease story and start feeding the frequency of the world you actually want to see, you become part of that world. By you. Easefully. Authentically. From the inside out.</p>
+                <p>Power with is not passive. It asks you to continuously choose, in every moment, to honor the ever-presence of the intelligence of Source, and to orient by w.i.s.dom rather than by d.i.s.ease. To return to your wellspring when the power-over pull is strong. To hold your sovereignty without negating anyone else's. To inspire without imposing. To offer without demanding. To be the change, fully and without reservation, even when (especially when) no one else around you is doing the same.</p>
+                <p class="nwr-anchor">Everything that arises is an opportunity to anchor deeper into w.i.s.dom. I choose power with.</p>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= PART TWO ================= -->
+          <div class="tool-group" id="wise-relationships">
+            <h2 class="tool-group-title">Part two: W.i.s.e relationships</h2>
+
+            <details class="tool-entry" id="devotional" data-keywords="devotional romantic intimate intimacy romance partner marriage lack overflow devotion shared vision sovereignty wellspring amplify">
+              <summary>Devotional relationships</summary>
+              <div class="tool-entry-body">
+                <h3>Why devotional, and not romantic or intimate?</h3>
+                <p>The word "devotional" is intentional. Most people approach intimacy and romance from a place of lack: from a sense of being disconnected, and needing to find connection somewhere outside themselves. That approach produces a very particular pattern: a temporary sense of connection, followed by disconnection, followed by needing more. Never quite satisfied. Never quite full. Always reaching.</p>
+                <p>This is the foundation beneath so much of what goes wrong in close relationships. People enter them thinking they need to be intimate, or romantic, when what they actually need is to devote themselves to a common mission, alongside someone who is also devoted to their own inner wellspring. The intimacy and romance that arise from that place are of an entirely different quality. They overflow rather than drain. They amplify rather than consume. They build rather than bind.</p>
+                <p>What we've found, in our own lives and in the lives we've witnessed, is that the only framework for a close relationship that seems genuinely sustainable over time is devotion. Devotion to each other's growth. Devotion to a shared vision. Devotion to each other's sovereignty and wellness, not as a dependency, but as a genuine investment in the other person's ability to nourish themselves. When that's the foundation, intimacy and connection arise naturally: not as something being sought, but as something that overflows from two people who are each full.</p>
+                <p>In a w.i.s.e devotional relationship, you come to each other from an overflowing wellspring, not from a depleted one seeking to be filled. You're not trying to use each other's bodies or presence to find a place within yourselves. You're not needing the other person to complete you, to define you, or to validate your wellness. You're two people who each have access to their own inner Source, and who choose to amplify each other's.</p>
+                <p class="nwr-anchor">I come to love from an overflowing wellspring. I invite, I don't extract. I offer, I don't demand. I amplify, I don't diminish.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="platonic" data-keywords="platonic friendship friends quality quantity village approval disapproval co-creation mission community wellsprings network">
+              <summary>Platonic relationships</summary>
+              <div class="tool-entry-body">
+                <p>W.i.s.e friendship is about quality, not quantity. But I want to go deeper than that, because quality in a w.i.s.e context means something specific, and it's something most of us were never taught to orient toward.</p>
+                <p>Of course, we can be kind to people. We can be pleasant, warm, and generous with strangers and acquaintances. That's not what this entry is about. It's about the quality of the one-on-one, intentional, built-over-time relationships that we choose to invest our energy in. And in a w.i.s.e context, those relationships are most powerful, and most sustainable, when they're built around a common mission: building a new world together.</p>
+
+                <h3>Building village, not just connection</h3>
+                <p>Most friendships in this culture operate on a pattern of approval and disapproval. We like each other when we approve of what the other person is doing. We distance when we don't. The relationship swings on a pendulum between acceptance and judgment, and the pendulum rarely stops. Nothing is actually being built. No one is being genuinely nourished. The relationship endures only as long as both people remain broadly within each other's good box.</p>
+                <p>W.i.s.e platonic relationships are different. They're built not on approval, which is a second-box orientation, but on co-creation. On the shared intention to culture w.i.s.dom together. On the genuine desire to support each other's wellness, to honor each other's sovereignty, and to work together toward a world where everyone can feel at home. When that's the foundation, the relationship doesn't depend on constant approval. It depends on something far more stable: a common direction.</p>
+                <p>What we're working toward, here and through everything our foundation is building, is a worldwide network of villages. People who are connected not by geography alone, but by a shared commitment to w.i.s.e living. Communities where you can actually build with people. Where what's being built is real: systems of mutual support, shared resources, and genuine co-creation of a world where what you need is available to you because the community has made it so. That's village. And it grows from exactly this kind of platonic relationship: one that is oriented by mission, not by approval.</p>
+                <p class="nwr-anchor">My friendships are reciprocally nourishing. I show up full, and I hold space for others to be full too. We are not just connecting. We are building.</p>
+              </div>
+            </details>
+
+            <details class="tool-entry" id="universal" data-keywords="universal earth source collective judgment war nourishment village plantation first box egalitarian home planet world building inside out">
+              <summary>Universal relationships</summary>
+              <div class="tool-entry-body">
+                <p>Universal relationship is our relationship with everything that isn't a named individual in our immediate lives: the Earth, Source, the collective, those we'll never meet. It's the dimension of relating that holds all the others. And it's the one that most directly connects our inner practice to the world we're building.</p>
+
+                <h3>Judgment is the root of war</h3>
+                <p>When we step into the practice of orienting by nourishment rather than by judgment, we're doing something with consequences far beyond our own inner life. Judgment (the good box and the bad box, the saved and the damned, the us and the them) is the foundation of war. With ourselves. With each other. With this planet. Every act of extraction, exploitation, domination, and destruction begins in a mind that has decided something is bad and something else is good, that some beings deserve care and others deserve harm. That is the second box in action. That is what we are stepping out of.</p>
+                <p>And when we step out of it, not by becoming better at sorting good from bad, but by releasing the sorting itself in favor of orienting by nourishment, we are no longer feeding that system. We're no longer representing it, amplifying it, or passing it on. We are becoming, in the most literal sense, part of a different world. Because you can't build the world you want to see by orienting through the mechanism that built the world you're leaving behind.</p>
+
+                <h3>Nourishing the world by nourishing ourselves</h3>
+                <p>Our capacity to impact our reality, in relationship to everyone, including those we'll never meet, is rooted in innerstanding that we are genuinely connected to all of it. What we embody, we amplify. What we orient by, we call in more of. When you nourish your wellness and recognize that you're connected to everyone, you begin to want (naturally, not as an obligation) to implement systems and create conditions that make it easier for others to nourish theirs too.</p>
+                <p>This is what home looks like at a planetary scale: a world where what you need is available to you without a price tag standing between you and survival. Not a plantation model, where access is controlled by those in power, but a village model, egalitarian like the cultures of the first box, where everyone works together to ensure that everyone has what they need. Where going to your cabinet for food doesn't require money. Where shelter is a given. Where care is collective. That's the world we're building toward. And every person who commits to orienting their life by w.i.s.dom (by nourishment over judgment, by the recognition of our interconnection and everyone's sovereignty) is actively participating in calling that world into being.</p>
+                <p>The more of us who feel at home on this planet, the more of us will. The more of us who feel well and w.i.s.e here, the more that wellspring overflows into the conditions of the world itself. This is not idealism. This is the most practical thing we know: the world changes from the inside out, and it begins with you.</p>
+                <p class="nwr-anchor">I am part of a web of life that I did not create and cannot control, and I am home in it. My wellness flows out; the world's wellness flows in. The world I want to see begins with the w.i.s.dom I choose to be.</p>
+              </div>
+            </details>
+          </div>
+
+
+          <!-- ================= CONTINUE ================= -->
+          <div class="tool-group" id="continue">
+            <h2 class="tool-group-title">Continue the work</h2>
+
+            <details class="tool-entry" id="continue-the-work" data-keywords="continue next step clarity call huestory first box second box foundations portal amplifying adapting sessions community tools">
+              <summary>An invitation forward</summary>
+              <div class="tool-entry-body">
+                <p>You've now moved through the full arc of w.i.s.e relating and w.i.s.e relationships. What you carry with you (your innerstanding of how abstractions work, the anchor of your wellspring, the capacity to read your emotions as signals, the choice of power with) are not just frameworks. They are orientations. They will only deepen the more you live them.</p>
+                <p>For a fuller exploration of the huestory behind this work (why we believe this moment is pivotal for our species, the story of the first box and the second box, and the synthesis we're stepping into), visit the Foundations Portal anytime.</p>
+
+                <h3>Ready to go deeper? Start with a clarity call.</h3>
+                <p>If you've moved through the Foundations Portal and this tool, and want to confirm your alignment with this work, explore what's arising for you, and find out what the most nourishing next step looks like, we'd love to sit with you in a clarity call: one conversation, fully yours, to affirm your w.i.s.e orientation and find your next step.</p>
+                <p><a class="btn-primary" href="index.html#connect">Request a clarity call</a></p>
+
+                <h3>Other ways to continue</h3>
+                <div class="nwr-ways">
+                  <div class="nwr-way">
+                    <h4>The Foundations Portal</h4>
+                    <p>If you haven't yet moved through the foundations, or want to return to them, this is where your innerstanding of abstractions, your wellspring anchor, and your commitment to culturing yourself are built. Everything here flows from there.</p>
+                    <a class="btn-secondary" href="BE-Foundations.html">Enter the portal</a>
+                  </div>
+                  <div class="nwr-way">
+                    <h4>Tending W.i.s.e Relationships</h4>
+                    <p>When you'd like presence as you live this, one or both of us (Ife and Lev) sit with couples, families, friends, and communities as they move through what's arising between them, in person or online.</p>
+                    <a class="btn-secondary" href="BE.html#topic-relationships">Explore the session</a>
+                  </div>
+                  <div class="nwr-way">
+                    <h4>Amplifying &amp; Adapting sessions</h4>
+                    <p>The ongoing work of deepening and expanding your anchored w.i.s.e orientation into every area of your life. This is the work that never ends, and only grows richer. We are always here for you in this.</p>
+                    <a class="btn-secondary" href="BE.html#amplifying-adapting">Explore the sessions</a>
+                  </div>
+                  <div class="nwr-way">
+                    <h4>Our w.i.s.e community</h4>
+                    <p>To join our community of people doing this culturing work together, we ask that you request a clarity call first, so we can confirm alignment and answer any questions before you arrive.</p>
+                    <a class="btn-secondary" href="index.html#connect">Request a clarity call</a>
+                  </div>
+                  <div class="nwr-way">
+                    <h4>More of our T.O.O.L.S.</h4>
+                    <p>Discover our other tools, each designed to support a different dimension of your w.i.s.e orientation.</p>
+                    <a class="btn-secondary" href="GATHER.html#tools">Browse the tools</a>
+                  </div>
+                </div>
+                <p class="nwr-anchor" style="text-align:center">However you continue, we are grateful you're here. Peace, by the wellspring.</p>
+              </div>
+            </details>
+          </div>
+
+        </div>
+
+        <p class="tool-no-results" hidden>Nothing matches that search yet. Try a simpler word, or <a href="index.html#connect">ask us directly</a>.</p>
+
+        <p class="tool-closing-note">Every w.i.s.e relationship begins inside you.</p>
+      </div>
+    </section>
+
+    <!-- ===== GO DEEPER TOGETHER ===== -->
+    <section class="sectionstrong tool-deeper" id="go-deeper">
+      <div class="section-inner">
+        <p class="eyebrow">Go deeper together</p>
+        <h2>Want support in your relationships?</h2>
+        <p class="lead-inverse">You can begin living all of this today. And if you'd like to go deeper with us, we'd love to support you:</p>
+        <div class="tool-deeper-ways">
+          <div class="tool-deeper-way">
+            <h3>A clarity call</h3>
+            <p>One conversation to explore what's arising for you, and find your most nourishing next step.</p>
+          </div>
+          <div class="tool-deeper-way">
+            <h3>Tending W.i.s.e Relationships</h3>
+            <p>One or both of us with you, as a couple, family, friendship, or community, as you move through what's arising between you. <a href="BE.html#topic-relationships" style="color:inherit;text-decoration:underline">Learn more</a>.</p>
+          </div>
+          <div class="tool-deeper-way">
+            <h3>Share your value</h3>
+            <p>If this tool brought you value, you're welcome to <a href="/value" style="color:inherit;text-decoration:underline">share your value</a> back.</p>
+          </div>
+        </div>
+        <p class="lead-inverse">All of it is offered through dynamic reciprocity: we find the exchange that lets everyone arrive feeling well.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="index.html#connect">Reach out to us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="main.js"></script>
+  <script src="gate.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>

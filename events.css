@@ -349,3 +349,9 @@
   font-weight: 700;
   color: var(--section-strong);
 }
+/* A card someone linked to directly glows softly for a moment */
+.event-card.is-linked { animation: eventGlow 3s ease; }
+@keyframes eventGlow {
+  0%, 60% { box-shadow: 0 0 0 4px var(--action), var(--shadow); }
+  100%    { box-shadow: var(--shadow); }
+}

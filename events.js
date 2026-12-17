@@ -372,3 +372,30 @@ if (document.readyState === 'loading') {
 } else {
   startEvents();
 }
+/* ===== Link straight to an event card =====
+   Share a link like:  GATHER.html#event-your-event-id
+   (the id is the one you gave the event above, with "event-" in front).
+   The cards are built by this file after the page loads, so this waits
+   for them, then scrolls to the card and gives it a soft glow. */
+(function () {
+  function goToEvent() {
+    if (!location.hash.startsWith('#event-')) return;
+    const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!card) return;
+
+    // Slide the sideways row of cards so this one is in the middle
+    const rail = card.closest('.event-list');
+    if (rail) {
+      const r = rail.getBoundingClientRect(), c = card.getBoundingClientRect();
+      rail.scrollLeft += (c.left - r.left) - (rail.clientWidth - c.width) / 2;
+    }
+    // Then bring it into view on the page
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    card.classList.remove('is-linked');
+    void card.offsetWidth;            // restarts the glow if it's linked again
+    card.classList.add('is-linked');
+  }
+  window.addEventListener('load', () => setTimeout(goToEvent, 200));
+  window.addEventListener('hashchange', goToEvent);
+})();
