@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BE Foundations – Journey Home Vitals</title>
+  <title>BE W.i.s.e Foundations – Journey Home Vitals</title>
 
   <link rel="stylesheet" href="nav.css">
   <link rel="stylesheet" href="style.css">
@@ -23,7 +23,7 @@
 
     <!-- ===== HERO ===== -->
     <section class="BE-lead">
-      <h1 class="page-title">BE Foundations</h1>
+      <h1 class="page-title">BE W.i.s.e Foundations</h1>
       <h2 class="offerings-title">Locate the wellspring of wellness that is always present within you, and anchor into it.</h2>
     </section>
 
@@ -398,8 +398,14 @@
               <h3>II. The Second Box</h3>
               <p class="fd-soft">What happened when scarcity became the teacher</p>
               <p>In the Caucasus Mountains, during a period of ice-age scarcity, domination became a survival tool. Tribes that could take from other tribes survived. Tribes that couldn't, didn't. Scarcity, not evil, not malice, but pure survival, gave birth to a new logic: take, defend, control.</p>
-              <p>This logic spread. Through migration, conquest, and colonization, it moved across the world, inverting everything the first box had held sacred. Earth as provider became sky deity as ruler. The womb as Source became the sword as power. Darkness as sacred became darkness as evil. The first abstraction of time became a second abstraction of space, and with it came a new belief: salvation is somewhere else. Not here. Not in the body. Not in the cycle. Definitely not in the dark.</p>
+              <p>This logic spread. Through migration, conquest, and colonization, it moved across the world, inverting everything the first box had held sacred. Earth as provider became sky deity as ruler. The womb as Source became the sword as power. Darkness as sacred became darkness as evil. The first abstraction of time became a <strong>second abstraction of space</strong>, and with it came a new belief: salvation is somewhere else. Not here. Not in the body. Not in the cycle. Definitely not in the dark.</p>
               <p>Judgment was born as a survival tool of the scarce. The good box and the bad box. Us and them. Never the truth of reality, always a lens, adopted in desperation, that hardened over millennia into assumed fact.</p>
+              <p>This is where we began to truly anchor into what I call <strong>d.i.s.ease</strong>, and each part of it grew out of how we first used our new abstraction of space:</p>
+              <ul class="fd-prompts">
+                <li><strong>The delusion of division.</strong> Space let us draw lines: here and there, mine and yours, us and them. Lines that were useful for survival became walls we mistook for reality, forgetting that we are, and always were, connected.</li>
+                <li><strong>The invocation of illness.</strong> Once salvation lived somewhere else, the here and now, the body, the cycle, and the dark came to be seen as fallen, broken, and in need of rescue. We learned to look for what is wrong with us, and so we called more of it in.</li>
+                <li><strong>The sustaining of scarcity.</strong> With "elsewhere" as our orientation, enough was always somewhere else: across the next border, in the next conquest, in the next life. Take, defend, and control kept scarcity alive, long after the ice had melted.</li>
+              </ul>
               <p>This is not a story about villains. It is a story about what scarcity does to living beings, and how the tools of survival can calcify into the architecture of a civilization, long after the scarcity has passed.</p>
             </div>
 
@@ -410,6 +416,7 @@
               <p class="fd-soft">Forward integration, not return</p>
               <p>We are all post-colonized. Every living hue'm'n on this planet has been shaped by both boxes: by the first logic of cycle, nourishment, and return, and by the second logic of scarcity, domination, and elsewhere. These are not external forces. They are internal architectures.</p>
               <p>The second box was not only destruction. It gave hue'm'nity something genuinely valuable: the abstraction of space, the capacity to act upon reality rather than only respond to it. To imagine what does not yet exist. To build toward it.</p>
+              <p>And d.i.s.ease is not the abstraction of space itself. It's what we cultivated through it while scarcity was our teacher. The same capacity that drew the walls can draw the bridges.</p>
               <p>The first box gave us time. The second box gave us space. The synthesis, the evolutionary move available right now, is to use the capacity of space (abstraction, intentional creation, the power to act upon reality) in service of first-box values: nourishment, interconnection, sovereignty, return.</p>
               <p>W.i.s.dom is not a return to the first box. It is forward integration: using the tools of the second box in service of the values of the first. Anchoring into the wellspring, and then creating from that ground.</p>
               <p>When you anchor into your wellspring, you are not doing personal development. You are participating in the actual evolutionary turn of the species.</p>
@@ -497,6 +504,19 @@
   <script src="main.js"></script>
   <script src="gate.js"></script>
   <script src="BE-Foundations.js"></script>
+  <script>
+    /* Links straight to the Huestory: BE-Foundations.html#huestory,
+       or to one part of it: #h-box1, #h-box2, #h-synthesis */
+    window.addEventListener('load', () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (h !== 'huestory' && !h.startsWith('h-')) return;
+      const btn = document.querySelector('.fd-frame [data-go="huestory"]');
+      if (!btn) return;
+      btn.click();   // opens the Huestory step, the same way its button does
+      const part = h.startsWith('h-') && document.getElementById(h);
+      if (part) setTimeout(() => part.scrollIntoView({ behavior: 'smooth', block: 'start' }), 700);
+    });
+  </script>
   <script src="value.js"></script>
 </body>
 </html>
