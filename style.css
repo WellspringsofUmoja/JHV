@@ -417,53 +417,6 @@ a.card {
   font-size: 1rem;
 }
 
-/* ===== Subscribe — Brevo-ready ===== */
-.subscribe { background: var(--section); text-align: center; }
-
-.brevo-container {
-  max-width: 520px;
-  margin: 2rem auto 0;
-  background: var(--section);
-  border-radius: var(--radius);
-  padding: 2rem;
-  box-shadow: var(--shadow);
-  border: 1px dashed var(--section-strong);
-}
-
-.brevo-container input[type="email"],
-.brevo-container input[type="text"] {
-  padding: .8rem 1.1rem;
-  border: 2px solid var(--border-strong);
-  border-radius: 999px;
-  font-size: 1rem;
-  width: 100%;
-  max-width: 320px;
-  outline: none;
-  font-family: var(--font-body);
-}
-
-.brevo-container button,
-.brevo-container input[type="submit"] {
-  background: var(--section-strong);
-  color: var(--text-inverse);
-  border: none;
-  border-radius: 999px;
-  padding: .8rem 1.8rem;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: var(--font-body);
-  transition: filter .2s;
-}
-.brevo-container button:hover,
-.brevo-container input[type="submit"]:hover { filter: brightness(.85); }
-
-.brevo-container form.demo {
-  display: flex;
-  gap: .6rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
 
 blockquote {
   font-family: var(--font-head);
@@ -948,8 +901,8 @@ a.linkinverse:hover {
   color: var(--text-warm)
 }
 .outline-text {
-   -webkit-text-fill-color: var(--text-soft);        /* the inside color: change this */
-  -webkit-text-stroke: 1px var(--text-inverse);  /* outline thickness + color */
+   -webkit-text-fill-color: var(--text-strong);        /* the inside color: change this */
+  -webkit-text-stroke: 1.5px var(--text-inverse);  /* outline thickness + color */
   paint-order: stroke fill;                       /* keeps the letters from looking thin */
 }
 .outline-text-soft {
@@ -957,6 +910,12 @@ a.linkinverse:hover {
   -webkit-text-stroke: 1px var(--text-inverse);  /* thickness + outline color */
   paint-order: stroke fill;                        /* keeps the letters from looking thin */
 }
+.outline-text-inverse {
+  -webkit-text-fill-color: var(--text-inverse);                      /* the fill */
+  -webkit-text-stroke: 1.5px var(--text-strong);  /* thickness + outline color */
+  paint-order: stroke fill;                        /* keeps the letters from looking thin */
+}
+
 
 h3.invert {
   color: var(--text-inverse);
