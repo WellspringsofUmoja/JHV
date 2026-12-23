@@ -1,0 +1,225 @@
+/* =========================================================
+   community-credit.css: the Community Credit example tool
+   Load after style.css and tool.css. Uses the site's colors.
+   ========================================================= */
+
+.cc-app { padding: 2rem 0 3rem; }
+.cc-app [hidden] { display: none !important; }
+
+/* ---------- Tabs ---------- */
+.cc-tabs {
+  display: flex; gap: .5rem; overflow-x: auto; padding: .3rem .2rem 1rem;
+  scrollbar-width: thin;
+}
+.cc-tabs button {
+  flex: 0 0 auto; display: grid; grid-template-columns: auto 1fr; gap: .05rem .5rem; align-items: center;
+  text-align: left; padding: .55rem .9rem; min-width: 9.5rem;
+  border: 2px solid var(--border); border-radius: var(--radius);
+  background: var(--section-light); color: var(--text); font: inherit; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.cc-tabs button:hover { border-color: var(--action-alt); }
+.cc-tabs button.is-on { border-color: var(--action-alt); background: #fff; box-shadow: var(--shadow); }
+.cc-tabs button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.cc-tab-num {
+  grid-row: span 2; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--section); color: var(--text-inverse); font-weight: 700; font-size: .9rem;
+}
+.cc-tabs button.is-on .cc-tab-num { background: var(--action-alt); }
+.cc-tab-name { font-weight: 600; color: var(--text-strong); line-height: 1.2; }
+
+/* Role labels: who sees this */
+.cc-role {
+  display: inline-block; width: fit-content; padding: .05rem .55rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--section); color: var(--text-inverse);
+}
+.cc-role--org { background: var(--section-strong); }
+.cc-role--guest { background: var(--action-alt); }
+.cc-role--council { background: var(--section-deep); }
+
+/* ---------- Cards and text ---------- */
+.cc-card {
+  background: var(--section-light); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 1.4rem 1.5rem; margin: 0 0 1rem; box-shadow: var(--shadow);
+}
+.cc-card h2, .cc-card h3 { font-family: var(--font-head); color: var(--text-strong); margin: 0 0 .5rem; }
+.cc-card h2 { font-size: 1.6rem; }
+.cc-card h3 { font-size: 1.25rem; }
+.cc-card p { margin: 0 0 .7rem; }
+.cc-card p:last-child { margin-bottom: 0; }
+.cc-card a:not([class]) { color: var(--action-alt); }
+.cc-intro { border-top: 5px solid var(--action); }
+.cc-intro .cc-role { margin-bottom: .6rem; }
+.cc-kicker { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); margin: 0 0 .3rem; }
+.cc-sub { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1.3rem !important; font-size: 1.1rem !important; }
+.cc-steps { margin: .5rem 0 0 1.3rem; }
+.cc-steps li + li { margin-top: .5rem; }
+.cc-steps a { color: var(--action-alt); }
+.cc-callout { padding: .9rem 1.1rem; border-left: 4px solid var(--action); background: color-mix(in srgb, var(--action) 12%, transparent); border-radius: 8px; }
+.cc-hint { font-size: .92rem; color: var(--text-soft); }
+.cc-note { font-size: .95rem; padding: .7rem 1rem; margin: .8rem 0; background: #fff; border-left: 4px solid var(--action); border-radius: 8px; }
+.cc-small { display: block; font-size: .88rem; font-weight: 600; margin: .8rem 0 .25rem; color: var(--text); }
+.cc-big { font-family: var(--font-head); font-size: 2.2rem; color: var(--text-strong); margin: 0; line-height: 1.1; }
+.cc-on-band { color: var(--text); margin: 1.4rem 0 .6rem; }
+.cc-foot { text-align: center; font-size: .85rem; color: var(--text-soft); margin-top: 1.5rem; }
+
+/* ---------- Form pieces ---------- */
+.cc-app input:not([type=checkbox]):not([type=radio]),
+.cc-app select, .cc-app textarea {
+  width: 100%; padding: .6rem .75rem; border-radius: 10px;
+  border: 2px solid var(--border); background: #fff; color: var(--text);
+  font: inherit; font-size: 1rem;
+}
+.cc-app input:focus-visible, .cc-app select:focus-visible, .cc-app textarea:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
+.cc-app input[type=checkbox], .cc-app input[type=radio] { width: 1.15rem; height: 1.15rem; accent-color: var(--action-alt); flex: none; }
+.cc-app .cc-num { max-width: 10rem; }
+.cc-q + .cc-q { margin-top: 1.3rem; }
+.cc-qlabel { display: block; font-family: var(--font-head); font-size: 1.2rem; color: var(--text-strong); }
+.cc-q .cc-hint { margin: 0 0 .4rem; }
+.cc-grid2 { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cc-check {
+  display: flex; gap: .55rem; align-items: center; cursor: pointer;
+  padding: .55rem .8rem; margin: .35rem 0; border: 2px solid var(--border); border-radius: 10px; background: #fff;
+}
+.cc-check:has(input:checked) { border-color: var(--action-alt); }
+.cc-check--big { align-items: flex-start; }
+.cc-check--big input { margin-top: .25rem; }
+.cc-choice { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.cc-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.cc-chips .cc-check { margin: 0; }
+.cc-fixed { margin: .3rem 0 0; }
+.cc-wide { width: 100%; margin-top: 1.4rem; }
+
+/* ---------- Buttons ---------- */
+.cc-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
+.cc-spread { justify-content: space-between; }
+.cc-end { align-items: end; }
+.cc-ghost {
+  padding: .5rem 1rem; border-radius: 999px; border: 2px solid var(--action-alt);
+  background: transparent; color: var(--action-alt); font: inherit; font-weight: 600; cursor: pointer;
+}
+.cc-ghost:hover { background: var(--action-alt); color: var(--text-inverse); }
+.cc-danger { border-color: var(--section-strong); color: var(--section-strong); }
+.cc-danger:hover { background: var(--section-strong); }
+.cc-tiny { padding: .15rem .65rem; font-size: .82rem; }
+.cc-link { border: 0; background: none; padding: 0; color: var(--action-alt); font: inherit; text-decoration: underline; cursor: pointer; }
+.cc-x { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--border); background: none; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+.cc-next { display: flex; justify-content: flex-end; margin: 1.2rem 0 0; }
+
+/* ---------- Sticky number bars ---------- */
+.cc-sticky, .cc-pricebar {
+  /* sits just under the site's fixed header; adjust if it tucks under */
+  position: sticky; top: calc(var(--topbar-h, 38px) + 4.6rem); z-index: 20; margin: 0 0 1rem;
+  background: var(--section-deep); color: var(--text-inverse);
+  border-radius: var(--radius); border-bottom: 3px solid var(--action); padding: .6rem .8rem;
+}
+.cc-sticky { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; text-align: center; }
+.cc-sticky small, .cc-pricebar small { display: block; font-size: .72rem; opacity: .85; line-height: 1.2; }
+.cc-sticky b, .cc-pricebar b { font-family: var(--font-head); font-weight: 400; font-size: 1.35rem; color: var(--action); }
+.cc-pricebar { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem; text-align: center; }
+
+/* ---------- Budget ---------- */
+.cc-how { border-left: 6px solid var(--action-alt); }
+.cc-cat { background: var(--section-light); border: 1.5px solid var(--border); border-radius: var(--radius); margin: 0 0 .7rem; overflow: hidden; }
+.cc-cat > summary {
+  display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 1.2rem; cursor: pointer;
+  font-family: var(--font-head); font-size: 1.25rem; color: var(--text-strong);
+}
+.cc-cat > summary b { font-family: var(--font-body); font-size: 1rem; color: var(--text); }
+.cc-cat-body { padding: .2rem 1.2rem 1.1rem; border-top: 1px solid var(--border); }
+.cc-it, .cc-yit { display: grid; gap: .5rem; align-items: center; }
+.cc-it { grid-template-columns: 1fr 5rem 6.5rem 5.5rem 2rem; }
+.cc-yit { grid-template-columns: 1fr 5.5rem 5.5rem 2rem; margin-bottom: .5rem; }
+.cc-it b, .cc-yit b { text-align: right; }
+.cc-it-head { font-size: .78rem; font-weight: 600; color: var(--text-soft); margin: .9rem 0 .2rem; }
+.cc-it-wrap { padding: .5rem 0; border-bottom: 1px dashed var(--border); }
+.cc-it-wrap.is-open { background: color-mix(in srgb, var(--action-alt) 7%, transparent); border-radius: 8px; padding: .5rem; }
+.cc-open { display: flex; gap: .45rem; align-items: center; font-size: .88rem; margin: .4rem 0 0; cursor: pointer; }
+.cc-open-more { margin-top: .4rem; }
+.cc-open-more .cc-hint { margin: 0 0 .3rem; }
+.cc-you { border: 3px solid var(--action); }
+
+/* ---------- Registration ---------- */
+.cc-guest-band { background: var(--section-deep); color: var(--text-inverse); text-align: center; border-radius: var(--radius); padding: 1.8rem 1.2rem; margin-bottom: 1rem; }
+.cc-guest-band h2 { font-family: var(--font-head); color: var(--action); font-size: clamp(1.8rem, 5vw, 2.6rem); margin: .5rem 0 .3rem; }
+.cc-guest-band p { margin: 0; }
+.cc-task { border-top: 1px solid var(--border); padding: .6rem 0; }
+.cc-task:first-child { border-top: 0; }
+.cc-task-top { display: flex; gap: .6rem; align-items: center; cursor: pointer; }
+.cc-task-name { flex: 1; font-weight: 600; }
+.cc-task .cc-hint { margin: .2rem 0 0 1.75rem; }
+.cc-spots { margin: .1rem 0 0 1.75rem; font-size: .8rem; color: var(--text-soft); }
+.cc-credit { color: var(--text-strong); font-weight: 700; white-space: nowrap; }
+.cc-sum { background: var(--section-deep); color: var(--text-inverse); border-radius: var(--radius); padding: 1rem 1.2rem; margin-top: 1.2rem; }
+.cc-sum > div { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; }
+.cc-sum small { opacity: .8; }
+.cc-sum-total { border-top: 1px solid rgba(255,255,255,.3); margin-top: .4rem; padding-top: .5rem !important; font-family: var(--font-head); font-size: 1.4rem; color: var(--action); }
+
+/* ---------- Council ---------- */
+.cc-current { border-left: 8px solid var(--action); }
+.cc-prop--mine { border: 3px solid var(--action-alt); }
+.cc-tag { display: inline-block; padding: .1rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; background: var(--text-soft); margin-bottom: .5rem; }
+.cc-tag--ok, .cc-tag--confirmed { background: var(--action-alt); }
+.cc-tag--no, .cc-tag--talk { background: var(--section-strong); }
+.cc-tag--pending { background: var(--action-hover); }
+.cc-tag--pledged { background: var(--section); }
+.cc-who .cc-tag { margin: 0 0 0 .3rem; font-size: .7rem; }
+.cc-vote { font-size: .82rem; padding: .15rem .6rem; border-radius: 999px; border: 2px solid var(--border); background: #fff; }
+.cc-vote--a { border-color: var(--action-alt); }
+.cc-vote--n { border-color: var(--action); }
+.cc-vote--c { border-color: var(--section-strong); }
+.cc-chip { display: inline-flex; gap: .3rem; align-items: center; padding: .2rem .4rem .2rem .8rem; border: 2px solid var(--border); border-radius: 999px; background: #fff; font-size: .9rem; }
+.cc-chip button { border: 0; background: none; font-size: 1.05rem; cursor: pointer; color: var(--text); }
+.cc-comment { background: #fff; border-radius: 8px; padding: .5rem .8rem; margin: .4rem 0; font-size: .95rem; }
+.cc-comment b { color: var(--text-strong); }
+.cc-log { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
+.cc-actingas select { max-width: 16rem; }
+
+/* ---------- Credit board ---------- */
+.cc-statrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin-bottom: .9rem; }
+.cc-statrow small { display: block; font-size: .8rem; color: var(--text-soft); }
+.cc-statrow b { font-family: var(--font-head); font-size: 1.6rem; font-weight: 400; color: var(--text-strong); }
+.cc-bar { height: 14px; border-radius: 7px; background: var(--border); overflow: hidden; display: flex; margin: .4rem 0 .6rem; }
+.cc-bar i { display: block; height: 100%; }
+.cc-dot { display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; background: var(--border); }
+.cc-seg-conf { background: var(--action-alt); }
+.cc-seg-pend { background: var(--action); }
+.cc-seg-money { background: var(--section-strong); }
+.cc-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .88rem; }
+.cc-legend b { font-size: 1rem; }
+
+.cc-taskgrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.cc-taskcard { background: var(--section-light); border: 1.5px solid var(--border); border-top: 4px solid var(--action); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: .4rem; }
+.cc-taskcard h3 { margin: 0; font-family: var(--font-head); color: var(--text-strong); font-size: 1.2rem; }
+.cc-taskcard .cc-hint { margin: 0; }
+.cc-dots { display: flex; gap: .35rem; }
+.cc-dots span { width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid var(--action-alt); }
+.cc-dots .is-filled { background: var(--action-alt); }
+.cc-who { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; }
+.cc-who > div { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.cc-who .is-guest { font-weight: 700; }
+
+/* ---------- Their share ---------- */
+.cc-stat { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--border); font-size: .95rem; }
+.cc-stat--total { font-weight: 700; color: var(--text-strong); border-bottom: 0; }
+.cc-mrow { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.cc-mrow .cc-hint { margin: 0; }
+.cc-gift { border: 3px solid var(--action-alt); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .cc-card { padding: 1.1rem 1rem; }
+  .cc-sticky { grid-template-columns: repeat(2, 1fr); }
+  .cc-it { grid-template-columns: 1fr 1fr 1fr 2rem; }
+  .cc-it input:first-child { grid-column: 1 / -1; }
+  .cc-it-head { display: none; }
+  .cc-yit { grid-template-columns: 1fr 4.5rem 2rem; }
+  .cc-yit b { display: none; }
+  .cc-tabs button { min-width: 8.2rem; }
+}
+
+/* "Add your own" box under the checkbox questions */
+.cc-addown { margin-top: .5rem; flex-wrap: nowrap; }
+.cc-addown input { flex: 1; }

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Credit – Journey Home Vitals</title>
+
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="community-credit.css">
+  <!-- Email gate: unlock right away for visitors who already signed up -->
+  <script>try{if(localStorage.getItem('jhvToolsAccess'))document.documentElement.classList.add('tools-unlocked')}catch(e){}</script>
+</head>
+
+<body class="no-photo-bg community-credit">
+  <div id="header-mount"></div>
+
+  <main class="site">
+
+    <!-- ===== HERO ===== -->
+    <!-- No photo yet, so the hero is one column (the inline style below).
+         To add a photo: delete the style="..." on tool-hero-inner and put
+         <img class="tool-hero-img" src="images/your-photo.jpg" alt="...">
+         right after the closing </div> of tool-hero-text. -->
+    <section class="tool-hero">
+      <div class="section-inner tool-hero-inner" style="grid-template-columns:1fr;max-width:820px">
+        <div class="tool-hero-text">
+          <p class="tool-badge">One of our T.O.O.L.S.</p>
+          <h1>Community Credit</h1>
+          <p class="tool-subtitle">An example of how a gathering can be held by everyone who comes</p>
+          <p>Walk through a community credit system from both sides: plan an event as its organizer, then register as a pretend guest, and watch time, skill, and money weave together to hold it.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== EMAIL GATE ===== -->
+    <section class="tool-gate-section" id="unlock">
+      <div class="section-inner">
+        <div class="tool-gate">
+          <p class="tool-badge">Open this tool</p>
+          <h2>Step inside</h2>
+          <p>Share your email to open Community Credit. One email opens all of our T.O.O.L.S., and we'll let you know as they grow. No password, no account.</p>
+
+          <form name="tools-access" method="POST" action="/Community-Credit.html?unlocked=1"
+                data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="tools-access">
+            <input type="hidden" name="tool" value="Community Credit">
+            <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+
+            <label class="tool-gate-label" for="gateName">Your name <span class="tool-gate-optional">(optional)</span></label>
+            <input type="text" id="gateName" name="name" autocomplete="name">
+
+            <label class="tool-gate-label" for="gateEmail">Your email</label>
+            <input type="email" id="gateEmail" name="email" autocomplete="email" required placeholder="you@example.com">
+
+            <label class="tool-gate-consent">
+              <input type="checkbox" name="consent" value="yes" required>
+              <span>Yes, Journey Home Vitals may email me now and then. I can unsubscribe anytime.</span>
+            </label>
+
+            <button type="submit" class="btn-primary">Open the tool</button>
+            <p class="tool-gate-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== THE EXAMPLE APP ===== -->
+    <section class="cc-app" id="directory" data-gated>
+      <div class="section-inner">
+
+        <!-- The tabs. Each button's data-tab matches a panel's id (cc-…). -->
+        <nav class="cc-tabs" role="tablist" aria-label="Sections of the example">
+          <button type="button" role="tab" data-tab="welcome"><span class="cc-tab-num">0</span><span class="cc-tab-name">Welcome</span><span class="cc-role">Start here</span></button>
+          <button type="button" role="tab" data-tab="event"><span class="cc-tab-num">1</span><span class="cc-tab-name">Your event</span><span class="cc-role cc-role--org">Organizer</span></button>
+          <button type="button" role="tab" data-tab="budget"><span class="cc-tab-num">2</span><span class="cc-tab-name">Budget</span><span class="cc-role cc-role--org">Organizer</span></button>
+          <button type="button" role="tab" data-tab="register"><span class="cc-tab-num">3</span><span class="cc-tab-name">Registration</span><span class="cc-role cc-role--guest">Guest</span></button>
+          <button type="button" role="tab" data-tab="council"><span class="cc-tab-num">4</span><span class="cc-tab-name">How we decide</span><span class="cc-role cc-role--council">Council</span></button>
+          <button type="button" role="tab" data-tab="board"><span class="cc-tab-num">5</span><span class="cc-tab-name">Credit board</span><span class="cc-role">Everyone</span></button>
+          <button type="button" role="tab" data-tab="share"><span class="cc-tab-num">6</span><span class="cc-tab-name">Their share</span><span class="cc-role cc-role--guest">Guest</span></button>
+        </nav>
+
+
+        <!-- ================= 0. WELCOME (written here, easy to edit) ================= -->
+        <div class="cc-panel" id="cc-welcome" role="tabpanel">
+          <div class="cc-card">
+            <p class="cc-kicker">Welcome</p>
+            <h2>What is community credit?</h2>
+            <p>Long before banks and markets, our ancestors held their gatherings together through agreements, traditions, and trust. Everyone brought something: food, hands, songs, skill, care. Community credit is a way of weaving that back into our events today.</p>
+            <p>Instead of a gathering being paid for only in money, its real costs are laid out in the open, and the people coming can cover their share with money, with work, or with a mix of both. Every task done, every credit earned, and every dollar still needed is visible to everyone. Extra credit can be saved for a future gathering, or gifted to someone whose share isn't covered yet.</p>
+            <p class="cc-callout"><strong>This is an example.</strong> Nothing here is a live event, and nothing you enter is sent anywhere. Everything stays in your own browser, so you can try every step, change anything, and start over whenever you like. It's here to give you a felt sense of how a community credit system could be organized, so you can imagine it for your own gatherings.</p>
+          </div>
+
+          <div class="cc-card">
+            <h2>How to move through it</h2>
+            <p>Each tab is a different part of the system, and a different point of view. What you fill out in one tab flows into the next, so it works best to go in order the first time.</p>
+
+            <h3 class="cc-sub"><span class="cc-role cc-role--org">Organizer</span> What the people holding the event see</h3>
+            <ol class="cc-steps">
+              <li><a href="#tab-event" data-tab="event"><strong>Your event.</strong></a> Describe your gathering in your own words: your vision, who it's for, where people can sleep, and how they can pay. This becomes the guest's registration page.</li>
+              <li><a href="#tab-budget" data-tab="budget"><strong>Budget.</strong></a> Lay out what the gathering really costs, category by category, including your own time. Any line you mark <em>open to attendees</em> becomes a task guests can take on for credit.</li>
+            </ol>
+
+            <h3 class="cc-sub"><span class="cc-role cc-role--guest">Guest</span> What the people coming see</h3>
+            <ol class="cc-steps" start="3">
+              <li><a href="#tab-register" data-tab="register"><strong>Registration.</strong></a> Now step into a pretend guest's shoes. See the page your answers created, then register: choose how many days, and pick tasks to lower your cost.</li>
+            </ol>
+
+            <h3 class="cc-sub"><span class="cc-role cc-role--council">Council</span> How the leadership circle decides</h3>
+            <ol class="cc-steps" start="4">
+              <li><a href="#tab-council" data-tab="council"><strong>How we decide.</strong></a> The council chooses its own way of making decisions, from consensus to leadership rule, then approves your pretend guest's registration by that method.</li>
+            </ol>
+
+            <h3 class="cc-sub"><span class="cc-role">Everyone</span> What the whole community sees</h3>
+            <ol class="cc-steps" start="5">
+              <li><a href="#tab-board" data-tab="board"><strong>Credit board.</strong></a> Every task, who signed up, and what's been confirmed. This is where the leadership circle confirms work once it's done.</li>
+              <li><a href="#tab-share" data-tab="share"><strong>Their share.</strong></a> The guest's own page: what they said they'd do, their credit so far, and how much is still left to cover with money or more work.</li>
+            </ol>
+          </div>
+
+          <div class="cc-card">
+            <h2>Want this for your own gathering?</h2>
+            <p>We can implement a community credit system like this with you, for your event or your community, at any scale, through a BE W.i.s.e Amplifying &amp; Adapting session: <a href="BE.html#topic-ledgers">Weaving Community Ledgers</a>.</p>
+            <p>And to share the story and traditions behind it with your whole community, bring our interactive presentation <a href="GATHER.html#from-giving">From Giving to Weaving</a> to your gathering.</p>
+            <div class="cc-row">
+              <button type="button" class="btn-primary" data-tab="event">Begin as the organizer →</button>
+              <button type="button" class="cc-ghost" data-reset>Start the example over</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= 1 to 6: built by community-credit.js ================= -->
+        <div class="cc-panel" id="cc-event" role="tabpanel" hidden></div>
+        <div class="cc-panel" id="cc-budget" role="tabpanel" hidden></div>
+        <div class="cc-panel" id="cc-register" role="tabpanel" hidden></div>
+        <div class="cc-panel" id="cc-council" role="tabpanel" hidden></div>
+        <div class="cc-panel" id="cc-board" role="tabpanel" hidden></div>
+        <div class="cc-panel" id="cc-share" role="tabpanel" hidden></div>
+
+        <p class="cc-foot">An example only. Everything you enter is saved in this browser, and nowhere else.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="main.js"></script>
+  <script src="gate.js"></script>
+  <script src="community-credit.js"></script>
+</body>
+</html>
