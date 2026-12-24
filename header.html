@@ -64,6 +64,20 @@
     <a href="index.html#connect" class="btn-action mobile-only">Contact</a>
   </nav>                                     <!-- closes .main-nav — ONCE -->
 
-  <a href="index.html#connect" class="btn-action desktop-only">Contact</a>
+  <!-- NEW: the search button sits with Contact on the right -->
+  <div class="header-actions">
+    <button type="button" class="site-search-toggle" aria-label="Search the site" aria-expanded="false" aria-controls="siteSearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <a href="index.html#connect" class="btn-action desktop-only">Contact</a>
+  </div>
+
+  <!-- NEW: the search panel (search.js fills in the results) -->
+  <div class="site-search" id="siteSearch" role="search" hidden>
+    <div class="site-search-bar">
+      <input type="search" id="siteSearchInput" placeholder="Search the site…" aria-label="Search the site" autocomplete="off">
+      <button type="button" class="site-search-close" aria-label="Close search">×</button>
+    </div>
+    <div class="site-search-results" id="siteSearchResults" aria-live="polite"></div>
+  </div>
 </header>
- 

@@ -534,3 +534,21 @@ html.tools-unlocked .tool-gate-section { display: none; }
     linear-gradient(rgba(233, 223, 210, .55), rgba(233, 223, 210, .55)),
     url('images/FreeingOralWellnessnotext.jpg') center / cover;
 }
+.tool-entry-body h4 {
+  font-family: 'Marc', var(--font-head);  /* Marcellus; falls back to your heading font */
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: .02em;
+  color: var(--text-strong);
+  padding-top: 1.2rem;      /* breathing room above */
+  margin: 0 0 .4rem;        /* a little space before the text below */
+}
+.tool-entry-body h3 {
+  font-family: 'IM Fell DW Pica', var(--font-head);  /* Marcellus; falls back to your heading font */
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: .02em;
+  color: var(--text-strong);
+  padding-top: 1.2rem;      /* breathing room above */
+  margin: 0 0 .4rem;        /* a little space before the text below */
+}

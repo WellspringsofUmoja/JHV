@@ -9,6 +9,13 @@ async function init() {
     }
   }
 
+  // Site-wide search (search.js): loads once the header is on the page
+  if (document.querySelector('.site-header') && !document.querySelector('script[src="search.js"]')) {
+    const searchScript = document.createElement('script');
+    searchScript.src = 'search.js';
+    document.body.appendChild(searchScript);
+  }
+
   const footerMount = document.getElementById('footer-mount');
   if (footerMount) {
     const footerResp = await fetch('footer.html');

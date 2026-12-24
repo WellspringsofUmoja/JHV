@@ -1,0 +1,70 @@
+/* =========================================================
+   search.css: the site-wide search in the header
+   (search.js loads this file on its own)
+   ========================================================= */
+
+/* The magnifying-glass button */
+.site-search-toggle {
+  display: inline-grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1.5px solid transparent; background: none; cursor: pointer;
+  color: var(--text-strong);
+  transition: border-color .2s, background-color .2s;
+}
+.site-search-toggle:hover,
+.site-search-toggle[aria-expanded="true"] { border-color: var(--text-strong); }
+.site-search-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.site-search-toggle svg { width: 1.2rem; height: 1.2rem; }
+
+/* The panel that drops down under the header */
+.site-search {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: min(680px, calc(100vw - 1.5rem));
+  background: var(--section-light); color: var(--text);
+  border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow);
+  padding: 1rem 1rem .6rem; z-index: 300; text-align: left;
+}
+.site-search[hidden] { display: none; }
+.site-search-bar { display: flex; gap: .5rem; align-items: center; }
+.site-search-bar input {
+  flex: 1; padding: .7rem 1rem; font: inherit; font-size: 1.05rem;
+  border: 2px solid var(--border); border-radius: 999px; background: #fff; color: var(--text);
+}
+.site-search-bar input:focus { outline: none; border-color: var(--action-alt); }
+.site-search-close {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--background); color: var(--text-strong); font-size: 1.2rem; line-height: 1;
+}
+
+/* Results */
+.site-search-results { max-height: min(62vh, 520px); overflow-y: auto; margin-top: .6rem; }
+.site-search-result {
+  display: block; padding: .65rem .8rem; border-radius: 10px;
+  text-decoration: none; color: var(--text);
+}
+.site-search-result + .site-search-result { border-top: 1px solid var(--background); }
+.site-search-result:hover, .site-search-result:focus {
+  background: var(--background); outline: none;
+}
+.site-search-where {
+  display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--action-alt);
+}
+.site-search-title { display: block; font-family: var(--font-head); font-size: 1.15rem; color: var(--text-strong); line-height: 1.3; }
+.site-search-snip { display: block; font-size: .88rem; color: var(--text-soft); line-height: 1.45; margin-top: .15rem; }
+.site-search-result mark { background: color-mix(in srgb, var(--action) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 .1em; }
+.site-search-note { font-size: .85rem; color: var(--text-soft); margin: .5rem .8rem; }
+.site-search-note a { color: var(--action-alt); }
+
+/* Phones: the button sits beside the menu button, and the panel spans the screen */
+@media (max-width: 760px) {
+  .site-search { left: 0; right: 0; transform: none; width: auto; border-radius: 0 0 var(--radius) var(--radius); }
+  .site-search-results { max-height: 65vh; }
+}
+
+/* Search button and Contact, side by side on the right of the header */
+.header-actions { display: flex; align-items: center; gap: .6rem; }
+@media (max-width: 760px) {
+  .header-actions { order: 2; margin-left: auto; }
+  .site-search-toggle { order: 0; margin-left: 0; }
+}
