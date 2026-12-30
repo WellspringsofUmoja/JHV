@@ -10,40 +10,7 @@
    ========================================================= */
 
 window.JHV_EVENTS = [
-  {
-    id: 'Ujamaa-2026',      // lowercase-with-dashes, unique
-    title: 'Timbuktu Market - Ujamaa Gainesville 2026',
-    date: '2026-12-29',                       //
-    // endDate: '2027-02-17',                 // optional, for multi-day events
-    location: 'Gainesville, Florida',
-    description: "We'll be offering our <a href='GATHER.html#from-giving'>From Giving to Weaving</a> as a short presentation..",
-    link: '#',                                // 
-    time:    '6pm – 9pm',
-    address: 'African Cultural Center, Inc. Cotton Club Museum, & Cultural Center, 837 SE 7th Ave, Gainesville, FL',
-    price:   'Free',
-    expect:  'Stories, games, and conversation for all ages',
-    bring:  '',
-    contact: '352-485-2079'
-  },
-   {
-    id: 'Nia-2026',      // lowercase-with-dashes, unique
-    title: 'Nia Gainesville - 2026',
-    date: '2026-12-30',                       // YYYY-MM-DD  (confirm the date!)
-    // endDate: '2027-02-17',                 // optional, for multi-day events
-    location: 'Gainesville, Florida',
-    description: "We'll be bringing together many of our offerings, from <a href='BE.html'>meditation</a> to <a href='MOVE.html'>movement </a>as we facilitate folks to discover their own purpose.",
-    link: '#',                                // replace with the event's page
-    linkLabel: 'Event details',
-    offeringLink: '',     // optional: opens a panel on this pageofferingLink: '#dynamic-reciprocity',     // optional: opens a panel on this page
-    offeringLabel: 'About the event',
-    time:    '6pm – 8pm',
-    address: 'GTEC 2153 SE Hawthorne Rd, Gainesville, FL',
-    price:   'Free',
-    expect:  'Guided Meditation, Kemetic oga, Movement Cipher, & African Drumming & Dance',
-    bring:  'Journal, Yoga Mat',
-    contact: 'JourneyHomeVitals@gmail.com',
-    offeringLabel: 'About the presentation'
-  },
+   
     {
     id: 'earth-solutions-2027',
     title: 'Earth Solutions Skillshare Gathering 2027',
@@ -67,18 +34,6 @@ window.JHV_EVENTS = [
     linkLabel: 'Event details',
 
   },
-  {
-    id: 'carry-the-fire-2027',
-    title: 'Carry the Fire Gathering 2027',
-    date: '2027-02-24',
-    endDate: '2027-02-28',
-    location: 'The Enchanted Garden, Hawthorne, Florida',
-    description: "We'll be sharing <a href='#wise-communications'>W.i.s.e Communications</a>",
-    address: 'The Enchanted Garden, Hawthorne, Florida',
-    more: "<p>More details about the gathering are coming soon, including where to get tickets. Check back here, or <a href='index.html#connect'>reach out to us</a> and we'll let you know as soon as they're ready.</p>",
-    link: '#',                     // add the gathering's website here when you have it
-    linkLabel: 'Visit the gathering page',
-  }
 ];
 
 
